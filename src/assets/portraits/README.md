@@ -7,36 +7,36 @@ twice, and so does this.
 
 ## The cast
 
-`shigeru.png` is Shigeru's, commissioned through PixelLab from the approved
-design, and it is the one everything else is measured against. `akira.png` is
-Akira's — the old man the campaign calls ジェイガン, registered against
-`p_akira` — and it is the odd one out: 220px, painted, not pixel art.
+**There is none.** The Amagi portraits were drawn for a cast that no longer
+exists, and Shigeru's and Akira's — the two that were still being borrowed by
+the code — are gone. `PORTRAIT_UNITS` in `src/render/sprites.ts` is empty, and
+every speaking line in `/story.html` is marked as having no face.
 
-The other ten came later, from **`shigeru.png` handed to
-`generate-image-bitforge` as the `style_image`**, one call each:
+The set that has to be made is the Bruce campaign's: ロバート, エドワード,
+ニール, キャンベル, フレイザー, ウィシャート, ジェイムズ to start with, then the
+bosses — ヘイゼルリグ, ロバート・コミン — and ジョン・コミン, who never stands on
+a board and is a face and a name only. `specs/story/roster.md` is the list.
 
-| | who |
-|---|---|
-| `gareth.png` `bryn.png` `lisette.png` `mirelle.png` `elin.png` `ald.png` `corwin.png` `halvar.png` `fenn.png` `nadine.png` `viviane.png` | the roster |
-| `hagen.png` `vidar.png` `olrik.png` `brask.png` `roderic.png` `aeryn.png` `varro.png` `wulfram.png` `ezrin.png` | the bosses of chapters 1-10 |
-| `ilse.png` `takeshi.png` | the Ch10 elder, and the Emperor |
+**The first one drawn becomes the style image for the rest**, the way
+`shigeru.png` was. Pick it deliberately: everything after it inherits its
+palette, its line weight and its idea of a face. It should be Robert, because he
+is in more scenes than anyone and because the campaign is his.
 
-Fourteen more came the same way with Arcs 3-5:
+Draw them all at 128px with the head in the same place, so they can share
+`height: 128` in the registry — the face size comes from the frame, not from how
+far down each drawing happens to stop. Record `cx` (the column the face is
+centred on) and `bottom` (the row the drawing ends on) per file; without those
+two the faces slide around relative to each other.
 
-| | who |
-|---|---|
-| `jorn.png` `selma.png` `rolf.png` | the shaman, the wyvern rider and the armour knight who defects |
-| `targ.png` `verda.png` `keve.png` `haug.png` `halvik.png` `dorg.png` `sorg.png` `volker.png` `gerhard.png` `rear.png` | the bosses of chapters 11-24 |
-| `keeper.png` `warden.png` | the Shirato keeper, and the thing still on watch under Taragi |
+**One drawing per person, reused wherever they appear.** Commissioning a second
+portrait of somebody you already have gets you a different person wearing their
+name. Randolph is a player unit, an enemy and a player unit again; that is one
+picture, used three times.
 
-**Two people get one drawing each.** `c25_boss` is `takeshi.png`, the same face
-the Emperor wears in Ch10, and `p_aeryn` is `aeryn.png`, the same face she wore
-as the Ch6 boss. Commissioning a second portrait of a character you already have
-gets you a different person wearing their name.
+## What goes wrong with the generator
 
-All of them are 128px with the head in the same place, which is why they share
-`height: 128` in the registry — the face size comes from the frame, not from
-how far down each drawing happens to stop.
+Everything below was learned the hard way on the Amagi set and still applies —
+it is about `generate-image-bitforge`, not about who is in the picture.
 
 **bitforge copies the style image hard, and that includes its palette.** Left
 alone it gave the whole cast Shigeru's cool lavender hair; a red-haired brawler

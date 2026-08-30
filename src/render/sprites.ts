@@ -1,8 +1,6 @@
 import { classOf } from '../data/classes';
 import { battleWeapon, equippedWeapon } from '../battle/combat';
 import type { Unit, WeaponType } from '../types';
-import akiraSheetUrl from '../assets/sprites/akira-sheet.png';
-import shigeruSheetUrl from '../assets/sprites/shigeru-sheet.png';
 
 const SKIN = '#f0c9a0';
 /**
@@ -252,11 +250,11 @@ export interface SpriteOpts {
 }
 
 /**
- * シゲルだけは実際に発注したスプライトを使う。
+ * シートの一コマ。**84px 四方**で、一枚に全クリップが横に並ぶ。
  *
- * 84px 四方 46 コマの 1 枚シート。PixelLab に登録したキャラから生成しているので
- * 全コマが同じ絵で、クリップ間で別人にならない。
- * 他のユニットはこのファイルがコードで描く（PoC のやり方をそのまま採用）。
+ * PixelLab に登録したキャラクターから生成すると、クリップをまたいでも同じ絵の
+ * ままになる（`AGENTS.md`）。いま登録は無いので、盤の上の絵は全員このファイルが
+ * コードで描いている。
  */
 const SHEET_FRAME = 84;
 
@@ -267,47 +265,17 @@ interface SheetClip {
   loop: boolean;
 }
 
-const SHIGERU_CLIPS: Record<Clip, SheetClip> = {
-  idle: { at: [0, 4], fps: 6, loop: true },
-  walk: { at: [4, 9], fps: 10, loop: true },
-  attack: { at: [13, 7], fps: 12, loop: false },
-  crit: { at: [20, 9], fps: 14, loop: false },
-  dodge: { at: [29, 5], fps: 12, loop: false },
-  hit: { at: [34, 5], fps: 12, loop: false },
-  die: { at: [39, 7], fps: 8, loop: false },
-};
-
 /**
- * アキラ。84px 四方 38 コマ。シゲルと同じく PixelLab に登録したキャラクターから
- * 生成しているので、クリップをまたいでも同じ絵のままになる。
+ * シートを持つユニット。**いまは誰も持っていない。**
  *
- * walk がまだ無い。歩行だけ未発注で、当面は待機のコマを流している。
+ * アマギ編のシゲルとアキラの二枚があったが、あれはこの編成の誰でもないので
+ * 消した。仮に当てておくと「絵がある」ように見えてしまい、いつまでも発注されない。
+ *
+ * ブルース一党の絵は `tools/sprites/` で登録から起こす —— `char` で立ち絵を
+ * 登録し、`anim` をクリップごとに叩き、`job` で回収する。出来たらここへ、
+ * 足元の行（全コマを走査した最下端の一つ下）と一緒に載せる。
  */
-const AKIRA_CLIPS: Record<Clip, SheetClip> = {
-  idle: { at: [0, 5], fps: 6, loop: true },
-  walk: { at: [0, 5], fps: 6, loop: true },
-  attack: { at: [5, 7], fps: 12, loop: false },
-  crit: { at: [12, 9], fps: 14, loop: false },
-  dodge: { at: [21, 5], fps: 12, loop: false },
-  hit: { at: [26, 5], fps: 12, loop: false },
-  die: { at: [31, 7], fps: 8, loop: false },
-};
-
-/**
- * 絵は 84px の枠いっぱいには描かれていない。足元の行が違うので、枠ではなくこの
- * 行を基準に置かないとユニットごとに浮く。全コマを走査した最下端の一つ下。
- *
- * **二枚とも仮。** シートはアマギ編のシゲルとアキラの登録から起こしたもので、
- * ブルースでもキャンベルでもない。それでも当てているのは、盤の上の絵は 16px の
- * 影絵で、「剣を持った若い男」「槍を持った騎手」までしか描いていないから ——
- * 顔は別で、そちらは `PORTRAIT_UNITS` のとおり当てていない。
- *
- * 差し替えは `tools/sprites/` の登録から。**png は消していない。**
- */
-const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<Clip, SheetClip> }> = {
-  p_robert: { url: shigeruSheetUrl, bottom: 81, clips: SHIGERU_CLIPS },
-  p_campbell: { url: akiraSheetUrl, bottom: 73, clips: AKIRA_CLIPS },
-};
+const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<Clip, SheetClip> }> = {};
 
 /**
  * 会話パートの立ち絵。マップのスプライトとは別物で、こちらは顔が顔として描ける

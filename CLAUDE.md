@@ -81,23 +81,27 @@ src/
 
 ## Art
 
-**Only Shigeru and Akira have animated sheets.** They render from 84px sheets —
-`shigeru-sheet.png` (46 frames, seven clips) and `akira-sheet.png` (38 frames,
-six — walk is missing). Both are registered PixelLab characters, which is what
-makes the frames agree with each other. Nobody else has one, and on the map and
-in battle everyone else is drawn in code by `sprites.ts`, inherited from the
-PoC. That is not a licence to add more: see `AGENTS.md`.
+**Nobody has a sprite sheet, and nobody has a portrait.** Everything on the map,
+in battle and in conversation is drawn in code by `sprites.ts` — the PoC's way,
+inherited whole.
 
-**Dialogue portraits are a separate set, and they are art for everyone who
-speaks.** `assets/portraits/` holds one per unit; everything that is not Shigeru's or
-Akira's was generated from Shigeru's portrait as a style image, so the whole
-conversation cast —— forty speakers by the end —— is one artist's hand. What is drawn in code is the
-fallback for units without an entry. `assets/portraits/README.md` has the
-recipe and the three ways it goes wrong.
+That is the honest state, not a temporary hack. Shigeru's and Akira's registered
+sheets were being borrowed for Robert and Campbell, and they were **deleted
+rather than re-pointed** — art that is only nearly right reads as art that is
+already done, and then it never gets commissioned. The rest of the Amagi
+portraits are still on disk under `assets/portraits/`, unreferenced by any id
+and belonging to a cast that no longer exists; they are next.
 
-`tools/sprites/` is the PixelLab client — `char` to register, `anim` per
-clip, `job` to collect. `reference/` holds the standing frames those
-registrations were built from.
+`SHEET_UNITS` and `PORTRAIT_UNITS` in `sprites.ts` are the two tables that take
+the real thing when it exists, and both are empty with a note saying so.
+`/story.html` marks every speaking line whose id has no portrait, so the size of
+the gap is countable rather than vague: it is currently every line.
+
+**The way to make more is `tools/sprites/`** — the PixelLab client: `char` to
+register a character, `anim` per clip, `job` to collect. `reference/` holds the
+standing frames registrations are built from. A sheet is *one registration and
+then one call per clip*; two calls to a still endpoint give two similar
+strangers. See `AGENTS.md`, which is the rule, not the advice.
 
 ## Specs
 

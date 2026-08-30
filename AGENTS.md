@@ -118,3 +118,12 @@ roster.
 
 - `src/assets/sprites/*.png` and `tools/sprites/reference/`. They were
   commissioned and approved, and several cannot be regenerated.
+
+**The Amagi art is the one exception, and it was taken on purpose.** Shigeru's
+and Akira's sheets, portraits and reference stills were removed when the
+campaign became Robert Bruce's, because they were being borrowed for Robert and
+Campbell and a borrowed likeness is worse than none. That was the owner's call,
+made once, for that cast. It is not a precedent: **do not delete art on your own
+judgement, ever** — say what you think should go and let it be decided.
+
+Git has the removed files if they are wanted back.
