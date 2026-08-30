@@ -4,7 +4,7 @@ Review the current changes against the project specs and task definitions.
 
 1. **Identify what changed**: Run `git diff` (staged + unstaged) and check `git status` for new/modified files to understand the full scope of changes.
 
-2. **Find the relevant spec/task**: Search `specs/tasks/` for task files that correspond to the changed code. Cross-reference with specs in `specs/gameplay/`, `specs/maps/`, `specs/story/`, `specs/ui/`, and `specs/progression/` as needed.
+2. **Find the relevant spec/task**: Search `specs/tasks/` for task files that correspond to the changed code. Cross-reference with specs in `specs/systems/` as needed.
 
 3. **Coverage check**: Compare the changes against the matched task's requirements. Report:
    - Which requirements are fully implemented

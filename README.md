@@ -52,10 +52,6 @@ oxfmt は Markdown を対象外にしている（表の桁揃えが全角文字�
 | [map-and-turns.md](specs/systems/map-and-turns.md) | 地形・移動・ターン進行・敵 AI |
 | [presentation.md](specs/systems/presentation.md) | 描画・カメラ・スプライト |
 
-`specs/story/` はアマギ島を舞台にした25章のキャンペーン設計。**二十五章すべてが
-組み上がっていて遊べる。** 仕様書に書いてあってコードに無いのは、いまはエンディング
-の判定（`takeshiSpared` などのフラグを集計するパス）だけ。
-
 ## 実装済みの要素
 
 **戦闘計算** —— GBA 系 FE の式そのまま。**命中判定は 2RN**、武器三すくみ（威力±1 /

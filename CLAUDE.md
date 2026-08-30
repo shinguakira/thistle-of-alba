@@ -106,14 +106,5 @@ code — combat arithmetic, the unit model, supports, terrain and the turn, and
 the presentation layer. Keep it true to the code; it is the reference, not a
 wish list.
 
-**`specs/story/`** is the Amagi campaign: Shigeru, Akira, Takeshi, 25 chapters.
-**All twenty-five chapters are built and playable.** The specs and the code agree
-as of the Arc 3-5 build; the endings scoring pass is still the one thing the specs
-describe that the code does not do.
-
-Every place name is invented, but the island's **shape is Tsushima's** —
-`specs/story/geography.md` holds the mapping, what the real island hands the
-campaign for free, and the rule for naming the next place.
-
 Everything that documented the deleted React implementation was removed with it.
 Git history has it.

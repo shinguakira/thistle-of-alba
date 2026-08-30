@@ -26,7 +26,7 @@ window. A map that fits the window therefore never scrolls, which is why chapter
 What it follows is the walking unit if one is walking, otherwise the cursor. An
 enemy that moves off-screen during its phase brings the camera with it.
 
-`specs/story/chapter-scale.md` sizes chapters 20×14 rising to 34×24, the way GBA
+Chapters run 20×14 rising to 34×24, the way GBA
 Fire Emblem does. Everything past 20×14 scrolls.
 
 ## Fitting a phone
@@ -211,7 +211,7 @@ it exists for: Ch6's objective is the harbourmaster's office rather than her
 head, so she can be left alive, and only then does she arrive on Ch18 turn 6.
 `Seed.unlessSlain` is the other half — without it she would still appear in the
 preparation list from Ch19, having never joined. This is the first of the ending
-conditions in `specs/story/arc-structure.md` that the code actually keeps; the
+conditions that the code actually keeps; the
 rest are still unscored.
 
 Objectives are `seize | rout | boss | survive | escape | breach`| rout | boss | survive | escape | breach`, and **`guard`

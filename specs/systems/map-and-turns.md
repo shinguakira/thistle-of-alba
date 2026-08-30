@@ -125,7 +125,7 @@ under 狂戦 acts here too, whichever army they belong to.
 A chapter may list `reinforcements` as `{turn, at, seed}`. They arrive at the
 start of the player phase of that turn, at the named tile or the nearest free
 one, already spent for that turn so they first move on the enemy phase that
-follows. `specs/story/chapter-scale.md` sizes them per chapter.
+follows.
 
 **A wave may also carry `when: {x, y, r}`** —— then it holds until a player unit
 comes within `r` tiles of that point, and `turn` becomes a floor rather than a
