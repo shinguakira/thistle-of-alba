@@ -651,7 +651,7 @@ function drawUnitStatus(ctx: CanvasRenderingContext2D, g: Game) {
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
   // 左: 顔グラと名札
-  drawFacePortrait(ctx, u, 190, CANVAS_H - 40, 330, 1);
+  drawFacePortrait(ctx, u, 190, CANVAS_H - 40, 330, -1);
   ctx.save();
   ctx.fillStyle = 'rgba(10,16,30,0.8)';
   ctx.fillRect(40, 64, 300, 92);

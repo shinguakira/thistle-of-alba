@@ -81,27 +81,27 @@ src/
 
 ## Art
 
-**Nobody has a sprite sheet, and nobody has a portrait.** Everything on the map,
-in battle and in conversation is drawn in code by `sprites.ts` — the PoC's way,
-inherited whole.
+**立ち絵は十枚ある。スプライトは一枚も無い。**
 
-That is the honest state, not a temporary hack. Shigeru's and Akira's registered
-sheets were being borrowed for Robert and Campbell, and they were **deleted
-rather than re-pointed** — art that is only nearly right reads as art that is
-already done, and then it never gets commissioned. The rest of the Amagi
-portraits are still on disk under `assets/portraits/`, unreferenced by any id
-and belonging to a cast that no longer exists; they are next.
+`assets/portraits/` の十枚 —— ロバート、エドワード、ニール、キャンベル、
+フレイザー、ウィシャート、ジェイムズ、ヘイゼルリグ、コミン叔父、ジョン・コミン
+—— は 1254px 前後の透過 PNG で、油彩風に描かれた四分の三のバスト。
+**全員が向かって左を向いている**ので、内を向かせる側はコードで反転する
+（`drawFacePortrait` の `facing`）。`PORTRAIT_UNITS` の `cx` / `bottom` /
+`height` は絵ごとにアルファを走査した実測値で、これが無いと顔の位置と大きさが
+絵ごとにずれる。
 
-`SHEET_UNITS` and `PORTRAIT_UNITS` in `sprites.ts` are the two tables that take
-the real thing when it exists, and both are empty with a note saying so.
-`/story.html` marks every speaking line whose id has no portrait, so the size of
-the gap is countable rather than vague: it is currently every line.
+盤の上と戦闘の絵は、いまも全部 `sprites.ts` がコードで描いている。
+`SHEET_UNITS` は空で、アマギ編のシゲルとアキラのシートは消した ——
+借り物の似顔は「絵がもうある」ように見えて、いつまでも発注されない。
 
-**The way to make more is `tools/sprites/`** — the PixelLab client: `char` to
-register a character, `anim` per clip, `job` to collect. `reference/` holds the
-standing frames registrations are built from. A sheet is *one registration and
-then one call per clip*; two calls to a still endpoint give two similar
-strangers. See `AGENTS.md`, which is the rule, not the advice.
+**発注書は `assets/portraits/PROMPTS.md`。** 寸法・構図・画風・禁止語と、
+一人ぶんの一段落がそのまま入っている。絵柄を揃える鍵は
+**一枚目を参照画像として毎回渡すこと**で、参照無しで並べると人数ぶんの
+別々の絵描きの絵になる。同じ人物を二度描かせないこと。
+
+**`/story.html` が検算になる。** 喋る行のうち顔を持たない id を数えて出すので、
+新しい人物を書いたら、そこに出る。いまはゼロ。
 
 ## Specs
 

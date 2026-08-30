@@ -1,6 +1,16 @@
 import { classOf } from '../data/classes';
 import { battleWeapon, equippedWeapon } from '../battle/combat';
 import type { Unit, WeaponType } from '../types';
+import robertPortraitUrl from '../assets/portraits/robert.png';
+import edwardPortraitUrl from '../assets/portraits/edward.png';
+import nigelPortraitUrl from '../assets/portraits/nigel.png';
+import campbellPortraitUrl from '../assets/portraits/campbell.png';
+import fraserPortraitUrl from '../assets/portraits/fraser.png';
+import wishartPortraitUrl from '../assets/portraits/wishart.png';
+import jamesPortraitUrl from '../assets/portraits/james.png';
+import hazelrigPortraitUrl from '../assets/portraits/hazelrig.png';
+import comynRPortraitUrl from '../assets/portraits/comyn_r.png';
+import comynJohnPortraitUrl from '../assets/portraits/comyn_john.png';
 
 const SKIN = '#f0c9a0';
 /**
@@ -281,16 +291,26 @@ const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<C
  * 会話パートの立ち絵。マップのスプライトとは別物で、こちらは顔が顔として描ける
  * 大きさで一枚絵になっている（FE も分けている）。
  *
- * 絵は枠いっぱいには描かれていないことがあるので、寸法を絵ごとに持つ。`cx` は
- * 顔の中心の列、`bottom` は絵の下端の行、`height` は髪の先から下端までの高さ。
- * この三つが無いと、枠を基準に置いたときに顔の位置が絵ごとにずれる。
+ * **寸法は絵ごとに実測して持つ。** `cx` は頭の中心の列、`bottom` は絵の中身の
+ * 下端の行、`height` は中身の高さ（髪の先から下端まで）。三つとも
+ * `tools` の計測に頼らず、アルファの通っている範囲を走査して出した値。
+ * これが無いと、絵ごとに顔の位置と大きさがずれる。
  *
- * **いまは空。** `assets/portraits/` に入っている四十枚はアマギ編の顔で、
- * ロバート・ブルースの一党ではない。別人の顔を貼るくらいなら、`drawFacePortrait`
- * のコード描画に落としたほうが嘘が少ない —— 絵が要るなら `tools/sprites/` で
- * 起こす（手順は `assets/portraits/README.md`）。**png は消していない。**
+ * 十枚とも 1254px 前後の透過 PNG。コミン（叔父）だけ 1312x1199 と縦横比が違う。
  */
-const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; height: number }> = {};
+const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; height: number }> = {
+  p_robert: { url: robertPortraitUrl, cx: 588, bottom: 1237, height: 1210 },
+  p_edward: { url: edwardPortraitUrl, cx: 593, bottom: 1243, height: 1233 },
+  p_nigel: { url: nigelPortraitUrl, cx: 595, bottom: 1245, height: 1210 },
+  p_campbell: { url: campbellPortraitUrl, cx: 571, bottom: 1231, height: 1201 },
+  p_fraser: { url: fraserPortraitUrl, cx: 590, bottom: 1237, height: 1193 },
+  p_wishart: { url: wishartPortraitUrl, cx: 619, bottom: 1231, height: 1187 },
+  p_james: { url: jamesPortraitUrl, cx: 597, bottom: 1238, height: 1216 },
+  e_hazelrig: { url: hazelrigPortraitUrl, cx: 593, bottom: 1231, height: 1203 },
+  e_comyn_r: { url: comynRPortraitUrl, cx: 630, bottom: 1197, height: 1180 },
+  // 盤には一度も立たない。第1章の前口上で刺されて終わる（`story/cameo.ts`）
+  c1_comyn: { url: comynJohnPortraitUrl, cx: 634, bottom: 1248, height: 1226 },
+};
 
 const sheetImages = new Map<string, HTMLImageElement>();
 

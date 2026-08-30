@@ -345,7 +345,7 @@ export function drawPrep(ctx: CanvasRenderingContext2D, c: Campaign, index: numb
     text(ctx, label, PREP_MENU_X, y, { size: 20, color: on ? '#ffffff' : '#b9c6e6' });
   }
   const sel = c.available()[0];
-  if (sel) drawFacePortrait(ctx, sel, 760, CANVAS_H - 60, 320, -1);
+  if (sel) drawFacePortrait(ctx, sel, 760, CANVAS_H - 60, 320, 1);
   if (!touchUI) {
     text(ctx, '↑↓ 選ぶ  /  Z 決定  /  X 戻る', CANVAS_W / 2, CANVAS_H - 30, { size: 14, align: 'center', color: '#7d8cb0' });
   }
@@ -390,7 +390,7 @@ export function drawPrepUnits(ctx: CanvasRenderingContext2D, c: Campaign, index:
   }
 
   const sel = c.available()[index];
-  if (sel) drawFacePortrait(ctx, sel, 760, CANVAS_H - 90, 300, -1);
+  if (sel) drawFacePortrait(ctx, sel, 760, CANVAS_H - 90, 300, 1);
 
   drawButtons(ctx, UNITS_BTN);
   if (!touchUI) {
@@ -448,7 +448,7 @@ export function drawPrepItems(ctx: CanvasRenderingContext2D, c: Campaign, unitIn
   }
   if (!rows.length) text(ctx, '何も持っていない', 92, ITEM_Y, { size: 15, color: '#6f7fa4' });
 
-  if (u) drawFacePortrait(ctx, u, 760, CANVAS_H - 90, 300, -1);
+  if (u) drawFacePortrait(ctx, u, 760, CANVAS_H - 90, 300, 1);
   drawButtons(ctx, ITEM_BTN);
   if (!touchUI) {
     text(ctx, '←→ 人を選ぶ  /  ↑↓ 品を選ぶ  /  Z 預ける・受け取る  /  X 戻る', CANVAS_W / 2, CANVAS_H - 30, {

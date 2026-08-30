@@ -1,4 +1,5 @@
 import { fontOf } from '../render/text';
+import { drawFacePortrait } from '../render/sprites';
 import type { Unit } from '../types';
 
 export interface Line {
@@ -51,7 +52,7 @@ const H = 640;
  * 付けていなかったが、**立ち絵をやめたので名札が話し手を指す。**
  */
 const BUBBLE = {
-  maxW: 720,
+  maxW: 620,
   minW: 280,
   padX: 32,
   padY: 34,
@@ -59,9 +60,12 @@ const BUBBLE = {
   radius: 20,
   /** 文字の大きさ。実機は 240px 幅に 16px なので、960px なら 28px 相当 */
   size: 28,
-  /** 吹き出しの底。ここから上へ伸びる。立ち絵をやめたので画面の下寄りに置く */
-  bottom: 520,
+  /** 吹き出しの底。ここから上へ伸びる */
+  bottom: 296,
 };
+
+/** 立ち絵（画面下端で切れる） */
+const PORTRAIT = { h: 344, leftX: 236, rightX: 724, baseY: 648 };
 
 /** 実機の吹き出しは白に近い薄灰。紙色ではない */
 const PAPER = '#eef0f6';
@@ -187,14 +191,12 @@ export class DialogueScene {
     const w = Math.min(BUBBLE.maxW, Math.max(BUBBLE.minW, Math.ceil(widest) + BUBBLE.padX * 2 + 30));
     const h = rows.length * BUBBLE.line + BUBBLE.padY * 2 - (BUBBLE.line - BUBBLE.size);
 
-    // **左右に寄せたまま置く。** 立ち絵は無いが、左の人と右の人で吹き出しの
-    // 位置が違えば、掛け合いのどちらが喋っているかは目で追える。しっぽは
-    // 指す先が無くなったので出さない。
+    // 話し手の頭の上に置く。真ん中に寄せると誰の台詞か分からなくなる
     const side = this.line.side;
-    const anchor = side === 'left' ? W * 0.36 : side === 'right' ? W * 0.64 : W / 2;
+    const anchor = side === 'left' ? PORTRAIT.leftX : side === 'right' ? PORTRAIT.rightX : W / 2;
     const x = Math.max(28, Math.min(W - 28 - w, anchor - w / 2));
     const y = BUBBLE.bottom - h;
-    return { rows, x, y, w, h, tailX: null };
+    return { rows, x, y, w, h, tailX: side ? anchor : null };
   }
 
   draw(ctx: CanvasRenderingContext2D) {
@@ -208,6 +210,19 @@ export class DialogueScene {
     gg.addColorStop(1, 'rgba(4,6,14,0.85)');
     ctx.fillStyle = gg;
     ctx.fillRect(0, H * 0.45, W, H * 0.55);
+
+    // 立ち絵。直近に喋った左右それぞれの人物を出しておく。枠なしで画面下端に立たせる。
+    // **元絵は全員が向かって左を向いている。** 左の枠は反転して内を向かせ、右はそのまま
+    const left = this.lastSpeakerOn('left');
+    const right = this.lastSpeakerOn('right');
+    if (right) {
+      const u = this.resolve(right.who!);
+      if (u) drawFacePortrait(ctx, u, PORTRAIT.rightX, PORTRAIT.baseY, PORTRAIT.h, 1, line.side !== 'right');
+    }
+    if (left) {
+      const u = this.resolve(left.who!);
+      if (u) drawFacePortrait(ctx, u, PORTRAIT.leftX, PORTRAIT.baseY, PORTRAIT.h, -1, line.side !== 'left');
+    }
 
     // 見出し
     if (this.script.title) {

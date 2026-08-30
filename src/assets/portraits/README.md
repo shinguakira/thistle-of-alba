@@ -7,36 +7,35 @@ twice, and so does this.
 
 ## The cast
 
-**There is none.** The Amagi portraits were drawn for a cast that no longer
-exists, and Shigeru's and Akira's — the two that were still being borrowed by
-the code — are gone. `PORTRAIT_UNITS` in `src/render/sprites.ts` is empty, and
-every speaking line in `/story.html` is marked as having no face.
+十枚ある。全部 1254px 前後の透過 PNG（コミン叔父だけ 1312x1199）で、
+油彩風・四分の三・向かって左向き。**アマギ編の四十枚とは無関係**で、あちらは
+使っていない（`PORTRAIT_UNITS` から外れたまま残置）。
 
-The set that has to be made is the Bruce campaign's: ロバート, エドワード,
-ニール, キャンベル, フレイザー, ウィシャート, ジェイムズ to start with, then the
-bosses — ヘイゼルリグ, ロバート・コミン — and ジョン・コミン, who never stands on
-a board and is a face and a name only. `specs/story/roster.md` is the list.
+| ファイル | id | |
+| --- | --- | --- |
+| `robert.png` | `p_robert` | ロバート・ブルース |
+| `edward.png` | `p_edward` | エドワード・ブルース |
+| `nigel.png` | `p_nigel` | ニール・ブルース |
+| `campbell.png` | `p_campbell` | ニール・キャンベル |
+| `fraser.png` | `p_fraser` | サイモン・フレイザー |
+| `wishart.png` | `p_wishart` | ウィシャート司教 |
+| `james.png` | `p_james` | ジェイムズ・ダグラス |
+| `hazelrig.png` | `e_hazelrig` | ヘイゼルリグ（序章の敵将） |
+| `comyn_r.png` | `e_comyn_r` | ロバート・コミン（第1章の敵将） |
+| `comyn_john.png` | `c1_comyn` | ジョン・コミン（盤に立たない） |
 
-**The first one drawn becomes the style image for the rest**, the way
-`shigeru.png` was. Pick it deliberately: everything after it inherits its
-palette, its line weight and its idea of a face. It should be Robert, because he
-is in more scenes than anyone and because the campaign is his.
+**`cx` / `bottom` / `height` は実測値。** 絵を差し替えたら測り直す ——
+アルファの通っている範囲の外接矩形を取り、`bottom` は下端の次の行、`height` は
+その高さ、`cx` は**中身の上から 12〜30% の帯**（＝頭）の横中心。肩まで含めて
+中心を取ると、肩の広い絵ほど顔が寄る。
 
-Draw them all at 128px with the head in the same place, so they can share
-`height: 128` in the registry — the face size comes from the frame, not from how
-far down each drawing happens to stop. Record `cx` (the column the face is
-centred on) and `bottom` (the row the drawing ends on) per file; without those
-two the faces slide around relative to each other.
-
-**One drawing per person, reused wherever they appear.** Commissioning a second
-portrait of somebody you already have gets you a different person wearing their
-name. Randolph is a player unit, an enemy and a player unit again; that is one
-picture, used three times.
+**次に描くもの** —— 第2章から先の人物。発注は [PROMPTS.md](PROMPTS.md) の
+書式に従い、`robert.png` を毎回 style_image として渡すこと。
 
 ## What goes wrong with the generator
 
-Everything below was learned the hard way on the Amagi set and still applies —
-it is about `generate-image-bitforge`, not about who is in the picture.
+以下はアマギ編の四十枚で踏んだ穴。**いまの十枚は ChatGPT で作ったので直接は当たらない**が、
+同じ失敗（画風の引きずり、二人写り、年齢が若く出る）はどの生成器でも起きる。
 
 **bitforge copies the style image hard, and that includes its palette.** Left
 alone it gave the whole cast Shigeru's cool lavender hair; a red-haired brawler
