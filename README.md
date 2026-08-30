@@ -52,6 +52,22 @@ oxfmt は Markdown を対象外にしている（表の桁揃えが全角文字�
 | [map-and-turns.md](specs/systems/map-and-turns.md) | 地形・移動・ターン進行・敵 AI |
 | [presentation.md](specs/systems/presentation.md) | 描画・カメラ・スプライト |
 
+**キャンペーンの設計は `specs/story/`。** 『Thistle of Alba』——
+一三〇六年二月、ダンフリーズの教会でロバート・ブルースが政敵を刺すところから、
+一三一四年六月のバノックバーンまで。全二十一章、実在の人物と土地だけで組んである。
+魔法もモンスターも飛行ユニットも無い。
+
+| | |
+| --- | --- |
+| [README.md](specs/story/README.md) | 読む順番と、この題材を選んだ理由 |
+| [world.md](specs/story/world.md) | 一二八六〜一三〇六年。ゲームが始まる前の二十年 |
+| [arc-structure.md](specs/story/arc-structure.md) | 五部・二十一章と、章をまたぐフラグ |
+| [schiltron.md](specs/story/schiltron.md) | 槍衾。隣接するほど強くなる歩兵の仕組み |
+| [reskin.md](specs/story/reskin.md) | 退役させるクラス・地形と、engine に足りない三つ |
+
+**まだ一行も実装されていない。** コードには旧アマギ編（全25章）が入ったままで、
+`specs/story/` は目標のほう、コードは現状のほう。
+
 ## 実装済みの要素
 
 **戦闘計算** —— GBA 系 FE の式そのまま。**命中判定は 2RN**、武器三すくみ（威力±1 /

@@ -106,5 +106,13 @@ code — combat arithmetic, the unit model, supports, terrain and the turn, and
 the presentation layer. Keep it true to the code; it is the reference, not a
 wish list.
 
+**`specs/story/`** is *Thistle of Alba* —— the Scottish Wars of Independence
+from the killing of John Comyn in February 1306 to Bannockburn in June 1314.
+Twenty-one chapters, real people, real places, no magic and no monsters.
+**None of it is built.** The engine still holds the old twenty-five-chapter
+Amagi campaign; the story specs are the target and the code is the present
+tense. `specs/story/reskin.md` lists the three engine changes the campaign
+needs and every class, terrain and weapon kind it retires.
+
 Everything that documented the deleted React implementation was removed with it.
 Git history has it.
