@@ -89,8 +89,8 @@ export function drawTitle(ctx: CanvasRenderingContext2D, index: number, hasSave:
   }
   ctx.restore();
 
-  text(ctx, 'アルバの薊', CANVAS_W / 2, 200, { size: 64, align: 'center', color: '#f0e6c8', bold: true });
-  text(ctx, 'ロバート・ブルース戦記　1306 - 1314', CANVAS_W / 2, 248, { size: 18, align: 'center', color: '#8fa6d8' });
+  text(ctx, 'THISTLE OF ALBA', CANVAS_W / 2, 200, { size: 56, align: 'center', color: '#f0e6c8', bold: true });
+  text(ctx, 'The War of Robert Bruce   1306 - 1314', CANVAS_W / 2, 248, { size: 18, align: 'center', color: '#8fa6d8' });
 
   // FE8 と同じ並び。中断があれば一番上に出て、それが既定になる
   const items: [string, boolean][] = [
