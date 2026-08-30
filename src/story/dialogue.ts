@@ -1,4 +1,3 @@
-import { drawFacePortrait } from '../render/sprites';
 import { fontOf } from '../render/text';
 import type { Unit } from '../types';
 
@@ -46,13 +45,13 @@ const W = 960;
 const H = 640;
 
 /**
- * 吹き出し。**FE8 のそれは台詞の量に合わせて縮み、話し手の頭の上に出る。**
+ * 吹き出し。**台詞の量に合わせて縮む。**
  *
- * 画面幅いっぱいの帯ではないし、名前の札も付かない —— 誰が喋っているかは
- * 立ち絵と、下へ伸びるしっぽが指す先で分かる、というのが原作の作り。
+ * 画面幅いっぱいの帯ではない。以前は「立ち絵としっぽが話し手を指す」ので名札を
+ * 付けていなかったが、**立ち絵をやめたので名札が話し手を指す。**
  */
 const BUBBLE = {
-  maxW: 620,
+  maxW: 720,
   minW: 280,
   padX: 32,
   padY: 34,
@@ -60,11 +59,9 @@ const BUBBLE = {
   radius: 20,
   /** 文字の大きさ。実機は 240px 幅に 16px なので、960px なら 28px 相当 */
   size: 28,
-  /** 吹き出しの底。ここから上へ伸びる */
-  bottom: 296,
+  /** 吹き出しの底。ここから上へ伸びる。立ち絵をやめたので画面の下寄りに置く */
+  bottom: 520,
 };
-/** 立ち絵（画面下端で切れる） */
-const PORTRAIT = { h: 344, leftX: 236, rightX: 724, baseY: 648 };
 
 /** 実機の吹き出しは白に近い薄灰。紙色ではない */
 const PAPER = '#eef0f6';
@@ -190,12 +187,14 @@ export class DialogueScene {
     const w = Math.min(BUBBLE.maxW, Math.max(BUBBLE.minW, Math.ceil(widest) + BUBBLE.padX * 2 + 30));
     const h = rows.length * BUBBLE.line + BUBBLE.padY * 2 - (BUBBLE.line - BUBBLE.size);
 
-    // 話し手の頭の上に置く。真ん中に寄せると誰の台詞か分からなくなる
+    // **左右に寄せたまま置く。** 立ち絵は無いが、左の人と右の人で吹き出しの
+    // 位置が違えば、掛け合いのどちらが喋っているかは目で追える。しっぽは
+    // 指す先が無くなったので出さない。
     const side = this.line.side;
-    const anchor = side === 'left' ? PORTRAIT.leftX : side === 'right' ? PORTRAIT.rightX : W / 2;
+    const anchor = side === 'left' ? W * 0.36 : side === 'right' ? W * 0.64 : W / 2;
     const x = Math.max(28, Math.min(W - 28 - w, anchor - w / 2));
     const y = BUBBLE.bottom - h;
-    return { rows, x, y, w, h, tailX: side ? anchor : null };
+    return { rows, x, y, w, h, tailX: null };
   }
 
   draw(ctx: CanvasRenderingContext2D) {
@@ -210,18 +209,6 @@ export class DialogueScene {
     ctx.fillStyle = gg;
     ctx.fillRect(0, H * 0.45, W, H * 0.55);
 
-    // 立ち絵（直近に喋った左右それぞれの人物を出しておく。枠なしで画面下端に立たせる）
-    const left = this.lastSpeakerOn('left');
-    const right = this.lastSpeakerOn('right');
-    if (right) {
-      const u = this.resolve(right.who!);
-      if (u) drawFacePortrait(ctx, u, PORTRAIT.rightX, PORTRAIT.baseY, PORTRAIT.h, -1, line.side !== 'right');
-    }
-    if (left) {
-      const u = this.resolve(left.who!);
-      if (u) drawFacePortrait(ctx, u, PORTRAIT.leftX, PORTRAIT.baseY, PORTRAIT.h, 1, line.side !== 'left');
-    }
-
     // 見出し
     if (this.script.title) {
       ctx.textAlign = 'center';
@@ -233,7 +220,7 @@ export class DialogueScene {
       ctx.fillText(this.script.title, W / 2, 60);
     }
 
-    // 吹き出し。**名前の札は付けない** —— 立ち絵としっぽが話し手を指す
+    // 吹き出しと名札
     const { rows, x, y, w, h, tailX } = this.layout(ctx);
     this.wrapped = rows;
 
@@ -252,6 +239,33 @@ export class DialogueScene {
     ctx.strokeStyle = FRAME;
     ctx.lineWidth = 3;
     ctx.stroke();
+
+    // ---- 名札。**立ち絵をやめたので、話し手を指すのはこれだけ。**
+    // 吹き出しの上辺にまたがせて、紙より濃い色で置く。ナレーションには付かない。
+    if (line.speaker) {
+      ctx.font = fontOf(20);
+      ctx.textAlign = 'left';
+      const nw = Math.ceil(ctx.measureText(line.speaker).width) + 34;
+      const nh = 38;
+      const nx = x + 20;
+      const ny = y - nh + 6;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 3;
+      ctx.beginPath();
+      ctx.roundRect(nx, ny, nw, nh, 8);
+      ctx.fillStyle = '#2b3350';
+      ctx.fill();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.roundRect(nx, ny, nw, nh, 8);
+      ctx.strokeStyle = '#c9a25a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#f0e6c8';
+      ctx.fillText(line.speaker, nx + 17, ny + 26);
+    }
 
     // 本文
     ctx.textAlign = 'left';

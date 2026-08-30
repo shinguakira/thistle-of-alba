@@ -539,66 +539,7 @@ export function shade(hex: string, f: number): string {
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
 
-const OUTLINE = '#221a2c';
-
 /**
- * FE の顔グラ風の目。外側の目尻を上げたアーモンド型で、
- * 虹彩は上下をまぶたで切り、上まつげを太く入れる。
- * dir = 1 なら目尻が右、-1 なら左。
- */
-function drawEye(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, iris: string, dir: number) {
-  const inner = x - dir * w;
-  const outer = x + dir * w;
-  const lidPath = () => {
-    ctx.beginPath();
-    ctx.moveTo(inner, y + h * 0.18);
-    ctx.quadraticCurveTo(x - dir * w * 0.25, y - h * 1.15, outer, y - h * 0.5);
-    ctx.quadraticCurveTo(x + dir * w * 0.2, y + h * 0.95, inner, y + h * 0.18);
-    ctx.closePath();
-  };
-
-  ctx.save();
-  lidPath();
-  ctx.fillStyle = '#fbf6ea';
-  ctx.fill();
-  ctx.clip();
-
-  // 虹彩（上下がまぶたで切れる）
-  const ix = x - dir * w * 0.08;
-  ctx.fillStyle = iris;
-  ctx.beginPath();
-  ctx.ellipse(ix, y - h * 0.1, w * 0.5, h * 1.0, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = shade(iris, 0.55);
-  ctx.beginPath();
-  ctx.ellipse(ix, y - h * 0.62, w * 0.5, h * 0.62, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#191320';
-  ctx.beginPath();
-  ctx.ellipse(ix, y - h * 0.12, w * 0.22, h * 0.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // ハイライト
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.beginPath();
-  ctx.ellipse(ix - dir * w * 0.22, y - h * 0.5, w * 0.16, h * 0.24, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // 上まぶた
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = Math.max(1.6, h * 0.4);
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(inner, y + h * 0.18);
-  ctx.quadraticCurveTo(x - dir * w * 0.25, y - h * 1.15, outer, y - h * 0.5);
-  ctx.stroke();
-  // 下まぶた（細く）
-  ctx.lineWidth = Math.max(1, h * 0.14);
-  ctx.beginPath();
-  ctx.moveTo(inner + dir * w * 0.25, y + h * 0.42);
-  ctx.quadraticCurveTo(x + dir * w * 0.3, y + h * 0.82, outer, y - h * 0.42);
-  ctx.stroke();
-}
 
 /** 立ち絵を持つユニットを描く。まだ読み込めていなければ false を返す */
 /**
@@ -636,13 +577,18 @@ function drawPortraitImage(
 }
 
 /**
- * 会話パート用の立ち絵。cx は顔の中心 X、baseY は胸の切れる位置、h はバスト全体
+ * 会話パートの立ち絵。cx は顔の中心 X、baseY は胸の切れる位置、h はバスト全体
  * の高さ。
  *
- * **喋る顔は全員が描き起こしの一枚絵**で、`PORTRAIT_UNITS` に載っている。
- * ここから下のコード描画は、登録の無いユニット —— 名前のない敵や村人 —— の
- * 受け皿。GBA 系 FE の顔グラに寄せて、髪のシルエットを大きく・目を大きく・
- * 3/4 向きで組む。
+ * **顔が無ければ、何も描かない。**
+ *
+ * ここには以前、クラスの色から顔を組み立てるコードがあった。目も鼻も口も頬も
+ * 描くのに髪型は一種類しかなく、誰を出しても同じ人形が別の色で出てくる ——
+ * 気味が悪いだけで、誰が喋っているのかも分からない。**中途半端に人の顔をした
+ * ものは、顔が無いことより悪い。**
+ *
+ * 話し手は吹き出しの名札としっぽが指す（`story/dialogue.ts`）。絵が要るなら
+ * `PORTRAIT_UNITS` に本物を載せる。それまでは空白でよい。
  */
 export function drawFacePortrait(
   ctx: CanvasRenderingContext2D,
@@ -653,176 +599,7 @@ export function drawFacePortrait(
   facing: number,
   dim = false,
 ) {
-  if (drawPortraitImage(ctx, u, cx, baseY, h, facing, dim)) return;
-
-  const cls = classOf(u.classId);
-  const hair = HAIR[u.classId] ?? '#4a3a30';
-  const hairDark = shade(hair, 0.62);
-  const hairLight = shade(hair, 1.3);
-  const iris = u.team === 'player' ? shade(cls.color, 1.25) : '#b8484a';
-
-  const eyeY = baseY - h * 0.55; // 目の高さ
-  const fw = h * 0.155; // 顔の半幅
-  const fh = h * 0.21; // 目からあごまで
-  const f = facing >= 0 ? 1 : -1;
-  const cheek = cx + f * fw * 0.1; // 3/4 向きのぶん、パーツを少し寄せる
-
-  ctx.save();
-  // 喋っていない側は暗くする
-  if (dim) ctx.filter = 'brightness(0.42) saturate(0.65)';
-  ctx.lineJoin = 'round';
-
-  // ---- 髪（後ろ）: 顔より一回り大きいシルエットを肩まで垂らす
-  ctx.fillStyle = hairDark;
-  ctx.beginPath();
-  ctx.moveTo(cx - fw * 1.46, eyeY + fh * 0.4);
-  ctx.quadraticCurveTo(cx - fw * 1.62, eyeY - fh * 1.5, cx, eyeY - fh * 1.78);
-  ctx.quadraticCurveTo(cx + fw * 1.62, eyeY - fh * 1.5, cx + fw * 1.46, eyeY + fh * 0.4);
-  ctx.quadraticCurveTo(cx + fw * 1.72, eyeY + fh * 1.7, cx + fw * 1.38, eyeY + fh * 2.9);
-  ctx.lineTo(cx - fw * 1.5, eyeY + fh * 2.9);
-  ctx.quadraticCurveTo(cx - fw * 1.74, eyeY + fh * 1.6, cx - fw * 1.46, eyeY + fh * 0.4);
-  ctx.closePath();
-  ctx.fill();
-
-  // ---- 肩・胴（画面下で切れる）
-  ctx.fillStyle = shade(cls.color, 0.9);
-  ctx.beginPath();
-  ctx.moveTo(cx - h * 0.44, baseY + h * 0.02);
-  ctx.quadraticCurveTo(cx - h * 0.32, eyeY + fh * 1.42, cx - h * 0.095, eyeY + fh * 1.2);
-  ctx.lineTo(cx + h * 0.095, eyeY + fh * 1.2);
-  ctx.quadraticCurveTo(cx + h * 0.32, eyeY + fh * 1.42, cx + h * 0.44, baseY + h * 0.02);
-  ctx.closePath();
-  ctx.fill();
-
-  // 襟
-  ctx.fillStyle = cls.accent;
-  ctx.beginPath();
-  ctx.moveTo(cx - h * 0.115, eyeY + fh * 1.2);
-  ctx.lineTo(cx, eyeY + fh * 1.92);
-  ctx.lineTo(cx + h * 0.115, eyeY + fh * 1.2);
-  ctx.closePath();
-  ctx.fill();
-
-  // 首
-  ctx.fillStyle = shade(SKIN, 0.84);
-  ctx.beginPath();
-  ctx.moveTo(cx - fw * 0.42, eyeY + fh * 0.62);
-  ctx.lineTo(cx + fw * 0.42, eyeY + fh * 0.62);
-  ctx.lineTo(cx + fw * 0.5, eyeY + fh * 1.32);
-  ctx.lineTo(cx - fw * 0.5, eyeY + fh * 1.32);
-  ctx.closePath();
-  ctx.fill();
-
-  // ---- 顔（あごを細く）
-  ctx.fillStyle = SKIN;
-  ctx.beginPath();
-  ctx.moveTo(cx - fw, eyeY - fh * 0.12);
-  ctx.quadraticCurveTo(cx - fw * 0.92, eyeY + fh * 0.6, cheek + fw * 0.02, eyeY + fh);
-  ctx.quadraticCurveTo(cx + fw * 0.92, eyeY + fh * 0.6, cx + fw, eyeY - fh * 0.12);
-  ctx.quadraticCurveTo(cx + fw * 0.96, eyeY - fh * 1.18, cx, eyeY - fh * 1.24);
-  ctx.quadraticCurveTo(cx - fw * 0.96, eyeY - fh * 1.18, cx - fw, eyeY - fh * 0.12);
-  ctx.closePath();
-  ctx.fill();
-
-  // 耳
-  ctx.fillStyle = shade(SKIN, 0.93);
-  ctx.beginPath();
-  ctx.ellipse(cx - f * fw * 0.99, eyeY + fh * 0.1, fw * 0.13, fh * 0.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // ---- 目（アーモンド型・寄せ気味）
-  const eyeW = fw * 0.28;
-  const eyeH = fh * 0.2;
-  const gap = fw * 0.44;
-  drawEye(ctx, cheek - gap, eyeY, eyeW * (f > 0 ? 0.86 : 1), eyeH, iris, -1);
-  drawEye(ctx, cheek + gap, eyeY, eyeW * (f > 0 ? 1 : 0.86), eyeH, iris, 1);
-
-  // 眉
-  ctx.strokeStyle = hairDark;
-  ctx.lineWidth = Math.max(1.8, fh * 0.075);
-  ctx.lineCap = 'round';
-  for (const d of [-1, 1]) {
-    const bx = cheek + d * gap;
-    ctx.beginPath();
-    ctx.moveTo(bx - d * eyeW * 1.15, eyeY - fh * 0.38);
-    ctx.quadraticCurveTo(bx, eyeY - fh * 0.5, bx + d * eyeW * 1.0, eyeY - fh * 0.33);
-    ctx.stroke();
-  }
-
-  // 鼻と口
-  ctx.strokeStyle = shade(SKIN, 0.72);
-  ctx.lineWidth = Math.max(1.2, fh * 0.05);
-  ctx.beginPath();
-  ctx.moveTo(cheek + f * fw * 0.1, eyeY + fh * 0.26);
-  ctx.lineTo(cheek + f * fw * 0.16, eyeY + fh * 0.4);
-  ctx.stroke();
-  ctx.strokeStyle = '#9c5c4c';
-  ctx.beginPath();
-  ctx.moveTo(cheek - fw * 0.1, eyeY + fh * 0.62);
-  ctx.quadraticCurveTo(cheek, eyeY + fh * 0.68, cheek + fw * 0.1, eyeY + fh * 0.62);
-  ctx.stroke();
-
-  // 頬
-  ctx.fillStyle = 'rgba(228,126,118,0.25)';
-  for (const d of [-1, 1]) {
-    ctx.beginPath();
-    ctx.ellipse(cheek + d * fw * 0.62, eyeY + fh * 0.34, fw * 0.2, fh * 0.11, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // ---- 前髪: 額を覆い、毛先を目の上まで尖らせる
-  ctx.fillStyle = hair;
-  ctx.beginPath();
-  ctx.moveTo(cx - fw * 1.2, eyeY + fh * 0.1);
-  ctx.quadraticCurveTo(cx - fw * 1.34, eyeY - fh * 1.36, cx, eyeY - fh * 1.62);
-  ctx.quadraticCurveTo(cx + fw * 1.34, eyeY - fh * 1.36, cx + fw * 1.2, eyeY + fh * 0.1);
-  // 毛先（右から左へジグザグに戻る。眉の上で止める）
-  ctx.lineTo(cx + fw * 1.02, eyeY - fh * 0.58);
-  ctx.lineTo(cx + fw * 0.74, eyeY - fh * 0.3);
-  ctx.lineTo(cx + fw * 0.46, eyeY - fh * 0.84);
-  ctx.lineTo(cx + fw * 0.1, eyeY - fh * 0.5);
-  ctx.lineTo(cx - fw * 0.24, eyeY - fh * 0.92);
-  ctx.lineTo(cx - fw * 0.6, eyeY - fh * 0.46);
-  ctx.lineTo(cx - fw * 0.86, eyeY - fh * 0.88);
-  ctx.lineTo(cx - fw * 1.04, eyeY - fh * 0.38);
-  ctx.closePath();
-  ctx.fill();
-
-  // 顔の横を縁取る髪
-  ctx.fillStyle = hair;
-  for (const d of [-1, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(cx + d * fw * 1.02, eyeY - fh * 0.75);
-    ctx.quadraticCurveTo(cx + d * fw * 1.42, eyeY + fh * 0.2, cx + d * fw * 1.24, eyeY + fh * 1.5);
-    ctx.lineTo(cx + d * fw * 0.86, eyeY + fh * 1.15);
-    ctx.quadraticCurveTo(cx + d * fw * 1.02, eyeY + fh * 0.2, cx + d * fw * 0.9, eyeY - fh * 0.6);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // 髪のハイライト
-  ctx.fillStyle = hairLight;
-  ctx.beginPath();
-  ctx.ellipse(cx - f * fw * 0.2, eyeY - fh * 1.12, fw * 0.66, fh * 0.14, -f * 0.14, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 王冠（ボス）
-  if (u.isBoss) {
-    ctx.fillStyle = '#ffd45c';
-    ctx.strokeStyle = shade('#ffd45c', 0.6);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cx - fw * 0.8, eyeY - fh * 1.5);
-    ctx.lineTo(cx - fw * 0.42, eyeY - fh * 2.05);
-    ctx.lineTo(cx, eyeY - fh * 1.55);
-    ctx.lineTo(cx + fw * 0.42, eyeY - fh * 2.05);
-    ctx.lineTo(cx + fw * 0.8, eyeY - fh * 1.5);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  ctx.restore();
+  drawPortraitImage(ctx, u, cx, baseY, h, facing, dim);
 }
 
 export function drawHpBar(
