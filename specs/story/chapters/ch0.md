@@ -33,15 +33,16 @@ statement is that fighting your way through is not the answer.
 
 ## Roster
 
-Deploy 4. `p_robert`, `p_edward`, `p_nigel`, `p_campbell`. All four forced.
+Deploy 5 — the whole starting band: `p_robert`, `p_edward`, `p_nigel`,
+`p_campbell`, `p_fraser`. Nobody sits out a tutorial.
 
 ## Events
 
 | turn | what |
 | --- | --- |
 | 1 | opening script at the gallows |
-| 2 | `e_hazelrig` and six `soldier` seal the south road behind the party |
-| 4 | two `cavalier` reinforce at the north bridge — the escape tile is contested |
+| 2 | `e_hazelrig` and two `soldier` seal the south road behind the party |
+| 4 | two `cavalier` reinforce north of the town — the escape tile is contested |
 | — | the schiltron tooltip does **not** fire here; ch2 does that |
 
 ## What the script carries

@@ -98,6 +98,29 @@ export function terrainAtPos(p: Pos) {
   return terrainAt(MAP, p.x, p.y);
 }
 
+/**
+ * 槍衾（schiltron）。**上下左右に並んだ、槍を持った歩兵の数。**
+ *
+ * 一人では何でもない。二百人だと馬が入らない。ウォレスはフォルカークでこれを
+ * 立たせたまま使って弓に崩され、ブルースは動かせるように鍛えた —— その差が
+ * 第19章と終章の差になる。
+ *
+ * **効くのは騎馬が相手のときだけ。** 歩兵にも弓にも何も乗らない。壁として置いて
+ * 放っておけるものにしないための線引きで、崩し方は史実と同じく弓。
+ */
+function schiltron(u: Unit, pos: Pos, units: Unit[]): number {
+  if (classOf(u.classId).moveType !== 'foot') return 0;
+  if (equippedWeapon(u)?.type !== 'lance') return 0;
+  let n = 0;
+  for (const o of units) {
+    if (o.id === u.id || o.dead || o.team !== u.team) continue;
+    if (Math.abs(o.x - pos.x) + Math.abs(o.y - pos.y) !== 1) continue;
+    if (classOf(o.classId).moveType !== 'foot') continue;
+    if (equippedWeapon(o)?.type === 'lance') n++;
+  }
+  return n;
+}
+
 /** 特効が乗るか。武器の特効タグ + 司祭の「魔物特効」 */
 function isEffective(attacker: Unit, w: Weapon | undefined, defender: Unit): boolean {
   if (!w) return false;
@@ -123,6 +146,8 @@ interface SideView {
   defTerrain: number;
   avoTerrain: number;
   effective: boolean;
+  /** 槍衾の数。騎馬が相手のときだけ効く */
+  schiltron: number;
   support: SupportBonus;
 }
 
@@ -137,6 +162,8 @@ function clamp(v: number, lo: number, hi: number) {
 }
 
 interface RawSide {
+  /** 隣に並んだ槍の数。forecast で数えて渡す */
+  schiltron: number;
   unit: Unit;
   pos: Pos;
   weapon?: Weapon;
@@ -156,7 +183,10 @@ function rawStats(me: RawSide, foe: RawSide, distance: number) {
   const magical = !!w?.magical;
   const s = effStats(me.unit);
   const power = magical ? s.mag : s.str;
-  const effective = isEffective(me.unit, w, foe.unit);
+  // 槍衾。**騎馬が相手のときだけ**乗る —— 歩兵にも弓にも何も起きない
+  const vsMounted = classOf(foe.unit.classId).moveType === 'mounted';
+  const wall = vsMounted ? me.schiltron : 0;
+  const effective = isEffective(me.unit, w, foe.unit) || (wall >= 2 && w?.type === 'lance');
   const mt = w ? (effective ? w.mt * EFFECTIVE_MULTIPLIER : w.mt) : 0;
   const atk = w ? power + mt + triMt + me.support.atk : 0;
 
@@ -171,10 +201,10 @@ function rawStats(me: RawSide, foe: RawSide, distance: number) {
   const keeps = raw.id === 'fort' || raw.id === 'gate' || raw.id === 'throne';
   const terrain = flier && !keeps ? { ...raw, avo: 0, def: 0, res: 0 } : raw;
   const as = attackSpeed(me.unit, w);
-  const avo = as * 2 + s.lck + terrain.avo + me.support.avo;
+  const avo = as * 2 + s.lck + terrain.avo + me.support.avo + wall * 10;
   const ddg = s.lck + me.support.ddg;
 
-  return { w, canAttack, atk, hit, crit, avo, ddg, as, tri, magical, terrain, effective };
+  return { w, canAttack, atk, hit, crit, avo, ddg, as, tri, magical, terrain, effective, wall };
 }
 
 export function forecast(aUnit: Unit, aPos: Pos, dUnit: Unit, dPos: Pos, units: Unit[] = []): Forecast {
@@ -183,12 +213,14 @@ export function forecast(aUnit: Unit, aPos: Pos, dUnit: Unit, dPos: Pos, units: 
     unit: aUnit,
     pos: aPos,
     weapon: battleWeapon(aUnit),
+    schiltron: units.length ? schiltron(aUnit, aPos, units) : 0,
     support: units.length ? supportBonus(aUnit, units, aPos) : ZERO_BONUS,
   };
   const d: RawSide = {
     unit: dUnit,
     pos: dPos,
     weapon: battleWeapon(dUnit),
+    schiltron: units.length ? schiltron(dUnit, dPos, units) : 0,
     support: units.length ? supportBonus(dUnit, units, dPos) : ZERO_BONUS,
   };
 
@@ -198,8 +230,8 @@ export function forecast(aUnit: Unit, aPos: Pos, dUnit: Unit, dPos: Pos, units: 
   // 玉座は魔防を上げる。守備と違って地形の def ではなく能力側に乗る。
   const aRes = ra.terrain.res ?? 0;
   const dRes = rd.terrain.res ?? 0;
-  const aDefStat = (rd.magical ? aUnit.stats.res + aRes : aUnit.stats.def) + a.support.def;
-  const dDefStat = (ra.magical ? dUnit.stats.res + dRes : dUnit.stats.def) + d.support.def;
+  const aDefStat = (rd.magical ? aUnit.stats.res + aRes : aUnit.stats.def) + a.support.def + ra.wall;
+  const dDefStat = (ra.magical ? dUnit.stats.res + dRes : dUnit.stats.def) + d.support.def + rd.wall;
 
   const aDamage = Math.max(0, ra.atk - (dDefStat + rd.terrain.def));
   const dDamage = Math.max(0, rd.atk - (aDefStat + ra.terrain.def));
@@ -222,6 +254,7 @@ export function forecast(aUnit: Unit, aPos: Pos, dUnit: Unit, dPos: Pos, units: 
     defTerrain: ra.terrain.def,
     avoTerrain: ra.terrain.avo,
     effective: ra.effective,
+    schiltron: ra.wall,
     support: a.support,
   };
   const defender: SideView = {
@@ -239,6 +272,7 @@ export function forecast(aUnit: Unit, aPos: Pos, dUnit: Unit, dPos: Pos, units: 
     defTerrain: rd.terrain.def,
     avoTerrain: rd.terrain.avo,
     effective: rd.effective,
+    schiltron: rd.wall,
     support: d.support,
   };
 

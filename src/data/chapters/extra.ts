@@ -3,10 +3,11 @@ import type { Seed } from '../roster';
 import type { Stats } from '../../types';
 
 /**
- * 本編の外にある戦い。FE8 のヴァルニの塔と、ワールドマップを彷徨く魔物の群れに
+ * 本編の外にある戦い。取り残された守備隊の詰所と、国境を荒らして回る一団に
  * 当たる。章の進行には数えないので、勝っても cleared は進まない。
  *
- * どちらも目標は全滅で、話も無い。経験値と所持金のためだけにある。
+ * どちらも目標は全滅で、話も無い。経験値と所持金のためだけにある。魔物は出ない ——
+ * この編成に魔物は居ない（`specs/story/reskin.md`）。
  */
 function st(
   hp: number,
@@ -23,7 +24,7 @@ function st(
   return { hp, str, mag, skl, spd, lck, def, res, con, mov };
 }
 
-function monster(id: string, name: string, classId: string, level: number, x: number, y: number, weapon: string): Seed {
+function foe(id: string, name: string, classId: string, level: number, x: number, y: number, weapon: string): Seed {
   const s = level;
   return {
     id,
@@ -40,9 +41,9 @@ function monster(id: string, name: string, classId: string, level: number, x: nu
   };
 }
 
-/** 塔。狭い縦長の階で、四方から寄ってくる */
+/** 詰所。狭い縦長の階で、四方から寄ってくる */
 export const TOWER: ChapterDef = {
-  title: '影の塔',
+  title: '守備隊の詰所',
   map: [
     'wwwwwwwwwwwwwwwwwwww',
     'wwwww..F...F..wwwwww',
@@ -72,28 +73,28 @@ export const TOWER: ChapterDef = {
     { x: 11, y: 11 },
   ],
   enemies: [
-    monster('tw1', '屍兵', 'revenant', 6, 6, 2, 'claw'),
-    monster('tw2', '屍兵', 'revenant', 6, 13, 2, 'claw'),
-    monster('tw3', 'バエル', 'bael', 7, 5, 6, 'fang'),
-    monster('tw4', 'バエル', 'bael', 7, 14, 6, 'fang'),
-    monster('tw5', 'モーグル', 'mogall', 8, 9, 1, 'evilEye'),
-    monster('tw6', 'モーグル', 'mogall', 8, 10, 1, 'evilEye'),
-    monster('tw7', 'ガーゴイル', 'gargoyle', 8, 7, 4, 'ironLance'),
-    monster('tw8', 'ガーゴイル', 'gargoyle', 8, 12, 4, 'ironLance'),
+    foe('tw1', '兵士', 'soldier', 6, 6, 2, 'ironLance'),
+    foe('tw2', '兵士', 'soldier', 6, 13, 2, 'ironLance'),
+    foe('tw3', '傭兵', 'mercenary', 7, 5, 6, 'ironSword'),
+    foe('tw4', '傭兵', 'mercenary', 7, 14, 6, 'ironSword'),
+    foe('tw5', '狩人', 'eArcher', 8, 9, 1, 'ironBow'),
+    foe('tw6', '狩人', 'eArcher', 8, 10, 1, 'ironBow'),
+    foe('tw7', '山賊', 'brigand', 8, 7, 4, 'ironAxe'),
+    foe('tw8', '山賊', 'brigand', 8, 12, 4, 'ironAxe'),
   ],
   villages: [],
   chests: [],
   shop: [],
   reinforcements: [
-    { turn: 3, at: { x: 9, y: 1 }, seed: monster('tw9', '屍兵', 'revenant', 7, 9, 1, 'claw') },
-    { turn: 3, at: { x: 10, y: 1 }, seed: monster('tw10', '屍兵', 'revenant', 7, 10, 1, 'claw') },
-    { turn: 6, at: { x: 9, y: 1 }, seed: monster('tw11', 'バエル', 'bael', 9, 9, 1, 'fang') },
+    { turn: 3, at: { x: 9, y: 1 }, seed: foe('tw9', '兵士', 'soldier', 7, 9, 1, 'ironLance') },
+    { turn: 3, at: { x: 10, y: 1 }, seed: foe('tw10', '兵士', 'soldier', 7, 10, 1, 'ironLance') },
+    { turn: 6, at: { x: 9, y: 1 }, seed: foe('tw11', '傭兵', 'mercenary', 9, 9, 1, 'ironSword') },
   ],
 };
 
-/** ワールドマップを彷徨く群れ。小さく、短く終わる */
+/** ワールドマップを流れていく一団。小さく、短く終わる */
 export const SKIRMISH: ChapterDef = {
-  title: '魔物の群れ',
+  title: '国境の荒らし',
   map: [
     'wwwwwwwwwwwwwwwwwwww',
     'w,,..f.....f....,,,w',
@@ -123,11 +124,11 @@ export const SKIRMISH: ChapterDef = {
     { x: 11, y: 10 },
   ],
   enemies: [
-    monster('sk1', '屍兵', 'revenant', 4, 5, 3, 'claw'),
-    monster('sk2', '屍兵', 'revenant', 4, 14, 3, 'claw'),
-    monster('sk3', 'バエル', 'bael', 5, 9, 2, 'fang'),
-    monster('sk4', 'モーグル', 'mogall', 5, 10, 2, 'evilEye'),
-    monster('sk5', 'ガーゴイル', 'gargoyle', 5, 3, 6, 'ironLance'),
+    foe('sk1', '兵士', 'soldier', 4, 5, 3, 'ironLance'),
+    foe('sk2', '兵士', 'soldier', 4, 14, 3, 'ironLance'),
+    foe('sk3', '傭兵', 'mercenary', 5, 9, 2, 'ironSword'),
+    foe('sk4', '狩人', 'eArcher', 5, 10, 2, 'ironBow'),
+    foe('sk5', '山賊', 'brigand', 5, 3, 6, 'ironAxe'),
   ],
   villages: [],
   chests: [],

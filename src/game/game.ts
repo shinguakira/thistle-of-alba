@@ -1501,6 +1501,17 @@ export class Game {
         u.acted = true;
         this.units.push(u);
       }
+      // **生きたまま盤から外す。** 討ち取ってはいないので slain には載らない ——
+      // 第7章で退いたランドルフを第12章が説得できるのは、ここで死んでいないから
+      if (e.withdraw) {
+        const u = this.byId(e.withdraw);
+        if (u && !u.dead) {
+          u.escaped = true;
+          u.acted = true;
+          this.units = this.units.filter((x) => x !== u);
+          this.log(`${u.name} は退いた`);
+        }
+      }
       if (e.kill) {
         const u = this.byId(e.kill);
         if (u && !u.dead) {

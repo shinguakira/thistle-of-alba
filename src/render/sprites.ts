@@ -1,81 +1,53 @@
 import { classOf } from '../data/classes';
 import { battleWeapon, equippedWeapon } from '../battle/combat';
 import type { Unit, WeaponType } from '../types';
-import akiraPortraitUrl from '../assets/portraits/akira.png';
-import halvarPortraitUrl from '../assets/portraits/halvar.png';
-import fennPortraitUrl from '../assets/portraits/fenn.png';
-import nadinePortraitUrl from '../assets/portraits/nadine.png';
-import vivianePortraitUrl from '../assets/portraits/viviane.png';
-import braskPortraitUrl from '../assets/portraits/brask.png';
-import rodericPortraitUrl from '../assets/portraits/roderic.png';
-import aerynPortraitUrl from '../assets/portraits/aeryn.png';
-import varroPortraitUrl from '../assets/portraits/varro.png';
-import wulframPortraitUrl from '../assets/portraits/wulfram.png';
-import ezrinPortraitUrl from '../assets/portraits/ezrin.png';
-import ilsePortraitUrl from '../assets/portraits/ilse.png';
-import takeshiPortraitUrl from '../assets/portraits/takeshi.png';
-import aldPortraitUrl from '../assets/portraits/ald.png';
-import brynPortraitUrl from '../assets/portraits/bryn.png';
-import corwinPortraitUrl from '../assets/portraits/corwin.png';
-import elinPortraitUrl from '../assets/portraits/elin.png';
-import garethPortraitUrl from '../assets/portraits/gareth.png';
-import hagenPortraitUrl from '../assets/portraits/hagen.png';
-import lisettePortraitUrl from '../assets/portraits/lisette.png';
-import mirellePortraitUrl from '../assets/portraits/mirelle.png';
-import olrikPortraitUrl from '../assets/portraits/olrik.png';
-import shigeruPortraitUrl from '../assets/portraits/shigeru.png';
-import vidarPortraitUrl from '../assets/portraits/vidar.png';
-// アーク3〜5で口をきく面々。同じ手順（シゲルの一枚を style_image に）で起こした
-import jornPortraitUrl from '../assets/portraits/jorn.png';
-import selmaPortraitUrl from '../assets/portraits/selma.png';
-import rolfPortraitUrl from '../assets/portraits/rolf.png';
-import targPortraitUrl from '../assets/portraits/targ.png';
-import verdaPortraitUrl from '../assets/portraits/verda.png';
-import kevePortraitUrl from '../assets/portraits/keve.png';
-import haugPortraitUrl from '../assets/portraits/haug.png';
-import halvikPortraitUrl from '../assets/portraits/halvik.png';
-import dorgPortraitUrl from '../assets/portraits/dorg.png';
-import sorgPortraitUrl from '../assets/portraits/sorg.png';
-import volkerPortraitUrl from '../assets/portraits/volker.png';
-import keeperPortraitUrl from '../assets/portraits/keeper.png';
-import wardenPortraitUrl from '../assets/portraits/warden.png';
-import gerhardPortraitUrl from '../assets/portraits/gerhard.png';
-import rearPortraitUrl from '../assets/portraits/rear.png';
 import akiraSheetUrl from '../assets/sprites/akira-sheet.png';
 import shigeruSheetUrl from '../assets/sprites/shigeru-sheet.png';
 
 const SKIN = '#f0c9a0';
+/**
+ * コード描画の顔に使う髪の色。**クラスごとに一色。**
+ *
+ * 一三〇六年のスコットランドなので、**人の髪にある色しか置かない。** 青や紫は
+ * 退役したクラスに残っているだけで、この編成では引かれない。
+ */
 const HAIR: Record<string, string> = {
-  lord: '#7fd0d8',
-  cavalier: '#e2d16a',
-  fighter: '#b34a2a',
-  archer: '#e0a04a',
-  mage: '#5f4a9c',
-  cleric: '#e8b8c8',
-  pegasus: '#7ec8e0',
-  monk: '#e8d8a0',
-  masterLord: '#7fd0d8',
-  paladin: '#e2d16a',
-  greatKnight: '#c8ccd8',
-  warrior: '#b34a2a',
-  berserker: '#d85a3a',
-  sniper: '#e0a04a',
-  ranger: '#c8b060',
-  sage: '#5f4a9c',
-  mageKnight: '#7a68c0',
-  bishop: '#e8d8a0',
-  valkyrie: '#e8b8c8',
-  falcoknight: '#7ec8e0',
-  wyvernKnight: '#4a8f7a',
+  lord: '#3a2a20',
+  masterLord: '#3a2a20',
+  cavalier: '#5a4030',
+  paladin: '#5a4030',
+  greatKnight: '#6a6258',
+  fighter: '#7a3a24',
+  warrior: '#7a3a24',
+  berserker: '#8a4028',
+  archer: '#8a6a40',
+  sniper: '#8a6a40',
+  ranger: '#7a6038',
+  thief: '#241c1a',
+  rogue: '#241c1a',
+  assassin: '#1c1614',
+  cleric: '#a89880',
+  bishop: '#b0a488',
+  monk: '#9a8c70',
+  troubadour: '#6a3826',
+  valkyrie: '#6a3826',
+  dancer: '#9a7a4a',
 
   brigand: '#3a2a22',
   mercenary: '#c8c2b4',
   soldier: '#4a3a52',
   eArcher: '#6a4a30',
-  shaman: '#2c2036',
   knight: '#3a3f5a',
   general: '#2a1c26',
 
+  // ---- 退役。この編成では引かれない（`specs/story/reskin.md`）
+  mage: '#5f4a9c',
+  sage: '#5f4a9c',
+  mageKnight: '#7a68c0',
+  shaman: '#2c2036',
+  pegasus: '#7ec8e0',
+  falcoknight: '#7ec8e0',
+  wyvernKnight: '#4a8f7a',
   revenant: '#7f8f72',
   bael: '#3a2418',
   mogall: '#2a1a38',
@@ -324,10 +296,17 @@ const AKIRA_CLIPS: Record<Clip, SheetClip> = {
 /**
  * 絵は 84px の枠いっぱいには描かれていない。足元の行が違うので、枠ではなくこの
  * 行を基準に置かないとユニットごとに浮く。全コマを走査した最下端の一つ下。
+ *
+ * **二枚とも仮。** シートはアマギ編のシゲルとアキラの登録から起こしたもので、
+ * ブルースでもキャンベルでもない。それでも当てているのは、盤の上の絵は 16px の
+ * 影絵で、「剣を持った若い男」「槍を持った騎手」までしか描いていないから ——
+ * 顔は別で、そちらは `PORTRAIT_UNITS` のとおり当てていない。
+ *
+ * 差し替えは `tools/sprites/` の登録から。**png は消していない。**
  */
 const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<Clip, SheetClip> }> = {
-  p_shigeru: { url: shigeruSheetUrl, bottom: 81, clips: SHIGERU_CLIPS },
-  p_akira: { url: akiraSheetUrl, bottom: 73, clips: AKIRA_CLIPS },
+  p_robert: { url: shigeruSheetUrl, bottom: 81, clips: SHIGERU_CLIPS },
+  p_campbell: { url: akiraSheetUrl, bottom: 73, clips: AKIRA_CLIPS },
 };
 
 /**
@@ -338,63 +317,12 @@ const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<C
  * 顔の中心の列、`bottom` は絵の下端の行、`height` は髪の先から下端までの高さ。
  * この三つが無いと、枠を基準に置いたときに顔の位置が絵ごとにずれる。
  *
- * 絵ごとに大きさが違ってよい。シゲルは 128px、アキラは 220px で、解像度も画風も
- * 揃っていない。
+ * **いまは空。** `assets/portraits/` に入っている四十枚はアマギ編の顔で、
+ * ロバート・ブルースの一党ではない。別人の顔を貼るくらいなら、`drawFacePortrait`
+ * のコード描画に落としたほうが嘘が少ない —— 絵が要るなら `tools/sprites/` で
+ * 起こす（手順は `assets/portraits/README.md`）。**png は消していない。**
  */
-const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; height: number }> = {
-  p_shigeru: { url: shigeruPortraitUrl, cx: 56.5, bottom: 128, height: 120 },
-  // 本編では「ジェイガン」と名乗る。id が本名なのは、絵と仕様書を辿れるように
-  // するため
-  p_akira: { url: akiraPortraitUrl, cx: 112, bottom: 220, height: 220 },
-  // 残りの自軍六人と、会話に出る二人。シゲルの一枚を style_image にして起こした
-  // ので画風は同じ系統で、height は 128 で揃えてある —— 同じ枠に同じ寄りで
-  // 描かれているので、顔の大きさは絵の高さではなく枠の高さで揃う。bottom だけ
-  // 絵ごとに違うのは、胸から下がどこで切れているかが違うため。
-  p_gareth: { url: garethPortraitUrl, cx: 63.5, bottom: 120, height: 128 },
-  p_bryn: { url: brynPortraitUrl, cx: 64, bottom: 124, height: 128 },
-  p_lisette: { url: lisettePortraitUrl, cx: 63.5, bottom: 128, height: 128 },
-  p_mirelle: { url: mirellePortraitUrl, cx: 63.5, bottom: 128, height: 128 },
-  p_elin: { url: elinPortraitUrl, cx: 64, bottom: 116, height: 128 },
-  p_ald: { url: aldPortraitUrl, cx: 64, bottom: 112, height: 128 },
-  p_corwin: { url: corwinPortraitUrl, cx: 63, bottom: 128, height: 128 },
-  e_boss: { url: hagenPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c2_boss: { url: vidarPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c3_boss: { url: olrikPortraitUrl, cx: 64, bottom: 120, height: 128 },
-  // 第4〜10章で口をきく面々。第9章の斥候隊長だけは意図的に無名なので
-  // 顔グラを持たない
-  p_halvar: { url: halvarPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  p_fenn: { url: fennPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  p_nadine: { url: nadinePortraitUrl, cx: 64, bottom: 128, height: 128 },
-  p_viviane: { url: vivianePortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c4_boss: { url: braskPortraitUrl, cx: 64, bottom: 125, height: 128 },
-  c5_boss: { url: rodericPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c6_boss: { url: aerynPortraitUrl, cx: 64, bottom: 114, height: 128 },
-  c7_boss: { url: varroPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c8_boss: { url: wulframPortraitUrl, cx: 64, bottom: 104, height: 128 },
-  c10_boss: { url: ezrinPortraitUrl, cx: 63.5, bottom: 128, height: 128 },
-  c10_ilse: { url: ilsePortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c10_takeshi: { url: takeshiPortraitUrl, cx: 63.5, bottom: 128, height: 128 },
-
-  // アーク3〜5。加入する四人と、各章のボス。**第25章のタケシは第10章と同じ絵**で、
-  // エイリンも第6章と同じ —— 同じ人物に二枚描かせると別人になる
-  p_jorn: { url: jornPortraitUrl, cx: 63.5, bottom: 122, height: 128 },
-  p_selma: { url: selmaPortraitUrl, cx: 63.5, bottom: 124, height: 128 },
-  p_rolf: { url: rolfPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  p_aeryn: { url: aerynPortraitUrl, cx: 64, bottom: 114, height: 128 },
-  c11_boss: { url: targPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c13_boss: { url: verdaPortraitUrl, cx: 64, bottom: 106, height: 128 },
-  c14_boss: { url: kevePortraitUrl, cx: 64.5, bottom: 115, height: 128 },
-  c15_boss: { url: haugPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c16_boss: { url: halvikPortraitUrl, cx: 64.5, bottom: 128, height: 128 },
-  c17_boss: { url: dorgPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c18_boss: { url: sorgPortraitUrl, cx: 64, bottom: 120, height: 128 },
-  c19_boss: { url: volkerPortraitUrl, cx: 61, bottom: 123, height: 128 },
-  c19_keeper: { url: keeperPortraitUrl, cx: 60, bottom: 128, height: 128 },
-  c21_boss: { url: wardenPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c22_boss: { url: gerhardPortraitUrl, cx: 64, bottom: 128, height: 128 },
-  c24_boss: { url: rearPortraitUrl, cx: 64, bottom: 114, height: 128 },
-  c25_boss: { url: takeshiPortraitUrl, cx: 63.5, bottom: 128, height: 128 },
-};
+const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; height: number }> = {};
 
 const sheetImages = new Map<string, HTMLImageElement>();
 

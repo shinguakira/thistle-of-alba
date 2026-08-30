@@ -41,6 +41,8 @@ const FAMILY: Record<string, Family | undefined> = {
   blight: 'ash',
   rift: 'rift',
   hallow: 'hallow',
+  carse: 'grass',
+  moat: 'water',
   // 以下は周りに従う
   village: undefined,
   shop: undefined,

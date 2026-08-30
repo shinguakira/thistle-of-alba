@@ -7,7 +7,7 @@ const CLASSES: Record<string, UnitClass> = {
   // ---------------- 自軍・下級職
   lord: {
     id: 'lord',
-    name: 'ロード',
+    name: '伯',
     moveType: 'foot',
     ranks: { sword: 'A' },
     color: '#4f7fd6',
@@ -17,7 +17,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   cavalier: {
     id: 'cavalier',
-    name: 'ソシアルナイト',
+    name: '従騎士',
     moveType: 'mounted',
     ranks: { sword: 'A', lance: 'A' },
     color: '#4a68c4',
@@ -38,7 +38,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   archer: {
     id: 'archer',
-    name: 'アーチャー',
+    name: '弓兵',
     moveType: 'foot',
     ranks: { bow: 'A' },
     color: '#3f8f70',
@@ -78,7 +78,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   thief: {
     id: 'thief',
-    name: 'シーフ',
+    name: '斥候',
     moveType: 'foot',
     ranks: { sword: 'E' },
     color: '#4a4a68',
@@ -89,7 +89,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   dancer: {
     id: 'dancer',
-    name: '踊り子',
+    name: '楽士',
     moveType: 'foot',
     ranks: { sword: 'E' },
     color: '#c05a86',
@@ -99,7 +99,7 @@ const CLASSES: Record<string, UnitClass> = {
   /** 騎馬の杖。歩きの僧より届く範囲が広く、そのぶん打たれ弱い */
   troubadour: {
     id: 'troubadour',
-    name: 'トルバドール',
+    name: '従軍医',
     moveType: 'mounted',
     ranks: { staff: 'A' },
     color: '#c98fb0',
@@ -122,7 +122,7 @@ const CLASSES: Record<string, UnitClass> = {
   // ---------------- 自軍・上級職
   masterLord: {
     id: 'masterLord',
-    name: 'マスターロード',
+    name: '国王',
     moveType: 'foot',
     ranks: { sword: 'S' },
     color: '#3f6fd0',
@@ -132,7 +132,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   paladin: {
     id: 'paladin',
-    name: 'パラディン',
+    name: '騎士',
     moveType: 'mounted',
     ranks: { sword: 'A', lance: 'A' },
     color: '#3c5cbc',
@@ -142,7 +142,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   greatKnight: {
     id: 'greatKnight',
-    name: 'グレートナイト',
+    name: '具足騎士',
     moveType: 'mounted',
     ranks: { sword: 'A', lance: 'A', axe: 'A' },
     color: '#48557f',
@@ -152,7 +152,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   warrior: {
     id: 'warrior',
-    name: 'ウォーリア',
+    name: '勇士',
     moveType: 'foot',
     ranks: { axe: 'A', bow: 'A' },
     color: '#b25a2c',
@@ -161,7 +161,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   berserker: {
     id: 'berserker',
-    name: 'バーサーカー',
+    name: '斧士',
     moveType: 'foot',
     ranks: { axe: 'S' },
     color: '#a4432c',
@@ -171,7 +171,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   sniper: {
     id: 'sniper',
-    name: 'スナイパー',
+    name: '射手',
     moveType: 'foot',
     ranks: { bow: 'S' },
     color: '#2f7d60',
@@ -181,7 +181,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   ranger: {
     id: 'ranger',
-    name: 'レンジャー',
+    name: '騎射',
     moveType: 'mounted',
     ranks: { sword: 'A', bow: 'A' },
     color: '#3b7f5c',
@@ -210,7 +210,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   bishop: {
     id: 'bishop',
-    name: '司祭',
+    name: '司教',
     moveType: 'foot',
     ranks: { light: 'S', staff: 'A' },
     color: '#c2b64a',
@@ -220,7 +220,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   valkyrie: {
     id: 'valkyrie',
-    name: 'ヴァルキュリア',
+    name: '騎乗司祭',
     moveType: 'mounted',
     ranks: { anima: 'A', staff: 'A' },
     color: '#c99a4a',
@@ -240,7 +240,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   rogue: {
     id: 'rogue',
-    name: 'ローグ',
+    name: '遊撃',
     moveType: 'foot',
     ranks: { sword: 'A' },
     color: '#3d3d5c',
@@ -251,7 +251,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   assassin: {
     id: 'assassin',
-    name: 'アサシン',
+    name: '刺客',
     moveType: 'foot',
     ranks: { sword: 'S' },
     color: '#2f3350',
@@ -278,18 +278,29 @@ const CLASSES: Record<string, UnitClass> = {
   soldier: { id: 'soldier', name: '兵士', moveType: 'foot', ranks: { lance: 'D' }, color: '#8a4a5c', accent: '#ffd6e0' },
   eArcher: { id: 'eArcher', name: '狩人', moveType: 'foot', ranks: { bow: 'D' }, color: '#7d4a2e', accent: '#ffe2c8' },
   shaman: { id: 'shaman', name: '暗黒魔道士', moveType: 'foot', ranks: { dark: 'D' }, color: '#6b3fa0', accent: '#e8d2ff' },
+  /**
+   * **槍兵。この編成の背骨。** 単体では弱い —— 移動が短く、回避も無く、必殺も
+   * 出ない。強くなるのは横に同じものが並んだときだけで、それが schiltron。
+   *
+   * 規則は `battle/combat.ts` の `schiltron()`。上下左右に隣接する「歩兵で槍を
+   * 装備した味方」の数だけ守備が上がり、騎馬相手の回避が上がり、二人以上なら
+   * 槍が騎馬特効になる。弓には何も効かない —— フォルカークで槍衾を崩したのは
+   * 弓だった。
+   */
   knight: {
     id: 'knight',
-    name: 'アーマーナイト',
+    name: '槍兵',
     moveType: 'foot',
-    ranks: { lance: 'D' },
+    ranks: { lance: 'A' },
     color: '#5a5f86',
     accent: '#dfe2ff',
     tags: ['armor'],
+    promotion: { item: 'masterSeal', options: ['general'] },
+    promoGain: { hp: 5, str: 2, skl: 2, spd: 1, def: 3, res: 2, con: 2 },
   },
   general: {
     id: 'general',
-    name: 'アーマージェネラル',
+    name: '槍隊長',
     moveType: 'foot',
     ranks: { lance: 'A', axe: 'B' },
     color: '#70394c',

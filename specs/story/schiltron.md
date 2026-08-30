@@ -27,7 +27,7 @@ Then:
 
 | | |
 | --- | --- |
-| defence | `def + s` |
+| defence, when the attacker is `mounted` | `def + s` |
 | avoid, when the attacker is `mounted` | `avo + 10 × s` |
 | effectiveness | at `s ≥ 2`, the lance is **effective (×3) against `mounted`** |
 | crit | unchanged — a schiltron never crits, and that is fine |

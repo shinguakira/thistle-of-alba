@@ -6,7 +6,7 @@ should have a reason to be.
 
 | ch | size | deploy | turns | why that size |
 | --- | --- | --- | --- | --- |
-| ch0 | 20×14 | 4 | 6–8 | tutorial; one road, one town, no scrolling |
+| ch0 | 20×14 | 5 | 6–8 | tutorial; one road, one town, no scrolling |
 | ch1 | 20×14 | 5 | 8–10 | a friary and four streets; tight on purpose |
 | ch2 | 22×16 | 6 | 8 | abbey precinct; the fight is the gate |
 | ch3 | 24×16 | 6 | 6–8 | open field — the only one in Part I, and it kills you |

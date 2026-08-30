@@ -53,26 +53,33 @@ export interface Seed {
 /**
  * 自軍の顔ぶれ。章をまたいで持ち越すので、章のデータからは切り離してある。
  *
- * **id は設計名、`name` は劇中の表記。** 二つが
- * 分かれているのはジェイガンの都合で、彼の設計名は Akira、劇中で名乗るのは
- * ジェイガンという別名。他の面々は素直に一致する。
+ * **id は設計名（ラテン綴り）、`name` は劇中の表記（カタカナ）。** 全員が実在の
+ * 人物で、設計は `specs/story/roster.md`。
  *
- * **加入章は `joinsAt` に入っている**（0 起点。第3章なら 2）。campaign が
+ * **加入章は `joinsAt` に入っている**（0 起点。序章が 0、第1章が 1）。campaign が
  * それを見て、まだ加入していない者を出撃名簿から外す。章の途中で入る者は
- * 章の `events` が盤に置く —— ハルヴァルの寝返り、フェンの登場、ヴィヴィアンの
- * 乱入。
+ * 章の `events` が盤に置く —— ジェイムズは第1章の二ターン目に教会の塀を越えてくる。
+ *
+ * いまコードに載っているのは第一部の顔ぶれだけ。第2章から先は未実装。
  */
 export const ROSTER: Seed[] = [
+  /**
+   * ロバート・ブルース、キャリック伯。**good man ではない。**
+   *
+   * 序章の時点で彼はエドワード1世に二度誓って二度破っており、第1章では政敵を
+   * 教会で刺す。台本はそれを弁解しない。剣は祖父から受け継いだ「カーリックの剣」で、
+   * rapier ではなく、騎馬に強いのは槍衾と同じ理屈から。
+   */
   {
-    id: 'p_shigeru',
-    name: 'シゲル',
+    id: 'p_robert',
+    name: 'ロバート',
     classId: 'lord',
     level: 3,
     x: 9,
     y: 12,
-    affinity: 'light',
-    stats: st(20, 6, 2, 9, 11, 8, 5, 3, 5, 5),
-    growth: st(70, 45, 25, 60, 60, 60, 30, 30, 0, 0),
+    affinity: 'fire',
+    stats: st(21, 7, 1, 9, 10, 6, 6, 2, 6, 5),
+    growth: st(75, 50, 15, 55, 55, 45, 35, 20, 0, 0),
     weapons: ['rapier', 'ironSword'],
     keys: 1,
     wexp: { sword: 45 },
@@ -80,236 +87,116 @@ export const ROSTER: Seed[] = [
     isLord: true,
     seals: 1,
   },
+  /** エドワード・ブルース。弟。攻めることについてはだいたい正しく、他は全部間違える */
   {
-    id: 'p_akira',
-    name: 'ジェイガン',
-    classId: 'cavalier',
-    level: 4,
-    x: 10,
-    y: 12,
-    affinity: 'anima',
-    stats: st(24, 8, 1, 8, 8, 5, 8, 2, 10, 7),
-    growth: st(80, 50, 15, 45, 45, 35, 40, 20, 0, 0),
-    weapons: ['ironLance', 'ironSword', 'javelin'],
-    keys: 2,
-    wexp: { lance: 50, sword: 35 },
-    potion: 1,
-  },
-  {
-    id: 'p_gareth',
-    name: 'ガレス',
+    id: 'p_edward',
+    name: 'エドワード',
     classId: 'fighter',
     level: 3,
     x: 8,
     y: 12,
     affinity: 'fire',
-    stats: st(28, 9, 0, 6, 6, 3, 4, 0, 12, 5),
-    growth: st(85, 60, 5, 40, 40, 30, 25, 10, 0, 0),
-    weapons: ['ironAxe', 'handAxe', 'hammer'],
+    stats: st(28, 9, 0, 6, 7, 3, 5, 0, 12, 5),
+    growth: st(85, 60, 5, 40, 45, 25, 25, 10, 0, 0),
+    weapons: ['ironAxe', 'handAxe'],
     wexp: { axe: 60 },
     potion: 1,
   },
+  /**
+   * ニール・ブルース。弟。**第5章キルドラミーで台本どおりに死ぬ。**
+   *
+   * 槍兵の見本として最初から居る —— 槍衾を教えるのは彼の役目で、居なくなるのも
+   * 彼の役目。第一部は「失う」ことを教える部なので、教えた本人が最初に消える。
+   */
   {
-    id: 'p_bryn',
-    name: 'ブリン',
-    classId: 'archer',
-    level: 2,
-    x: 11,
-    y: 12,
-    affinity: 'wind',
-    stats: st(18, 6, 0, 10, 9, 6, 3, 1, 6, 5),
-    growth: st(60, 45, 5, 65, 55, 40, 20, 20, 0, 0),
-    weapons: ['ironBow'],
-    wexp: { bow: 40 },
-    potion: 1,
-    joinsAt: 2,
-  },
-  {
-    id: 'p_lisette',
-    name: 'リゼット',
-    classId: 'mage',
-    level: 2,
-    x: 9,
-    y: 11,
-    affinity: 'thunder',
-    stats: st(17, 1, 7, 8, 8, 5, 2, 6, 4, 5),
-    growth: st(55, 10, 60, 55, 55, 35, 15, 45, 0, 0),
-    weapons: ['fire'],
-    wexp: { anima: 35 },
-    potion: 1,
-  },
-  {
-    id: 'p_mirelle',
-    name: 'ミレイユ',
-    classId: 'cleric',
-    level: 2,
+    id: 'p_nigel',
+    name: 'ニール',
+    classId: 'knight',
+    level: 4,
     x: 10,
-    y: 11,
-    affinity: 'light',
-    stats: st(16, 1, 6, 6, 8, 9, 2, 7, 4, 5),
-    growth: st(50, 10, 55, 40, 50, 60, 10, 50, 0, 0),
-    // 杖は回復だけではない。リザーブで状態異常を解き、スリープで敵を止める
-    weapons: ['heal', 'restore', 'sleepStaff'],
-    wexp: { staff: 125 },
-    potion: 2,
-  },
-  {
-    id: 'p_elin',
-    name: 'エリン',
-    classId: 'pegasus',
-    level: 3,
-    x: 8,
-    y: 11,
-    affinity: 'ice',
-    stats: st(19, 6, 2, 9, 12, 7, 5, 6, 5, 7),
-    growth: st(60, 45, 20, 55, 65, 45, 25, 45, 0, 0),
-    weapons: ['ironLance', 'javelin'],
-    wexp: { lance: 45 },
-    potion: 1,
-    joinsAt: 4,
-  },
-  {
-    id: 'p_ald',
-    name: 'アルド',
-    classId: 'monk',
-    level: 2,
-    x: 11,
-    y: 11,
-    affinity: 'fire',
-    stats: st(18, 1, 6, 7, 7, 4, 3, 6, 5, 5),
-    growth: st(55, 10, 55, 50, 50, 30, 20, 50, 0, 0),
-    weapons: ['lightning'],
-    wexp: { light: 35 },
-    potion: 1,
-    joinsAt: 14,
-  },
-  {
-    id: 'p_halvar',
-    name: 'ハルヴァル',
-    classId: 'soldier',
-    level: 6,
-    x: 9,
     y: 12,
     affinity: 'ice',
-    stats: st(27, 9, 0, 7, 6, 4, 8, 2, 12, 5),
-    growth: st(85, 50, 0, 40, 35, 25, 45, 15, 0, 0),
-    weapons: ['ironLance', 'javelin'],
-    wexp: { lance: 90 },
+    stats: st(26, 8, 0, 6, 4, 4, 10, 2, 13, 4),
+    growth: st(85, 50, 0, 40, 25, 30, 45, 15, 0, 0),
+    weapons: ['ironLance'],
+    wexp: { lance: 50 },
     potion: 1,
-    // 第2章で寝返り、第8章で死ぬ。どちらも章の events が動かす
-    joinsAt: 2,
   },
+  /** ニール・キャンベル。最初から最後まで居る唯一の騎馬。山では役に立たない */
   {
-    id: 'p_fenn',
-    name: 'フェン',
-    classId: 'thief',
-    level: 3,
-    x: 9,
+    id: 'p_campbell',
+    name: 'キャンベル',
+    classId: 'cavalier',
+    level: 4,
+    x: 11,
     y: 12,
     affinity: 'wind',
-    stats: st(18, 5, 0, 11, 13, 7, 3, 1, 5, 6),
-    growth: st(60, 35, 0, 60, 70, 45, 15, 20, 0, 0),
-    weapons: ['ironSword'],
-    wexp: { sword: 20 },
-    keys: 4,
-    potion: 1,
-    joinsAt: 4,
+    stats: st(24, 8, 1, 8, 9, 5, 7, 2, 10, 7),
+    growth: st(80, 50, 10, 50, 50, 35, 35, 15, 0, 0),
+    weapons: ['ironLance', 'ironSword'],
+    keys: 1,
+    wexp: { lance: 45, sword: 30 },
   },
+  /**
+   * サイモン・フレイザー。**第4章ダリーで捕らえられ、九月に処刑される。**
+   * 序章から居るのに支援会話が一つも無いのは、そこまで居ないから。
+   */
   {
-    id: 'p_nadine',
-    name: 'ナディーヌ',
-    classId: 'troubadour',
+    id: 'p_fraser',
+    name: 'フレイザー',
+    classId: 'fighter',
+    level: 5,
+    x: 12,
+    y: 12,
+    affinity: 'thunder',
+    stats: st(27, 9, 0, 9, 9, 4, 6, 1, 11, 5),
+    growth: st(75, 50, 0, 55, 55, 25, 25, 10, 0, 0),
+    weapons: ['ironAxe', 'handAxe'],
+    wexp: { axe: 90 },
+  },
+  /**
+   * ロバート・ウィシャート、グラスゴー司教。**二章だけ居る。**
+   *
+   * 第1章で殺人を赦し、第2章で戴冠させ、その年のうちにイングランドに捕らえられて
+   * 名簿から消える。一三一四年の捕虜交換で盲いて帰ってくるが、盤には二度と立たない。
+   * 上級職を最初から持っている代わりに伸びない —— FE の「ジェイガン」の位置。
+   */
+  {
+    id: 'p_wishart',
+    name: 'ウィシャート',
+    classId: 'bishop',
     level: 3,
-    x: 9,
+    x: 7,
     y: 12,
     affinity: 'light',
-    stats: st(17, 1, 6, 6, 9, 8, 3, 8, 5, 7),
-    growth: st(50, 10, 50, 40, 55, 55, 15, 55, 0, 0),
-    weapons: ['heal', 'physic'],
-    wexp: { staff: 110 },
+    stats: st(26, 2, 12, 10, 8, 9, 7, 14, 7, 5),
+    growth: st(40, 5, 25, 25, 20, 30, 15, 30, 0, 0),
+    weapons: ['heal', 'mend'],
+    wexp: { staff: 180 },
     potion: 2,
-    joinsAt: 6,
+    joinsAt: 1,
   },
+  /**
+   * ジェイムズ・ダグラス。**この編成の第二の主役。**
+   *
+   * 父はイングランドの牢で死に、領地は取り上げられている。失うものが無い者として
+   * 第1章に自分から入ってくる。斥候の系統なのは鍵が要るからではなく、第四部の
+   * 三つの城が全部この男の戦い方だから。
+   */
   {
-    id: 'p_viviane',
-    name: 'ヴィヴィアン',
-    classId: 'dancer',
+    id: 'p_james',
+    name: 'ジェイムズ',
+    classId: 'thief',
     level: 2,
-    x: 9,
-    y: 12,
-    affinity: 'anima',
-    stats: st(16, 2, 2, 8, 14, 10, 2, 4, 4, 6),
-    growth: st(45, 15, 15, 50, 70, 70, 10, 35, 0, 0),
-    weapons: ['slimSword'],
-    wexp: { sword: 20 },
-    potion: 1,
-    joinsAt: 9,
-  },
-  {
-    // 第11章。灰の中で六年暮らして、灰の言葉で灰に返事をすることを覚えた者。
-    // ミレイユは教義で、リゼットは証拠で疑う —— どちらも本人が思うより健全な疑い方
-    id: 'p_jorn',
-    name: 'ヨルン',
-    classId: 'shaman',
-    level: 8,
     x: 6,
     y: 12,
     affinity: 'dark',
-    stats: st(26, 1, 11, 9, 7, 3, 5, 9, 7, 5),
-    growth: st(60, 5, 60, 45, 35, 20, 25, 55, 0, 0),
-    weapons: ['flux'],
-    wexp: { dark: 90 },
-    potion: 1,
-    joinsAt: 11,
-  },
-  {
-    // 第13章。灰を身に受けたまま飛んでいる。加入したその日から数字が減っていく
-    id: 'p_selma',
-    name: 'セルマ',
-    classId: 'wyvernKnight',
-    level: 9,
-    x: 6,
-    y: 12,
-    affinity: 'wind',
-    stats: st(31, 12, 0, 11, 10, 4, 11, 3, 12, 8),
-    growth: st(75, 55, 0, 45, 45, 20, 40, 15, 0, 0),
-    weapons: ['steelLance', 'javelin'],
-    wexp: { lance: 160 },
-    potion: 1,
-    joinsAt: 13,
-  },
-  {
-    // 第18章。第6章で見逃していれば来る（アエリン救出フラグ）。来なければ来ない
-    id: 'p_aeryn',
-    name: 'エイリン',
-    classId: 'falcoknight',
-    level: 4,
-    x: 6,
-    y: 12,
-    affinity: 'wind',
-    stats: st(33, 13, 4, 16, 18, 9, 10, 12, 8, 8),
-    growth: st(70, 45, 25, 60, 65, 40, 30, 45, 0, 0),
-    weapons: ['steelLance', 'javelin'],
-    wexp: { lance: 190 },
-    potion: 1,
-    joinsAt: 18,
-    unlessSlain: 'c6_boss',
-  },
-  {
-    // 第18章。まず退き、次に寝返る。クロガネの将校団が割れる章の、割れ目そのもの
-    id: 'p_rolf',
-    name: 'ロルフ',
-    classId: 'knight',
-    level: 12,
-    x: 6,
-    y: 12,
-    affinity: 'anima',
-    stats: st(36, 14, 0, 9, 6, 5, 16, 4, 15, 4),
-    growth: st(85, 50, 0, 35, 25, 20, 55, 15, 0, 0),
-    weapons: ['steelLance', 'javelin'],
-    wexp: { lance: 180 },
-    potion: 1,
-    joinsAt: 18,
+    stats: st(19, 6, 0, 11, 13, 5, 4, 1, 7, 6),
+    growth: st(70, 45, 0, 65, 70, 40, 25, 20, 0, 0),
+    weapons: ['ironSword'],
+    keys: 2,
+    wexp: { sword: 30 },
+    joinsAt: 1,
   },
 ];
 

@@ -5,13 +5,13 @@ import type { Unit } from '../types';
  * 幕間にだけ出てくる者。**盤に立たないので、ユニットとしてはどこにも居ない。**
  *
  * 会話の話者 id はユニットを引くのに使われる（`Game.speaker`）ので、ここが無いと
- * タケシは第10章の一番大事な場面で顔なしになる。彼が実際に盤へ出るのは第25章で、
- * それまでは「降りてきて、喋って、帰っていく」だけの存在。
+ * 顔なしになる。ジョン・コミンは第1章の前口上で刺されて終わり、盤には一度も
+ * 立たない —— 立たないのに一番大事な場面で喋るから、顔と名前だけがここに要る。
  *
  * 作るのは顔と名前を運ぶだけの張りぼてで、能力値には意味がない。戦わないから。
  */
 const CAMEO: Record<string, { name: string; classId: string }> = {
-  c10_takeshi: { name: 'タケシ', classId: 'general' },
+  c1_comyn: { name: 'コミン', classId: 'paladin' },
 };
 
 const made = new Map<string, Unit>();

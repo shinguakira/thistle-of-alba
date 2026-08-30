@@ -1,31 +1,8 @@
 import type { ChapterScripts, Script } from '../story/dialogue';
 import type { Pos, Unit } from '../types';
 import type { Seed } from './roster';
+import { CH0 } from './chapters/ch0';
 import { CH1 } from './chapters/ch1';
-import { CH2 } from './chapters/ch2';
-import { CH3 } from './chapters/ch3';
-import { CH4 } from './chapters/ch4';
-import { CH5 } from './chapters/ch5';
-import { CH6 } from './chapters/ch6';
-import { CH7 } from './chapters/ch7';
-import { CH8 } from './chapters/ch8';
-import { CH9 } from './chapters/ch9';
-import { CH10 } from './chapters/ch10';
-import { CH11 } from './chapters/ch11';
-import { CH12 } from './chapters/ch12';
-import { CH13 } from './chapters/ch13';
-import { CH14 } from './chapters/ch14';
-import { CH15 } from './chapters/ch15';
-import { CH16 } from './chapters/ch16';
-import { CH17 } from './chapters/ch17';
-import { CH18 } from './chapters/ch18';
-import { CH19 } from './chapters/ch19';
-import { CH20 } from './chapters/ch20';
-import { CH21 } from './chapters/ch21';
-import { CH22 } from './chapters/ch22';
-import { CH23 } from './chapters/ch23';
-import { CH24 } from './chapters/ch24';
-import { CH25 } from './chapters/ch25';
 import { SKIRMISH, TOWER } from './chapters/extra';
 
 export interface Village {
@@ -64,8 +41,8 @@ export interface Reinforcement {
 /**
  * ターンで起きること。**自軍フェイズの頭に、そのターンぶんがまとめて起きる。**
  *
- * 第5章の地形の書き換え、第8章のハルヴァルの九ターン、第10章の巨兵 —— アーク1の
- * 山場から先はほとんどの章がこれを前提に書かれている。
+ * 第1章のジェイムズとウィシャート、第3章のランドルフの捕縛、終章の圧縮 ——
+ * 序章のほかは、どの章もこれ抜きには書けない。
  */
 export interface ChapterEvent {
   /** 自軍フェイズのターン数 */
@@ -78,19 +55,30 @@ export interface ChapterEvent {
   toNpc?: string;
   /** 盤に置く */
   spawn?: { seed: Seed; team: 'player' | 'enemy' }[];
+  /**
+   * 盤から外す。**討ち取ったことにはしない。**
+   *
+   * `kill` は台本どおりに倒すので `Campaign.slain` に載る。載ってしまうと
+   * 「見逃した者だけが後で来る」の判定が全部狂う —— 第3章でランドルフは
+   * 捕らえられるのであって死ぬのではないし、第7章で退く彼を殺したかどうかは
+   * 第12章と第17章が読む。**生きたまま盤から消える者にはこちらを使う。**
+   *
+   * 経験値も出ない。第3章から使う。
+   */
+  withdraw?: string;
   /** 台本どおりに倒す。戦闘ではないので経験値も出ない */
   kill?: string;
   /**
    * この id を討ち取っていたら、この事件は起きない。
    *
-   * **見逃した者だけが後で来る。** 第6章でエイリンを殺せば第18章に彼女は来ない ——
+   * **見逃した者だけが後で来る。** 第7章でランドルフを討てば第12章に彼は戻らない ——
    * 台本を書き分けるのではなく、盤で起きたことを `Campaign.slain` から読む。
    */
   unless?: string;
   /**
    * 地形の書き換え。**盤そのものが締まってくる章のためのもの。**
    *
-   * 第24章の道は後ろから灰になり、その二ターン後に裂け目になって落ちる。
+   * 終章のカースは後ろから水に変わり、そこに立っていた敵は盤から落ちる。
    * HUD の残りターン表示ではなく、床の減りかたで見せる。
    */
   terrain?: { x: number; y: number; ch: string }[];
@@ -137,8 +125,8 @@ export interface ChapterDef {
   /**
    * 強制出撃。**外せない者。** ロードは常に強制なので書かない。
    *
-   * 第8章のハルヴァルがこれで、居なければ 4 ターン目の離脱も 13 ターン目の
-   * 戦死も起きない —— 章そのものが無かったことになる。
+   * 第10章のインヴァルーリがこれの裏で、あそこはロバートを **書かない** ことで
+   * 章が成立する。
    */
   forced?: string[];
   /** 出撃位置。先頭から順に配る */
@@ -158,45 +146,19 @@ export interface ChapterDef {
    * 武器なしで作るのが基本で、FE の「守れ」の対象がこれ。
    */
   allies?: Seed[];
-  /** ターンで起きること。第5章から先はこれ抜きには書けない */
+  /** ターンで起きること。第1章から要る */
   events?: ChapterEvent[];
   /**
    * 戦場の霧。**視界の半径（マス）。** 0 か未指定なら霧なし。
    *
-   * 自軍から見えていないマスは暗く沈み、そこにいる敵は描かれない。第12章の
-   * 夜の村がこれで、盤の広さではなく「見えない」ことが敵になる。
+   * 自軍から見えていないマスは暗く沈み、そこにいる敵は描かれない。第14章の
+   * パースと第17章のエディンバラがこれで、盤の広さではなく「見えない」ことが敵になる。
    */
   fog?: number;
 }
 
 /** 本編。ワールドマップに並ぶのはこれだけで、cleared もこれを数える */
-export const CHAPTERS: ChapterDef[] = [
-  CH1,
-  CH2,
-  CH3,
-  CH4,
-  CH5,
-  CH6,
-  CH7,
-  CH8,
-  CH9,
-  CH10,
-  CH11,
-  CH12,
-  CH13,
-  CH14,
-  CH15,
-  CH16,
-  CH17,
-  CH18,
-  CH19,
-  CH20,
-  CH21,
-  CH22,
-  CH23,
-  CH24,
-  CH25,
-];
+export const CHAPTERS: ChapterDef[] = [CH0, CH1];
 
 /**
  * 本編の外の戦い。塔と、彷徨く魔物の群れ。章番号の続きに置いて、
@@ -223,18 +185,18 @@ export function isStoryChapter(index: number) {
  * 書き換わるので、章を読み直すたびに定義から作り直す。
  */
 let CHAPTER = 0;
-export let TITLE = CH1.title;
-export let MAP: string[] = CH1.map.slice();
+export let TITLE = CH0.title;
+export let MAP: string[] = CH0.map.slice();
 export let MAP_W = MAP[0].length;
 export let MAP_H = MAP.length;
-export let OBJECTIVE = CH1.objective;
-export let VILLAGES: Village[] = CH1.villages;
-export let CHESTS: Chest[] = CH1.chests;
-export let SHOP = CH1.shop;
-export let REINFORCEMENTS: Reinforcement[] = CH1.reinforcements ?? [];
-export let ARENA_LEVEL = CH1.arenaLevel ?? 0;
-export let FOG = CH1.fog ?? 0;
-export let EVENTS: ChapterEvent[] = CH1.events ?? [];
+export let OBJECTIVE = CH0.objective;
+export let VILLAGES: Village[] = CH0.villages;
+export let CHESTS: Chest[] = CH0.chests;
+export let SHOP = CH0.shop;
+export let REINFORCEMENTS: Reinforcement[] = CH0.reinforcements ?? [];
+export let ARENA_LEVEL = CH0.arenaLevel ?? 0;
+export let FOG = CH0.fog ?? 0;
+export let EVENTS: ChapterEvent[] = CH0.events ?? [];
 
 export const START_GOLD = 3000;
 

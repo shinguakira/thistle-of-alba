@@ -506,6 +506,10 @@ function drawForecast(ctx: CanvasRenderingContext2D, g: Game) {
   feText(ctx, a.unit.name, lx, y + 25, { size: 15, bold: true, color: '#bfe0ff' });
   feText(ctx, d.unit.name, rx, y + 25, { size: 15, bold: true, align: 'right', color: '#ffbcbc' });
 
+  // 槍衾。**騎馬が相手のときにしか出ない** —— 出ていない理由がそのまま規則になる
+  if (a.schiltron) feText(ctx, `槍衾 +${a.schiltron}`, lx, y + 42, { size: 11, color: '#9dffb8' });
+  if (d.schiltron) feText(ctx, `槍衾 +${d.schiltron}`, rx, y + 42, { size: 11, align: 'right', color: '#9dffb8' });
+
   const rows: [string, string, string][] = [
     ['HP', `${a.unit.hp}`, `${d.unit.hp}`],
     ['威力', a.canAttack ? `${a.damage}${a.doubles ? ' x2' : ''}` : '--', d.canAttack ? `${d.damage}${d.doubles ? ' x2' : ''}` : '--'],

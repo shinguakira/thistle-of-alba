@@ -89,8 +89,8 @@ export function drawTitle(ctx: CanvasRenderingContext2D, index: number, hasSave:
   }
   ctx.restore();
 
-  text(ctx, '聖なる炎', CANVAS_W / 2, 200, { size: 64, align: 'center', color: '#f0e6c8', bold: true });
-  text(ctx, 'アマギの戦記', CANVAS_W / 2, 248, { size: 20, align: 'center', color: '#8fa6d8' });
+  text(ctx, 'アルバの薊', CANVAS_W / 2, 200, { size: 64, align: 'center', color: '#f0e6c8', bold: true });
+  text(ctx, 'ロバート・ブルース戦記　1306 - 1314', CANVAS_W / 2, 248, { size: 18, align: 'center', color: '#8fa6d8' });
 
   // FE8 と同じ並び。中断があれば一番上に出て、それが既定になる
   const items: [string, boolean][] = [
@@ -140,24 +140,47 @@ export interface WorldNode {
   chapter?: number;
 }
 
+/**
+ * 章の立つ場所。**全部が実在の地名で、位置も実際の位置。** 二十一章ぶん置いて
+ * あるが、`worldNodes` が `CHAPTERS.length` で切るので、出来ている章の数しか
+ * 地図には出ない。
+ */
 const CHAPTER_NODES = [
-  { x: 452, y: 470, name: 'クレハ' },
-  { x: 330, y: 430, name: 'サーズ' },
-  { x: 268, y: 372, name: 'シェナ' },
-  { x: 356, y: 508, name: 'スザ' },
-  { x: 262, y: 252, name: 'カンデル' },
-  { x: 396, y: 208, name: 'ケシュ' },
-  { x: 430, y: 132, name: '海峡' },
-  { x: 330, y: 300, name: 'ヤタン' },
-  { x: 288, y: 330, name: 'マイシ' },
-  { x: 186, y: 356, name: 'コド' },
+  { x: 300, y: 402, name: 'ラナーク' },
+  { x: 286, y: 462, name: 'ダンフリーズ' },
+  { x: 352, y: 300, name: 'スクーン' },
+  { x: 336, y: 286, name: 'メスヴェン' },
+  { x: 296, y: 292, name: 'ダリー' },
+  { x: 356, y: 208, name: 'キルドラミー' },
+  { x: 262, y: 452, name: 'グレン・トルール' },
+  { x: 272, y: 408, name: 'ラウドン・ヒル' },
+  { x: 318, y: 500, name: 'ソルウェイ' },
+  { x: 378, y: 176, name: 'バカン' },
+  { x: 366, y: 196, name: 'インヴァルーリ' },
+  { x: 390, y: 188, name: 'バカン' },
+  { x: 268, y: 302, name: 'ブランダー' },
+  { x: 248, y: 296, name: 'ダンスタフニッジ' },
+  { x: 348, y: 308, name: 'パース' },
+  { x: 326, y: 338, name: 'リンリスゴー' },
+  { x: 378, y: 420, name: 'ロクスバラ' },
+  { x: 350, y: 330, name: 'エディンバラ' },
+  { x: 316, y: 320, name: 'スターリング' },
+  { x: 310, y: 336, name: 'バノックバーン' },
+  { x: 320, y: 348, name: 'バノックバーン' },
 ];
 
 export function worldNodes(c: Campaign): WorldNode[] {
-  const out: WorldNode[] = CHAPTER_NODES.map((n, i) => ({ kind: 'chapter', x: n.x, y: n.y, name: n.name, chapter: i }));
-  out.push({ kind: 'shop', x: 208, y: 208, name: '行商' });
-  if (c.cleared >= 2) out.push({ kind: 'tower', x: 470, y: 300, name: '影の塔' });
-  if (c.cleared >= 1) out.push({ kind: 'skirmish', x: 224, y: 452, name: '魔物の群れ' });
+  // **出来ている章のぶんだけ。** 先の分も座標は置いてあるが、章が無いものは出さない
+  const out: WorldNode[] = CHAPTER_NODES.slice(0, CHAPTERS.length).map((n, i) => ({
+    kind: 'chapter',
+    x: n.x,
+    y: n.y,
+    name: n.name,
+    chapter: i,
+  }));
+  out.push({ kind: 'shop', x: 296, y: 236, name: '行商' });
+  if (c.cleared >= 2) out.push({ kind: 'tower', x: 356, y: 252, name: '守備隊の詰所' });
+  if (c.cleared >= 1) out.push({ kind: 'skirmish', x: 348, y: 462, name: '国境の荒らし' });
   return out;
 }
 
@@ -171,17 +194,30 @@ const WORLD_BTN = [sbtn('save', 'セーブ', 48, CANVAS_H - 84), sbtn('back', '�
 export function drawWorldMap(ctx: CanvasRenderingContext2D, c: Campaign, index: number) {
   backdrop(ctx);
 
-  // 島の輪郭。地図らしく見えればよく、正確な形は要らない
+  // スコットランドの輪郭。**正確な海岸線は要らないが、形は本物でなければならない**
+  // —— 北が広く、フォースとクライドで一度くびれ、南が国境へ細る。そのくびれが
+  // 終章の場所であることが、地図を見ただけで分かるように。
   ctx.save();
   ctx.fillStyle = '#1c2b3a';
   ctx.strokeStyle = '#3f5a74';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(250, 120);
-  ctx.quadraticCurveTo(420, 180, 380, 300);
-  ctx.quadraticCurveTo(340, 400, 400, 470);
-  ctx.quadraticCurveTo(300, 540, 230, 460);
-  ctx.quadraticCurveTo(200, 330, 240, 250);
+  ctx.moveTo(258, 104);
+  ctx.lineTo(330, 118);
+  ctx.lineTo(392, 150);
+  ctx.lineTo(378, 232);
+  ctx.lineTo(392, 296);
+  ctx.lineTo(344, 322);
+  ctx.lineTo(372, 372);
+  ctx.lineTo(404, 452);
+  ctx.lineTo(330, 508);
+  ctx.lineTo(246, 470);
+  ctx.lineTo(238, 402);
+  ctx.lineTo(268, 356);
+  ctx.lineTo(222, 330);
+  ctx.lineTo(246, 268);
+  ctx.lineTo(210, 216);
+  ctx.lineTo(244, 168);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
@@ -192,7 +228,7 @@ export function drawWorldMap(ctx: CanvasRenderingContext2D, c: Campaign, index: 
   ctx.setLineDash([5, 6]);
   ctx.lineWidth = 2;
   ctx.beginPath();
-  for (const [i, n] of CHAPTER_NODES.entries()) {
+  for (const [i, n] of CHAPTER_NODES.slice(0, CHAPTERS.length).entries()) {
     if (i) ctx.lineTo(n.x, n.y);
     else ctx.moveTo(n.x, n.y);
   }

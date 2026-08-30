@@ -30,7 +30,7 @@ Two `V` villages: a smith who will arm the party, and a house that will not open
 | --- | --- |
 | kind | `escape` — the town gate at the north-west |
 | label | 「町の門まで抜けろ」 |
-| defeat | Robert or James falls |
+| defeat | Robert falls. James is a roster unit — losing him is permanent, not a chapter loss |
 
 ## Roster
 
@@ -43,11 +43,11 @@ in a fight).
 
 | turn | what |
 | --- | --- |
-| 1 | the friary script; `e_comyn_r` and four `mercenary` spawn at the precinct |
+| 1 | the friary script; `e_comyn_r`, four `mercenary` and one `eArcher` hold the precinct |
 | 2 | `p_james` joins, unasked, and explains himself in one line |
-| 3 | castle garrison — six `soldier`, two `cavalier` — enter from the east |
-| 6 | `p_wishart` joins; the north gate is shown closing |
-| 8 | if the gate has not been reached, four more `soldier` at the south |
+| 3 | castle garrison — three `soldier` from the east edge; two `cavalier` follow on turn 4 |
+| 6 | `p_wishart` joins, walking up the west street |
+| 8 | two more `soldier` out of the friary itself — the way the party came in |
 
 ## What the script carries
 
