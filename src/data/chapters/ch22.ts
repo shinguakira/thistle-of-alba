@@ -9,8 +9,6 @@ import type { Seed } from '../roster';
  * タラギから海岸へ降りる街道で、相手は皇帝の第一連隊 —— 灰でも魔物でもなく、
  * 四十年きちんと訓練された人間の軍。**アーク5でここだけが「昔ながらの戦」**
  * で、それは player に、これが家の話であることを落ち着いて聞かせるため。
- *
- * specs/story/chapters/ch22.md
  */
 const FIRST: Seed[] = [
   ...mooks('c22_c', MOOK.cavalier(21), [

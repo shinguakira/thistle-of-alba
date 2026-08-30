@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第2章「サーズの渡し」。設計は `specs/story/chapters/ch2.md`。
+ * 第2章「サーズの渡し」。
  *
  * 三十里のあいだで唯一の橋を守る駐屯地。ここで**この物語の本筋が始まる**ので、
  * 章の終わりが一番重い —— ヴィダルが割れた社の護符を持っている。護符は一つの

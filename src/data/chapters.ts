@@ -55,7 +55,7 @@ export interface Reinforcement {
    * 引き金。**自軍がここへ踏み込んだ最初の自軍フェイズに湧く。**
    *
    * ターンで湧く増援は遅く進む者を罰し、引き金で湧く増援は不用意に進む者を罰する。
-   * 後半の章はほとんど後者で組む（specs/story/chapter-scale.md）。`turn` は
+   * 後半の章はほとんど後者で組む。`turn` は
    * 「これより前には湧かない」下限として残る。
    */
   when?: { x: number; y: number; r: number };
@@ -65,7 +65,7 @@ export interface Reinforcement {
  * ターンで起きること。**自軍フェイズの頭に、そのターンぶんがまとめて起きる。**
  *
  * 第5章の地形の書き換え、第8章のハルヴァルの九ターン、第10章の巨兵 —— アーク1の
- * 山場から先はほとんどの章がこれを前提に書かれている（specs/story/）。
+ * 山場から先はほとんどの章がこれを前提に書かれている。
  */
 export interface ChapterEvent {
   /** 自軍フェイズのターン数 */

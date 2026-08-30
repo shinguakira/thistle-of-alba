@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第21章「禁足の地」。設計は `specs/story/chapters/ch21.md`。
+ * 第21章「禁足の地」。
  *
  * **禁足地が神域である**、というのがこの盤の規則。灰が入れない唯一の足場で、
  * かつ、この隊の全員が「立ってはならない」と教わって育った場所。

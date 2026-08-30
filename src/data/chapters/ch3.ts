@@ -155,7 +155,6 @@ const ENEMIES: Seed[] = [
 /**
  * 第3章 シェナの丘。地形そのものが敵で、林と山で歩きが遅く、砦に座った隊長は
  * 正面から殴っても削れない。速い道は危なく、安全な道は遅い。制圧ではなく全滅。
- * specs/story/chapters/ch3.md
  */
 export const CH3: ChapterDef = {
   title: '第3章  「シェナの丘」',

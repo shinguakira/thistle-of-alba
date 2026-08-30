@@ -329,7 +329,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   /**
    * 黒炎の巨兵。**屍兵とは別物で、元は一人ではない。** 複数から組み上げられて
-   * いる、というのが第10章でリゼットが言う区別（specs/story/chapters/ch10.md）。
+   * いる、というのが第10章でリゼットが言う区別。
    * 硬く、遅く、狙いを変えない。
    */
   colossus: {

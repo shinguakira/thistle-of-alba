@@ -13,8 +13,6 @@ import type { Seed } from '../roster';
  * どの順で通すか**を訊いている。
  *
  * 敵は屍兵と、四世紀前の甲冑。人間は一人もいない。
- *
- * specs/story/chapters/ch23.md
  */
 const CHAMBER: Seed[] = [
   ...mooks('c23_r', MOOK.revenant(23), [

@@ -10,8 +10,6 @@ import type { Seed } from '../roster';
  * 灰は町の中にあり、外に出ていない —— 一年、囲い続けた者がいるから。
  *
  * 増援は引き金式。中庭に踏み込むと城の翼から出る。柵の中からは何も出ない。
- *
- * specs/story/chapters/ch16.md
  */
 const GARRISON: Seed[] = [
   ...mooks('c16_s', MOOK.soldier(16), [

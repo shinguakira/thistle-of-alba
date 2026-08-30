@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第4章「スザ岬」。設計は `specs/story/chapters/ch4.md`。
+ * 第4章「スザ岬」。
  *
  * **目標は敵ではない。**三棟の倉庫に町の冬の食糧が入っていて、海賊はそれを
  * 焼きに来ている。隊を割らないと守れない、という一点を教える章。

@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第22章「義兄弟」。設計は `specs/story/chapters/ch22.md`。
+ * 第22章「義兄弟」。
  *
  * **歴史の章。** タケシとサダオ王は義兄弟で、タケシがサダオに馬を教えた。
  * 相手は両方を知っている最古参の連隊で、ボスは誓いの場に立ち会った将軍。

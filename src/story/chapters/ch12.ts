@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第12章「物言わぬ村」。設計は `specs/story/chapters/ch12.md`。
+ * 第12章「物言わぬ村」。
  *
  * **恐ろしいのが日常のほうだ、という章。** 焼けても壊れてもいない村で、卓に
  * パンが出たままで、住人が全員屍兵になっている。盤の作りも、十一章かけて

@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第23章「三百の誓い」。設計は `specs/story/chapters/ch23.md`。
+ * 第23章「三百の誓い」。
  *
  * **設定の山場。誓いは唄と違う。**
  *

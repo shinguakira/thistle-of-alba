@@ -11,8 +11,6 @@ import type { Seed } from '../roster';
  * という盤ではない —— 通すのはクロガネの兵で、彼らが通ると灰も一緒に来る。
  *
  * 十ターン、渡し場を保つ。**敵を殺し切っても終わらない。**
- *
- * specs/story/chapters/ch17.md
  */
 const WEST: Seed[] = [
   ...mooks('c17_s', MOOK.soldier(17), [

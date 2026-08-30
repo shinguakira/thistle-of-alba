@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第24章「アレの崖」。設計は `specs/story/chapters/ch24.md`。
+ * 第24章「アレの崖」。
  *
  * **岬の岩山は、ただの岩山。** 門でも通路でもなく、四百年前から何も彫られて
  * いない。海沿いの崖道が突き当たって終わる、山の背が海へ落ちているところ。

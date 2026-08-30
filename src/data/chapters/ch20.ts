@@ -13,8 +13,6 @@ import type { Seed } from '../roster';
  * 中身で、幕切れで甲冑の型が四百年前のものだと分かる。
  *
  * 増援は引き金式。四か所、踏み込むと四体ずつ。**深く入るほど起きる。**
- *
- * specs/story/chapters/ch20.md
  */
 const WOOD: Seed[] = [
   ...mooks('c20_r', MOOK.revenant(20), [

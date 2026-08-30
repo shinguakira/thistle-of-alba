@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第11章「灰の道」。設計は `specs/story/chapters/ch11.md`。
+ * 第11章「灰の道」。
  *
  * **アーク3の開幕で、灰が天候から地面になる章。** ここから先、立ち止まることが
  * それ自体で減点になる。ここまでの十章は「どう戦うか」を訊いてきたが、この章が

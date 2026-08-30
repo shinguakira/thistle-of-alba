@@ -35,7 +35,7 @@ export class Campaign {
    * 第18章に彼女は来ない —— 台本のほうを条件付きにするのではなく、盤で起きた
    * ことを覚えておいて `ChapterEvent.unless` が読む。
    *
-   * `specs/story/arc-structure.md` のエンディング条件（`aerynRecruited` など）は
+   * エンディング条件（`aerynRecruited` など）は
    * まだ集計していないが、その最初の一つがこれ。
    */
   slain: string[] = [];

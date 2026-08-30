@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第3章「シェナの丘」。設計は `specs/story/chapters/ch3.md`。
+ * 第3章「シェナの丘」。
  *
  * 地形をきちんと教える章。**教わる側は馬鹿ではなく、教えは本人が言い終える**
  * ——「じゃあ足の遅い地面が安全な地面か」をガレス自身に言わせる、というのが

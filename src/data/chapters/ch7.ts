@@ -12,8 +12,6 @@ import type { Seed } from '../roster';
  *
  * ヴァロは任意。玉座に座ったまま動かず、倒せばヒーローの証を落とす……のだが
  * ドロップの仕組みがまだ無いので、いまは硬いだけの相手。
- *
- * specs/story/chapters/ch7.md
  */
 const WALL: Seed[] = [
   ...mooks('c7_r', MOOK.revenant(7), [

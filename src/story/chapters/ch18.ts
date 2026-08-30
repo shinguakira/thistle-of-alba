@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第18章「二つの冠」。設計は `specs/story/chapters/ch18.md`。
+ * 第18章「二つの冠」。
  *
  * **クロガネの将校団が割れる章。** 退く者、寝返る者、そして「主義ではなく人に
  * 忠実だから」動かない者。**タケシへの告発が、アマギのものから彼自身の軍の

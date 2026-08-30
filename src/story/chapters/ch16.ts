@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第16章「何も上げなかった男」。設計は `specs/story/chapters/ch16.md`。
+ * 第16章「何も上げなかった男」。
  *
  * **アーク4の開幕。焼けた王都へ帰る章。**
  *

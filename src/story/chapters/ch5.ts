@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第5章「雲上のカンデル」。設計は `specs/story/chapters/ch5.md`。
+ * 第5章「雲上のカンデル」。
  *
  * **第1アークの山場で、物語がひっくり返る章。** 灰は広がっているのではなく、
  * 炎の聖剣に向かって歩いている —— つまり隊に向かって歩いている。五章ぶん帝国から

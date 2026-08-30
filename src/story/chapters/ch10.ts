@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第10章「コドの砂」。設計は `specs/story/chapters/ch10.md`。
+ * 第10章「コドの砂」。
  *
  * **第2アークの締め。侵攻が始まった浜に、一アーク遅れて戻ってくる。**
  * 黒炎の巨兵の初出、そして——**タケシが本人で降りてくる。**

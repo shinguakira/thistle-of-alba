@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第8章「ヤタンの最後の抵抗」。設計は `specs/story/chapters/ch8.md`。
+ * 第8章「ヤタンの最後の抵抗」。
  *
  * **ハルヴァルが死ぬ。キャンペーンの転換点で、ここまでの全部がここへ向かって
  * 積んである。** ターン数で固定された台本で、プレイヤーが何をしても変わらない。

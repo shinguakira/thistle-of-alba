@@ -12,8 +12,6 @@ import type { Seed } from '../roster';
  *
  * **寝返りは `defect` で盤の上の駒がそのまま自軍になる。** 新しく湧かせない
  * のは、彼らが「もう三日前からそこに立っていた」から。
- *
- * specs/story/chapters/ch18.md
  */
 const SORG_MEN: Seed[] = [
   ...mooks('c18_s', MOOK.soldier(18), [

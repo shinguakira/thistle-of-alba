@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 終章「アレの社」。設計は `specs/story/chapters/ch25.md`、人物は `bosses.md`。
+ * 終章「アレの社」。
  *
  * **場所はアレ —— 島の西岸、川が海に出るところの集落。** 海の上ではない。海の門は
  * 谷の外の水に立っていて、社はその上の崖にある。盤に出るのは社と谷のほう。

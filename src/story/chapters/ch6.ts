@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第6章「ケシュの港」。設計は `specs/story/chapters/ch6.md`。
+ * 第6章「ケシュの港」。
  *
  * 第2アークの入口。灰は夜のうちに一行を追い越していて、南へ抜ける道は全部
  * 切れている。そして**西も方角ではない**と分かる —— イマサから先に道は無く、

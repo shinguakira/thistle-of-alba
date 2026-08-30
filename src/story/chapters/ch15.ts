@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第15章「スザ炎上」。設計は `specs/story/chapters/ch15.md`。
+ * 第15章「スザ炎上」。
  *
  * **アーク3の山場。南の聖火が消える。**
  *

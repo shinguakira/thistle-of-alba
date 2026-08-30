@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第13章「ウジアの盆地」。設計は `specs/story/chapters/ch13.md`。
+ * 第13章「ウジアの盆地」。
  *
  * **高さを教える章。** 竜騎士が尾根を押さえていて、答えは弓。ここまで弓兵を
  * 荷物扱いしてきた player に、初めて請求書が来る。

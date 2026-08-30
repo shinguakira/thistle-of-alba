@@ -13,8 +13,6 @@ import type { Seed } from '../roster';
  * **敵を殺し切っても終わらない** —— 守るというのはそういうこと。
  *
  * 加入は第15章から（`joinsAt: 14`）。この章の彼は、まだこちらの人間ではない。
- *
- * specs/story/chapters/ch14.md
  */
 const COLUMN: Seed[] = [
   ...mooks('c14_s', MOOK.soldier(14), [

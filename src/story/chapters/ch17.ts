@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第17章「サーズの浅瀬」。設計は `specs/story/chapters/ch17.md`。
+ * 第17章「サーズの浅瀬」。
  *
  * **リゼットの第二の章。** 第2章で泥をひとつまみ見て出した規則 ——「灰は流れる
  * 水を渡らない」—— に、十五章ぶんの隊の命を賭けろと言われる。彼女は賭ける。

@@ -17,8 +17,6 @@ import type { Seed } from '../roster';
  *
  * 出撃は 12 に戻る —— **最後の章は、player が選んだ隊であってほしい。**
  * 二十三章の十六人ではなく。
- *
- * specs/story/chapters/ch25.md
  */
 const GUARD: Seed[] = [
   ...mooks('c25_k', MOOK.knight(25), [

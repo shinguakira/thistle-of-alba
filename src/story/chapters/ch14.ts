@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第14章「岬の社」。設計は `specs/story/chapters/ch14.md`。
+ * 第14章「岬の社」。
  *
  * **初めて、行き場のある味方に頼む章。** ここまでの加入者は全員どこにも
  * 行くところが無かった。スザの守り手には社と壁と四百年があり、イルザの玉座に

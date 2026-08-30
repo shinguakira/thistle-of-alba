@@ -9,8 +9,6 @@ import type { Seed } from '../roster';
  * 制圧の章だが、敵を殺し切っても倉庫は戻らない。三棟は盤の三方に散らしてあり、
  * 隊を割らないと届かない。ブラスクは玉座から降りてくるので、正面の圧力と
  * 三方の救援を同時にやることになる。
- *
- * specs/story/chapters/ch4.md
  */
 const RAIDERS: Seed[] = [
   ...mooks('c4_r', MOOK.brigand(6), [

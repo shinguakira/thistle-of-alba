@@ -192,7 +192,7 @@ export class Game {
    * `seam` は石の目を読める者が face のマスに立ち続けたターン数。降ろされれば 0。
    * `broken` は筋が見えたあと、そのマスと両隣に立つ者の力を自軍フェイズの終わりに
    * 足した値。
-   * 第24章の設計（specs/story/chapters/ch24.md）をそのまま数にしたもの。
+   * 第24章の設計をそのまま数にしたもの。
    */
   seam = 0;
   broken = 0;
@@ -1356,7 +1356,7 @@ export class Game {
    *
    * **見立てはリゼットかミレイユの仕事で、掘るのはガレスの仕事。** 二十四章かけて
    * 殴る役だった者にはできない仕事と、腕力にしかできない仕事を一つの章に並べる ——
-   * それがこの目標の全部（specs/story/chapters/ch24.md）。
+   * それがこの目標の全部。
    */
   private tickGate() {
     const obj = this.objective;

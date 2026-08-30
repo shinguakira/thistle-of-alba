@@ -12,8 +12,6 @@ import type { Seed } from '../roster';
  *
  * 廊下は幅一マス。増援は4〜9ターン、南門と東壁の二方から毎ターン。玉座は北。
  * 「全部で上へ、廊下に一人」という彼の献策どおりに盤が組んである。
- *
- * specs/story/chapters/ch8.md
  */
 const HOLD: Seed[] = [
   ...mooks('c8_k', MOOK.knight(11), [

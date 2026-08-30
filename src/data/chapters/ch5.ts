@@ -8,8 +8,6 @@ import type { Seed } from '../roster';
  *
  * 城は尾根の上にあり、地上から入る道は南の門ひとつ。左右は峰で歩兵は入れず、
  * 飛行だけが越えられる。城壁の中の弓は、それを分かって置いてある。
- *
- * specs/story/chapters/ch5.md
  */
 const GARRISON: Seed[] = [
   ...mooks('c5_k', MOOK.knight(8), [
@@ -111,7 +109,7 @@ export const CH5: ChapterDef = {
   ],
   events: [
     // 設計の「3ターン目に地形が書き換わる」は、予定表で地形を書き換える仕組みが
-    // まだ無い。台詞だけ置いて、盤は動かさない（specs/story/chapters/ch5.md）
+    // まだ無い。台詞だけ置いて、盤は動かさない
     {
       turn: 3,
       script: {

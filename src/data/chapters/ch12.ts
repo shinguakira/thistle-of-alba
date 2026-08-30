@@ -13,8 +13,6 @@ import type { Seed } from '../roster';
  * 遠くまで見える —— 見張りに立つ、というのがそういう意味であってほしい。
  *
  * 増援は引き金式。村の奥へ踏み込むと出る。**交渉できる相手が盤にいない。**
- *
- * specs/story/chapters/ch12.md
  */
 const VILLAGERS: Seed[] = [
   ...mooks('c12_r', MOOK.revenant(12), [

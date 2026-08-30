@@ -11,8 +11,6 @@ import type { Seed } from '../roster';
  * 請求書が来る。
  *
  * セルマが入る。**すでに灰を受けている加入者**で、腕の灰は隠さない。
- *
- * specs/story/chapters/ch13.md
  */
 const RIDGE: Seed[] = [
   ...mooks('c13_w', MOOK.gargoyle(13), [

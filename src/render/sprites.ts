@@ -344,7 +344,7 @@ const SHEET_UNITS: Record<string, { url: string; bottom: number; clips: Record<C
 const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; height: number }> = {
   p_shigeru: { url: shigeruPortraitUrl, cx: 56.5, bottom: 128, height: 120 },
   // 本編では「ジェイガン」と名乗る。id が本名なのは、絵と仕様書を辿れるように
-  // するため（specs/story/characters.md）
+  // するため
   p_akira: { url: akiraPortraitUrl, cx: 112, bottom: 220, height: 220 },
   // 残りの自軍六人と、会話に出る二人。シゲルの一枚を style_image にして起こした
   // ので画風は同じ系統で、height は 128 で揃えてある —— 同じ枠に同じ寄りで
@@ -361,7 +361,7 @@ const PORTRAIT_UNITS: Record<string, { url: string; cx: number; bottom: number; 
   c2_boss: { url: vidarPortraitUrl, cx: 64, bottom: 128, height: 128 },
   c3_boss: { url: olrikPortraitUrl, cx: 64, bottom: 120, height: 128 },
   // 第4〜10章で口をきく面々。第9章の斥候隊長だけは意図的に無名なので
-  // 顔グラを持たない（specs/story/bosses.md）
+  // 顔グラを持たない
   p_halvar: { url: halvarPortraitUrl, cx: 64, bottom: 128, height: 128 },
   p_fenn: { url: fennPortraitUrl, cx: 64, bottom: 128, height: 128 },
   p_nadine: { url: nadinePortraitUrl, cx: 64, bottom: 128, height: 128 },

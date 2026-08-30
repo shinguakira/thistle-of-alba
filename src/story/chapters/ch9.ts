@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第9章「空いた場所」。設計は `specs/story/chapters/ch9.md`。
+ * 第9章「空いた場所」。
  *
  * 喪の章。**普通の全滅戦で、敵は意図的に無名。** 出てくる指揮官に名前が無いのは、
  * この章の相手が敵ではないから。

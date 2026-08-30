@@ -12,8 +12,6 @@ import type { Seed } from '../roster';
  *
  * 中央の石を踏めば勝ち（`seize`）。番人はそこに立っていて、四百年、交代を
  * 待っている。
- *
- * specs/story/chapters/ch21.md
  */
 const GROVE: Seed[] = [
   ...mooks('c21_r', MOOK.revenant(21), [

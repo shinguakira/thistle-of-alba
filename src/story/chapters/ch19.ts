@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第19章「シラトの火」。設計は `specs/story/chapters/ch19.md`。
+ * 第19章「シラトの火」。
  *
  * **アーク1から地平線に見えていた山。** カンデルからも、湾からも、海沿いの道
  * からも見える双耳峰で、player は十四章ぶん「今日はどれくらい悪いか」を

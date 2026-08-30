@@ -16,7 +16,7 @@ export const VIEW_H = 560;
 
 /**
  * スクロール位置（ピクセル）。GBA の FE と同じで、盤面は画面より大きくてよく、
- * 窓のほうが動く。`specs/story/chapter-scale.md` は 34x24 までを想定していて、
+ * 窓のほうが動く。盤は 34x24 までを想定していて、
  * どのみち一画面には入らない。
  */
 export const camera = { x: 0, y: 0 };

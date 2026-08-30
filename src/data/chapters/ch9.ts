@@ -9,8 +9,6 @@ import type { Seed } from '../roster';
  * マイシの峠。一本道の森で、左右に砦。ここまでで一番平凡な全滅戦で、それが
  * 正しい —— この章の相手は盤の上にいない。原始林はシラト（第19章）とタラギ
  * （第20章）のもので、ここでは使わない。ただの山の林。
- *
- * specs/story/chapters/ch9.md
  */
 const RAIDERS: Seed[] = [
   ...mooks('c9_b', MOOK.brigand(10), [

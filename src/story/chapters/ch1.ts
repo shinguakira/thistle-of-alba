@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第1章「クレハへの道」。設計は `specs/story/chapters/ch1.md`。
+ * 第1章「クレハへの道」。
  *
  * クロガネがコドの浜に上陸し、王は砂の上で討たれ、イルザは燃えた。翌日の正午、
  * アマギの王子シゲルは父の親衛隊の残りを連れ、南へ抜ける唯一の道である

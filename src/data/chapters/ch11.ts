@@ -14,8 +14,6 @@ import type { Seed } from '../roster';
  * 訊いているのは順番だけで、先に兵を逃がすか、自分が先に抜けて置き去りにするか。
  *
  * 増援は後ろから来る。前に灰、後ろに敵で、立ち止まる理由がどこにも無い。
- *
- * specs/story/chapters/ch11.md
  */
 const COLUMN: Seed[] = [
   ...mooks('c11_r', MOOK.revenant(11), [

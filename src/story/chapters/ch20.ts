@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第20章「伐られたことのない森」。設計は `specs/story/chapters/ch20.md`。
+ * 第20章「伐られたことのない森」。
  *
  * **アーク4の締め。ほぼ全マスが林で、視界も移動も潰れる盤。**
  *

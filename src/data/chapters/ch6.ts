@@ -14,8 +14,6 @@ import type { Seed } from '../roster';
  * 後衛を空から潰されれば、弓をどこに置くべきかが分かる。
  *
  * 目標は制圧ではなく**エイリン撃破**。殺し切る必要はない。
- *
- * specs/story/chapters/ch6.md
  */
 const PATROL: Seed[] = [
   ...mooks('c6_s', MOOK.soldier(8), [

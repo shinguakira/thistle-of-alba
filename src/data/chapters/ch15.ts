@@ -12,8 +12,6 @@ import type { Seed } from '../roster';
  *
  * 逃げ切れるのは境内（H）が灰を通さないから。第14章で守った柱の内側と同じ
  * 規則で、これが第21章と第25章の足場になる。
- *
- * specs/story/chapters/ch15.md
  */
 const ROUT: Seed[] = [
   ...mooks('c15_s', MOOK.soldier(15), [

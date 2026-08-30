@@ -2,7 +2,7 @@ import type { ChapterScripts } from '../dialogue';
 import { L, N } from './common';
 
 /**
- * 第7章「壁が抱えていたもの」。設計は `specs/story/chapters/ch7.md`。
+ * 第7章「壁が抱えていたもの」。
  *
  * **リゼットの章で、屍兵の初出。** ミレイユがここで与える指示——「顔を見ては
  * いけません」——が、以後この game の魔物全部の定義になる。だから第1章に屍兵を

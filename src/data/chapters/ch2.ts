@@ -129,7 +129,6 @@ const ENEMIES: Seed[] = [
 /**
  * 第2章 サーズの渡し。三十里ぶんの橋がここ一本しかない。橋を正面から取るか、
  * 浅瀬を回るか — どちらも正しい、というのがこの地形の主張。水は通れるが重い。
- * specs/story/chapters/ch2.md
  */
 export const CH2: ChapterDef = {
   title: '第2章  「サーズの渡し」',

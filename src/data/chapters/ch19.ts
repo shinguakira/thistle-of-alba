@@ -14,8 +14,6 @@ import type { Seed } from '../roster';
  * 止めるか上で受けるかを player が選ぶ。
  *
  * 増援は 3〜9 ターン、毎ターン三体。**守る章なので圧を切らさない。**
- *
- * specs/story/chapters/ch19.md
  */
 const CLIMBERS: Seed[] = [
   ...mooks('c19_s', MOOK.soldier(19), [

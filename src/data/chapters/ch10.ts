@@ -13,8 +13,6 @@ import type { Seed } from '../roster';
  * 6ターン目に**巨兵**が砂から立ち上がり、まっすぐ長老へ向かう。屍兵と違って
  * 元は一人ではない、というのがリゼットの台詞で、盤の上でもそれが分かるように
  * 硬く・遅く・狙いを変えない。
- *
- * specs/story/chapters/ch10.md
  */
 const HILL: Seed[] = [
   ...mooks('c10_k', MOOK.knight(12), [
