@@ -19,7 +19,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('エドワード', 'p_edward', 'right', '兄上。今日も後ろに下がって見ていたな。'),
         L('ロバート', 'p_robert', 'left', '見ていた。'),
-        L('エドワード', 'p_edward', 'right', '前に出れば早く終わった。'),
+        L('エドワード', 'p_edward', 'right', '前に出れば、もっと早く終わった。'),
         L('ロバート', 'p_robert', 'left', '早く終わったところへ、次が来る。'),
         L('エドワード', 'p_edward', 'right', '……次のことばかりだ、兄上は。'),
       ],
@@ -39,7 +39,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('ロバート', 'p_robert', 'left', 'エドワード。お前は約束をするな。'),
         L('エドワード', 'p_edward', 'right', '何の話だ。'),
-        L('ロバート', 'p_robert', 'left', '相手のある約束だ。日を切って何かを渡す類の。'),
+        L('ロバート', 'p_robert', 'left', '相手のある約束だ。日を切って、何かを渡すというような。'),
         L('エドワード', 'p_edward', 'right', 'そんなものはしない。'),
         L('ロバート', 'p_robert', 'left', 'ならいい。覚えておけ。'),
       ],
@@ -53,7 +53,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('ジェイムズ', 'p_james', 'right', '陛下。ひとつ伺っても。'),
         L('ロバート', 'p_robert', 'left', '陛下はやめろ。まだ誰にもそう呼ばれていない。'),
-        L('ジェイムズ', 'p_james', 'right', 'では、伺います。俺は何を返してもらえるんです。'),
+        L('ジェイムズ', 'p_james', 'right', 'では訊きます。俺には何が返ってくるんです。'),
         L('ロバート', 'p_robert', 'left', 'ダグラスの城だ。取り返せたらだが。'),
         L('ジェイムズ', 'p_james', 'right', '……取り返したら、焼いてもいいですか。'),
       ],
@@ -71,7 +71,7 @@ const T: Record<string, Script[]> = {
     {
       id: 'sup_robert_james_A',
       lines: [
-        L('ジェイムズ', 'p_james', 'right', '陛下。俺は建物にしか手ひどくない。人には違う。'),
+        L('ジェイムズ', 'p_james', 'right', '陛下。俺が容赦しないのは建物にだけです。人は別だ。'),
         L('ロバート', 'p_robert', 'left', '知っている。'),
         L('ジェイムズ', 'p_james', 'right', 'その線は引いておきます。引かないと、どこまでも行く。'),
         L('ロバート', 'p_robert', 'left', '……引いておけ。私のぶんも、お前が引け。'),
@@ -96,7 +96,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('ニール', 'p_nigel', 'right', '肩が触れる間隔で。離れた瞬間、ただの人です。'),
         L('ロバート', 'p_robert', 'left', '馬はそれで止まるのか。'),
-        L('ニール', 'p_nigel', 'right', '馬が止まります。乗っている者は止まりません。そこは兄上の仕事だ。'),
+        L('ニール', 'p_nigel', 'right', '馬は止まります。乗っている者は止まりません。そこは兄上のお仕事です。'),
         L('ロバート', 'p_robert', 'left', '……よく分かった。'),
       ],
     },
@@ -127,7 +127,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('ジェイムズ', 'p_james', 'right', '正面から行くのが好きですね、あなたは。'),
         L('エドワード', 'p_edward', 'left', '早い。'),
-        L('ジェイムズ', 'p_james', 'right', '早いのと、済むのは違う。'),
+        L('ジェイムズ', 'p_james', 'right', '早いのと、片が付くのは違う。'),
         L('エドワード', 'p_edward', 'left', '……兄上と同じことを言うな。'),
         L('ジェイムズ', 'p_james', 'right', 'あの人の言うことは、たいてい合ってるので。'),
       ],
@@ -149,9 +149,9 @@ const T: Record<string, Script[]> = {
       id: 'sup_campbell_nigel_C',
       lines: [
         L('キャンベル', 'p_campbell', 'left', '槍の列の前に出るなと言われた。'),
-        L('ニール', 'p_nigel', 'right', '出られると穴が開く。'),
+        L('ニール', 'p_nigel', 'right', '出られると、列に穴が開きます。'),
         L('キャンベル', 'p_campbell', 'left', 'では俺は何をする。'),
-        L('ニール', 'p_nigel', 'right', '弓を潰してください。こちらを崩すのは、いつも弓だ。'),
+        L('ニール', 'p_nigel', 'right', '弓を潰してください。こちらを崩すのは、いつも弓です。'),
       ],
     },
     {
@@ -166,7 +166,7 @@ const T: Record<string, Script[]> = {
     {
       id: 'sup_campbell_nigel_A',
       lines: [
-        L('ニール', 'p_nigel', 'right', 'キャンベル殿。私が居なくなったら、列を数える者が要る。'),
+        L('ニール', 'p_nigel', 'right', 'キャンベル殿。私が居なくなったら、列を数える者が要ります。'),
         L('キャンベル', 'p_campbell', 'left', '縁起でもない。'),
         L('ニール', 'p_nigel', 'right', '数えるだけです。四人並んでいるか、三人になったか。'),
         L('キャンベル', 'p_campbell', 'left', '……数えるよ。あんたが戻るまでだ。'),
@@ -199,7 +199,7 @@ const T: Record<string, Script[]> = {
       lines: [
         L('ウィシャート', 'p_wishart', 'right', 'わしはそう長く一緒には居られん。'),
         L('ジェイムズ', 'p_james', 'left', '弱気だな、司教。'),
-        L('ウィシャート', 'p_wishart', 'right', '算えただけだ。取られる側の年寄りは、たいてい先に取られる。'),
+        L('ウィシャート', 'p_wishart', 'right', '勘定しただけだ。負けている側の年寄りは、たいてい先に連れて行かれる。'),
         L('ジェイムズ', 'p_james', 'left', '……取り返しに行きますよ。何年かかっても。'),
         L('ウィシャート', 'p_wishart', 'right', 'そのときは、目が見えんかもしれんな。'),
       ],

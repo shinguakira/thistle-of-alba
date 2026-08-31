@@ -142,7 +142,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   greatKnight: {
     id: 'greatKnight',
-    name: '具足騎士',
+    name: '重装騎士',
     moveType: 'mounted',
     ranks: { sword: 'A', lance: 'A', axe: 'A' },
     color: '#48557f',
@@ -161,7 +161,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   berserker: {
     id: 'berserker',
-    name: '斧士',
+    name: '斧兵',
     moveType: 'foot',
     ranks: { axe: 'S' },
     color: '#a4432c',
@@ -181,7 +181,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   ranger: {
     id: 'ranger',
-    name: '騎射',
+    name: '弓騎兵',
     moveType: 'mounted',
     ranks: { sword: 'A', bow: 'A' },
     color: '#3b7f5c',
@@ -220,7 +220,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   valkyrie: {
     id: 'valkyrie',
-    name: '騎乗司祭',
+    name: '医師長',
     moveType: 'mounted',
     ranks: { anima: 'A', staff: 'A' },
     color: '#c99a4a',
@@ -240,7 +240,7 @@ const CLASSES: Record<string, UnitClass> = {
   },
   rogue: {
     id: 'rogue',
-    name: '遊撃',
+    name: '遊撃兵',
     moveType: 'foot',
     ranks: { sword: 'A' },
     color: '#3d3d5c',

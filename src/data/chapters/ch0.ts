@@ -93,7 +93,7 @@ export const CH0: ChapterDef = {
   ],
   enemies: TOWN,
   villages: [
-    { x: 12, y: 10, weapon: 'handAxe', text: '兄の斧だ。持って行け。……兄はもう、要らん。' },
+    { x: 12, y: 10, weapon: 'handAxe', text: '兄の斧だ。持って行け。……あいつには、もう要らん。' },
     { x: 15, y: 1, potion: 2, text: '布と薬しかありません。それも、明日には取り上げられます。' },
   ],
   chests: [],
