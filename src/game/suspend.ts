@@ -26,7 +26,7 @@ interface SuspendData {
   phase: 'player' | 'enemy';
   visited: string[];
   opened: string[];
-  flags: { bossTalked: boolean; ending: boolean };
+  flags: { bossTalked: boolean; bossAttacked: boolean; ending: boolean };
   pending: Reinforcement[];
   /** 岩を抜く章の途中経過。盤の書き換えだけでは見立ても破石も戻らない */
   seam: number;
@@ -116,7 +116,9 @@ export function loadSuspend(): { campaign: Campaign; game: Game } | undefined {
   game.gold = data.gold ?? 0;
   game.visited = new Set(data.visited ?? []);
   game.opened = new Set(data.opened ?? []);
-  game.flags = data.flags ?? { bossTalked: false, ending: false };
+  // 古い中断データには bossAttacked が無いので、読めたぶんだけ上書きする
+  const f = data.flags;
+  game.flags = { bossTalked: f?.bossTalked ?? false, bossAttacked: f?.bossAttacked ?? false, ending: f?.ending ?? false };
   game.pendingReinforcements = data.pending ?? [];
   game.seam = data.seam ?? 0;
   game.broken = data.broken ?? 0;

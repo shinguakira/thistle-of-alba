@@ -42,6 +42,7 @@ export function storyEntries(): StoryEntry[] {
       out.push({ label, script });
     };
     if (s.opening) add('前口上', s.opening);
+    if (s.bossAttack) add('ボスの初撃', s.bossAttack);
     if (s.bossTalk) add('ボス会話', s.bossTalk);
     for (const [id, script] of Object.entries(s.recruit ?? {})) add(`説得 — ${nameOf(id)}`, script);
     // 章のターン事件。会話を持つものだけ

@@ -54,6 +54,20 @@ export const CH0_SCRIPTS: ChapterScripts = {
     ],
   },
 
+  /**
+   * ヘイゼルリグが自分から仕掛けてきたとき。**二ターン目に南から来るので、
+   * こちらが行かなくても必ず一度は聞く。**
+   */
+  bossAttack: {
+    id: 'ch0_bossAttack',
+    lines: [
+      L('ヘイゼルリグ', 'e_hazelrig', 'right', '伯。ここは私の町です。'),
+      L('ヘイゼルリグ', 'e_hazelrig', 'right', '通してさしあげたいのは山々ですが、通した者の名が上へ行く。'),
+      L('ロバート', 'p_robert', 'left', '……では、書いて出せ。通せなかったと。'),
+      L('ヘイゼルリグ', 'e_hazelrig', 'right', 'そうさせていただきます。'),
+    ],
+  },
+
   bossTalk: {
     id: 'ch0_bossTalk',
     lines: [

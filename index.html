@@ -68,13 +68,18 @@
       b {
         color: #b9c6e6;
       }
+      /* マウスだけで遊べることは、書いておかないと誰も試さない */
+      .mouse {
+        color: #9aa8c8;
+      }
     </style>
   </head>
   <body>
     <canvas id="game" width="960" height="640"></canvas>
     <div id="hint">
-      <b>↑↓←→ / クリック</b> カーソル ・ <b>Z / Enter</b> 決定 ・ <b>X / 右クリック</b> キャンセル ・ <b>R</b> ユニット詳細 ・
-      <b>E</b> ターン終了 ・ <b>Shift+R</b> リスタート
+      <b>↑↓←→ / WASD / マウス移動</b> カーソル ・ <b>Z / Enter / 左クリック</b> 決定 ・ <b>X / Esc</b> 戻る ・
+      <b>R / 右クリック</b> ユニット詳細 ・ <b>M / Tab</b> メニュー ・ <b>E</b> ターン終了 ・ <b>Shift+R</b> リスタート<br />
+      <span class="mouse">マウスだけで遊べます —— 左クリックで決定、右クリックで詳細、空きマスを左クリックでメニュー。</span>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

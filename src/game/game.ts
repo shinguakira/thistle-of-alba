@@ -64,8 +64,34 @@ import type { Pos, Stats, StatusKind, Unit, Weapon } from '../types';
 const canRead = (u: Unit) =>
   u.items.some((w) => (w.type === 'staff' || w.type === 'anima' || w.type === 'light' || w.type === 'dark') && canUse(u, w));
 
-export type Mode = 'free' | 'move' | 'menu' | 'target' | 'result' | 'status' | 'unit' | 'options' | 'roster' | 'guide';
+export type Mode = 'free' | 'move' | 'menu' | 'target' | 'result' | 'status' | 'unit' | 'options' | 'roster' | 'guide' | 'trade';
 export type TargetKind = 'attack' | 'staff' | 'talk' | 'support' | 'trade' | 'rescue' | 'drop' | 'take' | 'steal' | 'dance';
+
+/**
+ * トレードと輸送隊の画面。**FE 聖魔と同じ二列。**
+ *
+ * 一列のメニューに `→ 鉄の剣` `← 手斧` と並べるのは、渡す先が一つしかない
+ * ときにしか成立しない。実機は左右に持ち物を並べて、拾って置く —— 左右の
+ * どちらにも五つの枠があり、選んだ品の性能が下に出る。
+ *
+ * `right` が `undefined` なら相手は輸送隊で、右の列は輸送隊の中身になる。
+ * 輸送隊は五つを超えるので、右の列だけ縦にずれる（`rightTop`）。
+ */
+export interface TradeView {
+  left: Unit;
+  right?: Unit;
+  /** カーソルの居る列 */
+  side: 'left' | 'right';
+  /** その列の何番目 */
+  index: number;
+  /** 拾い上げているもの。置くまで宙に浮いている */
+  held?: { side: 'left' | 'right'; index: number };
+  /** 輸送隊の列の先頭（表示できるのは五つまで） */
+  rightTop: number;
+}
+
+/** 持ち物の一枠。空きも枠として数えるので、五つ固定で返す */
+const ITEM_SLOTS = 5;
 
 interface MenuItem {
   id: string;
@@ -113,6 +139,10 @@ export class Game {
   turn = 1;
   phase: 'player' | 'enemy' = 'player';
   mode: Mode = 'free';
+  /** トレード・輸送隊の画面。 のときだけ在る */
+  trade?: TradeView;
+  /** 持ち物メニューで選んでいる品 */
+  itemPick = 0;
   cursor: Pos = { x: 3, y: 12 };
 
   sel?: Unit;
@@ -140,7 +170,7 @@ export class Game {
   result?: 'win' | 'lose';
 
   /** イベントの発生済みフラグ */
-  flags = { bossTalked: false, ending: false };
+  flags = { bossTalked: false, bossAttacked: false, ending: false };
 
   /** FE のオプション。中身は OPTION_ROWS が持つ。campaign と共有する */
   options: GameOptions = { ...DEFAULT_OPTIONS };
@@ -167,7 +197,6 @@ export class Game {
   opened = new Set<string>();
 
   /** トレード中の相手 */
-  tradePartner?: Unit;
 
   /** 「攻撃」で選んだ武器。FE は武器を決めてから相手を選ぶ */
   private chosenWeapon?: Weapon;
@@ -734,14 +763,20 @@ export class Game {
     };
     this.mode = 'menu';
   }
-
+  /**
+   * 「道具」で開く持ち物。**選ぶと、その一つに対する小さなメニューが出る。**
+   *
+   * 以前は行を押すとその場で装備していた。FE 聖魔は品を選んでから
+   * 「装備 / 使う / 捨てる」を訊くので、装備できない品（壊れた武器、
+   * 使えない武器）を選んだときに何も起きない、ということが無い。
+   */
   openItemMenu() {
     if (!this.sel) return;
     const u = this.sel;
     const items: MenuItem[] = u.items.map((w, i) => ({
-      id: `equip:${i}`,
+      id: `pick:${i}`,
       label: w.name,
-      enabled: w.uses > 0 && canUse(u, w),
+      enabled: true,
       sub: `${w.uses}`,
     }));
     if (u.potion > 0) items.push({ id: 'potion', label: '傷薬', enabled: u.hp < maxHp(u), sub: `${u.potion}` });
@@ -754,8 +789,38 @@ export class Game {
   }
 
   /**
+   * 持ち物の一つに対するメニュー。**装備 / 捨てる。**
+   *
+   * 杖と傷薬は別のコマンドから使うので「使う」は出さない ——
+   * 出しても何も起きない項目を並べるほうが分かりにくい。
+   */
+  openItemActionMenu(i: number) {
+    if (!this.sel) return;
+    const u = this.sel;
+    const w = u.items[i];
+    if (!w) return;
+    this.itemPick = i;
+    this.menu = {
+      items: [
+        { id: `equip:${i}`, label: '装備', enabled: w.uses > 0 && canUse(u, w) && u.equipped !== i },
+        { id: `drop:${i}`, label: '捨てる', enabled: u.items.length > 1 },
+        { id: 'item', label: 'やめる', enabled: true },
+      ],
+      index: 0,
+      x: 0,
+      y: 0,
+      w: 152,
+      title: w.name,
+    };
+  }
+
+  /**
    * 「攻撃」で開く武器選び。FE はここで武器を決めてから相手を選ぶので、
-   * 手斧と鉄の斧では届く相手が変わる。副見出しに届く人数を出す。
+   * 手斧と鉄の斧では届く相手が変わる。
+   *
+   * **副見出しは残り使用回数。** 以前は届く相手の数を「3人」と出していたが、
+   * 武器の行に「人」が付くのは日本語として読めない —— FE は持ち物の行に
+   * 必ず耐久を出すので、そちらに揃える。届く相手が居ない武器は選べなくする。
    */
   openWeaponMenu() {
     if (!this.sel) return;
@@ -764,8 +829,8 @@ export class Game {
     const items: MenuItem[] = list.map((w, i) => ({
       id: `useweapon:${i}`,
       label: w.name,
-      enabled: true,
-      sub: `${this.enemiesInRange(u, w.minRange, w.maxRange).length}人`,
+      enabled: this.enemiesInRange(u, w.minRange, w.maxRange).length > 0,
+      sub: `${w.uses}`,
     }));
     items.push({ id: 'back', label: 'やめる', enabled: true });
     this.menu = { items, index: 0, x: 0, y: 0, w: 208, title: '武器' };
@@ -789,17 +854,137 @@ export class Game {
   }
 
   /** 輸送隊。ロードに手が届くところで持ち物を出し入れする */
-  openConvoyMenu() {
-    if (!this.sel) return;
-    const u = this.sel;
-    const items: MenuItem[] = [];
-    for (const [i, w] of u.items.entries()) items.push({ id: `store:${i}`, label: `→ ${w.name}`, enabled: true, sub: `${w.uses}` });
-    for (const [i, w] of this.campaign.convoy.entries()) {
-      items.push({ id: `fetch:${i}`, label: `← ${w.name}`, enabled: u.items.length < 5, sub: `${w.uses}` });
+  /**
+   * トレードと輸送隊。**同じ画面で開く。** 相手を渡さなければ輸送隊。
+   *
+   * FE 聖魔と同じで、左右に持ち物を並べ、一つ拾って別の枠へ置く。空き枠へ
+   * 置けば移動、埋まっている枠へ置けば交換。輸送隊は五つより多いので、
+   * 右の列だけ上下にずれる。
+   */
+  openTrade(u: Unit, other?: Unit) {
+    this.trade = { left: u, right: other, side: 'left', index: 0, rightTop: 0 };
+    this.menu = undefined;
+    this.mode = 'trade';
+  }
+
+  /** 右の列の中身。相手が居ればその持ち物、居なければ輸送隊 */
+  tradeRightList(): Weapon[] {
+    const t = this.trade;
+    if (!t) return [];
+    return t.right ? t.right.items : this.campaign.convoy;
+  }
+
+  /** その列の枠の数。輸送隊だけは中身ぶん（最低でも一画面） */
+  private tradeSlots(side: 'left' | 'right'): number {
+    const t = this.trade!;
+    if (side === 'left') return ITEM_SLOTS;
+    return t.right ? ITEM_SLOTS : Math.max(ITEM_SLOTS, this.campaign.convoy.length + 1);
+  }
+
+  tradeMove(dx: number, dy: number) {
+    const t = this.trade;
+    if (!t) return;
+    if (dx) {
+      t.side = t.side === 'left' ? 'right' : 'left';
+      t.index = Math.min(t.index, this.tradeSlots(t.side) - 1);
     }
-    items.push({ id: 'wait', label: '終わる', enabled: true });
-    this.menu = { items, index: 0, x: 0, y: 0, w: 232, title: `輸送隊  ${this.campaign.convoy.length}` };
+    if (dy) {
+      const n = this.tradeSlots(t.side);
+      t.index = (t.index + dy + n) % n;
+    }
+    // 輸送隊は五つずつ送る
+    if (t.side === 'right' && !t.right) {
+      if (t.index < t.rightTop) t.rightTop = t.index;
+      if (t.index >= t.rightTop + ITEM_SLOTS) t.rightTop = t.index - ITEM_SLOTS + 1;
+    }
+    // 効果音はこの画面では鳴らさない。実機も持ち物の出し入れは無音
+  }
+
+  /** その枠にあるもの。空きなら undefined */
+  tradeItemAt(side: 'left' | 'right', index: number): Weapon | undefined {
+    const t = this.trade;
+    if (!t) return undefined;
+    return side === 'left' ? t.left.items[index] : this.tradeRightList()[index];
+  }
+
+  /**
+   * 拾う / 置く。**FE と同じで、二度押すと入れ替わる。**
+   *
+   * 空きを拾おうとしても何も起きない。持ち物は五つまでなので、片方が
+   * いっぱいのときに空き枠へは置けない —— そのときは交換だけができる。
+   */
+  tradeConfirm() {
+    const t = this.trade;
+    if (!t) return;
+    if (!t.held) {
+      if (!this.tradeItemAt(t.side, t.index)) return;
+      t.held = { side: t.side, index: t.index };
+      // 無音
+      return;
+    }
+    const from = t.held;
+    t.held = undefined;
+    if (from.side === t.side && from.index === t.index) return;
+
+    const list = (s: 'left' | 'right') => (s === 'left' ? t.left.items : this.tradeRightList());
+    const a = list(from.side);
+    const b = list(t.side);
+    const item = a[from.index];
+    if (!item) return;
+    const other = b[t.index];
+
+    if (other) {
+      a[from.index] = other;
+      b[t.index] = item;
+    } else {
+      if (b.length >= ITEM_SLOTS && t.side === 'left') return;
+      a.splice(from.index, 1);
+      b.splice(Math.min(t.index, b.length), 0, item);
+    }
+    // 装備が動いたぶんを詰め直す
+    for (const u of [t.left, t.right].filter(Boolean) as Unit[]) {
+      if (u.equipped >= u.items.length) u.equipped = Math.max(0, u.items.length - 1);
+    }
+    // 無音
+  }
+
+  /**
+   * トレード画面をマウスで押したとき。**押した枠へカーソルを移して決定。**
+   *
+   * 同じ枠を二度押せば拾って置く、別の枠を押せばそこへ動いてから置く ——
+   * つまり「クリックだけで交換できる」。枠の外を押したら閉じる。
+   */
+  tradeTap(side: 'left' | 'right', row: number) {
+    const t = this.trade;
+    if (!t) return;
+    const index = side === 'right' && !t.right ? t.rightTop + row : row;
+    if (index >= this.tradeSlotsPublic(side)) return;
+    t.side = side;
+    t.index = index;
+    this.tradeConfirm();
+  }
+
+  /** `tradeTap` から枠数を見るための入口 */
+  tradeSlotsPublic(side: 'left' | 'right'): number {
+    const t = this.trade!;
+    if (side === 'left') return ITEM_SLOTS;
+    return t.right ? ITEM_SLOTS : Math.max(ITEM_SLOTS, this.campaign.convoy.length + 1);
+  }
+
+  /** 拾ったまま抜けさせない。持っていれば戻すだけ */
+  tradeCancel() {
+    const t = this.trade;
+    if (!t) return;
+    if (t.held) {
+      t.held = undefined;
+      // 無音
+      return;
+    }
+    this.trade = undefined;
     this.mode = 'menu';
+    this.sel = t.left;
+    this.openActionMenu();
+    // 無音
   }
 
   openPromotionMenu() {
@@ -855,6 +1040,16 @@ export class Game {
     this.finishAction(u);
   }
 
+  /**
+   * このターン、まだ動かせる者が居るか。**担がれている者と行動済みは数えない。**
+   *
+   * `acted` だけを見ると、担がれたまま行動できない者が残っているせいで
+   * オートターンエンドが利かない。
+   */
+  private noOneLeftToAct(): boolean {
+    return this.alive('player').every((p) => p.acted || p.carried);
+  }
+
   private finishAction(u: Unit) {
     u.acted = true;
     u.canto = false;
@@ -864,7 +1059,7 @@ export class Game {
     if (this.result || this.flags.ending) return;
     if (this.phase === 'player') {
       this.autoCursorTo(u);
-      if (this.alive('player').every((p) => p.acted)) {
+      if (this.noOneLeftToAct()) {
         if (this.options.autoEndTurn) this.endPlayerPhase();
       }
     }
@@ -955,8 +1150,7 @@ export class Game {
       else {
         this.clearSelection();
         this.checkResult();
-        if (!this.result && !this.flags.ending && this.phase === 'player' && this.alive('player').every((p) => p.acted))
-          this.endPlayerPhase();
+        if (!this.result && !this.flags.ending && this.phase === 'player' && this.noOneLeftToAct()) this.endPlayerPhase();
       }
     });
   }
@@ -1239,27 +1433,6 @@ export class Game {
     this.openShopMenu();
   }
 
-  /** トレード。渡す側と受け取る側を一つのメニューに並べる */
-  openTradeMenu(u: Unit, other: Unit) {
-    this.tradePartner = other;
-    const items: MenuItem[] = [];
-    for (const [i, w] of u.items.entries()) items.push({ id: `give:${i}`, label: `→ ${w.name}`, enabled: true, sub: `${w.uses}` });
-    for (const [i, w] of other.items.entries()) items.push({ id: `take:${i}`, label: `← ${w.name}`, enabled: true, sub: `${w.uses}` });
-    items.push({ id: 'wait', label: '終わる', enabled: true });
-    this.menu = { items, index: 0, x: 0, y: 0, w: 220, title: `${other.name} と交換` };
-    this.mode = 'menu';
-  }
-
-  private moveItem(from: Unit, to: Unit, i: number) {
-    const w = from.items[i];
-    if (!w) return;
-    from.items.splice(i, 1);
-    to.items.push(w);
-    if (from.equipped >= from.items.length) from.equipped = Math.max(0, from.items.length - 1);
-    this.log(`${w.name} を ${to.name} へ渡した`);
-    this.openTradeMenu(this.sel!, this.tradePartner!);
-  }
-
   private doTalk(target: Unit) {
     const u = this.sel;
     if (!u) return;
@@ -1437,7 +1610,9 @@ export class Game {
       u.canto = false;
       // 眠っているあいだは動かせない。狂戦は敵軍フェイズに勝手に動く。
       // 味方 NPC は最初から行動済み —— 守る相手に毎ターン「待機」を押させない
-      if (u.npc || u.status?.kind === 'sleep' || u.status?.kind === 'berserk') u.acted = true;
+      // 担がれている者も行動できない。ここで済ませておかないと、動かせる者が
+      // 誰も居ないのに「ターン終了」を押させることになる
+      if (u.npc || u.carried || u.status?.kind === 'sleep' || u.status?.kind === 'berserk') u.acted = true;
       const dmg = tickStatus(u);
       if (dmg > 0) this.log(`${u.name} は毒で ${dmg} 受けた`);
       const t = terrainAt(MAP, u.x, u.y);
@@ -1628,11 +1803,19 @@ export class Game {
 
     this.startWalk(next, walkPath, () => {
       if (action.kind === 'attack') {
-        this.startBattle(next, action.target, () => {
-          next.acted = true;
-          this.enemyTimer = 0.25;
-          this.checkResult();
-        });
+        // **敵将が自分から仕掛けてきたら、最初の一度だけ喋らせる。**
+        // 無言で殴ってくる敵将は、名前があるのに人物ではない
+        const fight = () =>
+          this.startBattle(next, action.target, () => {
+            next.acted = true;
+            this.enemyTimer = 0.25;
+            this.checkResult();
+          });
+        const first = this.scripts.bossAttack;
+        if (next.isBoss && first && !this.flags.bossAttacked) {
+          this.flags.bossAttacked = true;
+          this.playScript(first, fight);
+        } else fight();
       } else {
         next.acted = true;
         this.enemyTimer = 0.2;
@@ -1745,6 +1928,10 @@ export class Game {
   // ---------------------------------------------------------------- input
 
   moveCursor(dx: number, dy: number) {
+    if (this.mode === 'trade') {
+      this.tradeMove(dx, dy);
+      return;
+    }
     if (this.mode === 'options') {
       const n = OPTION_ROWS.length;
       if (dy) this.optionIndex = (this.optionIndex + (dy > 0 ? 1 : n - 1)) % n;
@@ -1801,6 +1988,10 @@ export class Game {
       return;
     }
     if (this.result) return;
+    if (this.mode === 'trade') {
+      this.tradeConfirm();
+      return;
+    }
     // 状況画面と詳細画面はどのボタンでも閉じる。詳細だけは開く前の場面へ戻す
     if (this.mode === 'unit') {
       this.mode = this.inspectFrom;
@@ -1867,7 +2058,7 @@ export class Game {
         if (this.targetKind === 'attack') this.doAttack(t);
         else if (this.targetKind === 'staff') this.doHeal(t);
         else if (this.targetKind === 'talk') this.doTalk(t);
-        else if (this.targetKind === 'trade') this.openTradeMenu(this.sel!, t);
+        else if (this.targetKind === 'trade') this.openTrade(this.sel!, t);
         else if (this.targetKind === 'rescue') this.doRescue(t);
         else if (this.targetKind === 'take') this.doTake(t);
         else if (this.targetKind === 'steal') this.doSteal(t);
@@ -1990,14 +2181,6 @@ export class Game {
       this.beginTargeting('trade', this.tradeTargets(u));
       return;
     }
-    if (item.id.startsWith('give:')) {
-      this.moveItem(u, this.tradePartner!, Number(item.id.split(':')[1]));
-      return;
-    }
-    if (item.id.startsWith('take:')) {
-      this.moveItem(this.tradePartner!, u, Number(item.id.split(':')[1]));
-      return;
-    }
     if (item.id === 'attack') {
       this.openWeaponMenu();
       return;
@@ -2047,7 +2230,7 @@ export class Game {
       return;
     }
     if (item.id === 'convoy') {
-      this.openConvoyMenu();
+      this.openTrade(this.sel!);
       return;
     }
     if (item.id.startsWith('store:')) {
@@ -2058,7 +2241,7 @@ export class Game {
       this.campaign.convoy.push(w);
       if (u.equipped >= u.items.length) u.equipped = Math.max(0, u.items.length - 1);
       this.log(`${w.name} を輸送隊へ預けた`);
-      this.openConvoyMenu();
+      this.openTrade(this.sel!);
       return;
     }
     if (item.id.startsWith('fetch:')) {
@@ -2068,7 +2251,7 @@ export class Game {
       this.campaign.convoy.splice(i, 1);
       u.items.push(w);
       this.log(`${w.name} を輸送隊から受け取った`);
-      this.openConvoyMenu();
+      this.openTrade(this.sel!);
       return;
     }
     if (item.id === 'canto') {
@@ -2105,11 +2288,28 @@ export class Game {
       this.applyPromotion(u, item.id.split(':')[1]);
       return;
     }
+    if (item.id.startsWith('pick:')) {
+      this.openItemActionMenu(Number(item.id.split(':')[1]));
+      return;
+    }
+    if (item.id.startsWith('drop:')) {
+      const i = Number(item.id.split(':')[1]);
+      const w = u.items[i];
+      u.items.splice(i, 1);
+      if (u.equipped >= u.items.length) u.equipped = Math.max(0, u.items.length - 1);
+      this.log(`${u.name} は ${w.name} を捨てた`);
+      this.openItemMenu();
+      return;
+    }
+    if (item.id === 'item') {
+      this.openItemMenu();
+      return;
+    }
     if (item.id.startsWith('equip:')) {
       const i = Number(item.id.split(':')[1]);
       u.equipped = i;
       this.log(`${u.name} は ${u.items[i].name} を装備した`);
-      this.openActionMenu();
+      this.openItemMenu();
       return;
     }
     if (item.id === 'back') {
@@ -2133,6 +2333,10 @@ export class Game {
     }
     if (this.result) return;
 
+    if (this.mode === 'trade') {
+      this.tradeCancel();
+      return;
+    }
     if (this.mode === 'unit') {
       this.mode = this.inspectFrom;
       return;

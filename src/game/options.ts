@@ -23,7 +23,12 @@ export interface GameOptions {
   showObjective: number;
   /** 0 その場 / 1 次のユニット。行動後にカーソルがどこへ行くか */
   autoCursor: number;
-  /** 0 なし / 1 あり。全員動かし終えたら自動でターンを終える */
+  /**
+   * 0 なし / 1 あり。**既定はあり。**
+   *
+   * 動かせる者が居なくなった盤で、もう一度ターン終了を押させる意味が無い。
+   * 担がれている者と眠っている者は最初から acted なので、この判定に入る。
+   */
   autoEndTurn: number;
   /** 0 なし / 1 あり */
   sfx: number;
@@ -60,7 +65,7 @@ export const DEFAULT_OPTIONS: GameOptions = {
   battleWindow: 2,
   showObjective: 1,
   autoCursor: 1,
-  autoEndTurn: 0,
+  autoEndTurn: 1,
   sfx: 1,
   windowColor: 0,
 };

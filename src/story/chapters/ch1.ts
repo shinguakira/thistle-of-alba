@@ -58,6 +58,21 @@ export const CH1_SCRIPTS: ChapterScripts = {
     ],
   },
 
+  /**
+   * ロバート・コミンが斬りかかってくるとき。**教会の外で先に抜いたのはこちら。**
+   * 甥がどうなったかを、この時点でまだ知らない。
+   */
+  bossAttack: {
+    id: 'ch1_bossAttack',
+    lines: [
+      L('ロバート・コミン', 'e_comyn_r', 'right', '中を見てきた者が戻らん。'),
+      L('ロバート・コミン', 'e_comyn_r', 'right', 'キャリック伯。甥はどこだと訊いている。'),
+      L('ロバート', 'p_robert', 'left', '……'),
+      L('ロバート・コミン', 'e_comyn_r', 'right', 'なぜ黙る。答えろ。'),
+      L('ロバート・コミン', 'e_comyn_r', 'right', '——答えんか！'),
+    ],
+  },
+
   bossTalk: {
     id: 'ch1_bossTalk',
     lines: [

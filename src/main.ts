@@ -1,6 +1,6 @@
 import { Game } from './game/game';
 import { Campaign } from './game/campaign';
-import { drawScene, hitOptionRow, hitRosterTab, hitUnitTab, menuRowH } from './render/mapRender';
+import { drawScene, hitOptionRow, hitRosterTab, hitTradeSlot, hitUnitTab, menuRowH } from './render/mapRender';
 import { CANVAS_H, CANVAS_W, OX, OY, screenToTile, VIEW_H, VIEW_W } from './render/layout';
 import { CHAPTERS, MAP_H, MAP_W, SKIRMISH_INDEX, TOWER_INDEX } from './data/chapters';
 import { cloneWeapon } from './data/weapons';
@@ -231,6 +231,12 @@ function screenKey(k: string) {
     }
     campaign.start(n.kind === 'chapter' ? (n.chapter ?? 0) : n.kind === 'tower' ? TOWER_INDEX : SKIRMISH_INDEX);
     menuIndex = 0;
+    // **序章は準備画面を出さない。** 出撃枠と手駒が同数で、選ぶものが何も無い
+    // ——「出撃」を一度押させるためだけの画面になる。持ち物も支援もまだ無い。
+    if (campaign.chapter === 0) {
+      toChapter();
+      return;
+    }
     screen = 'prep';
     return;
   }
@@ -410,6 +416,12 @@ window.addEventListener('keydown', (e) => {
     case 'e':
       game.requestEndTurn();
       break;
+    case 'm':
+    case 'Tab':
+      // FE の START。空きマスを探さなくてもマップメニューを開ける
+      e.preventDefault();
+      if (game.mode === 'free') game.openMapMenu();
+      break;
     case 'r':
       // FE と同じで R はユニットの詳細。リスタートは Shift+R に退避
       if (e.shiftKey) restart();
@@ -581,6 +593,12 @@ function tap(x: number, y: number) {
     else game.rosterPage = t;
     return;
   }
+  if (game.mode === 'trade') {
+    const s = hitTradeSlot(x, y);
+    if (s) game.tradeTap(s.side, s.row);
+    else game.cancel();
+    return;
+  }
   if (game.mode === 'status' || game.mode === 'guide') {
     game.cancel();
     return;
@@ -641,6 +659,21 @@ canvas.addEventListener('pointerdown', (e) => {
   }
   if (e.button === 2) {
     drag = undefined;
+    // **右クリックはマウスだけで遊ぶための「詳細」。** 盤の上で誰かを指して
+    // いれば詳細を開き、それ以外は取り消しとして働く —— free では取り消しに
+    // 仕事が無いので、潰していない
+    if (screen === 'chapter' && game.mode === 'free' && !game.dialogue && !game.busy) {
+      const p2 = toCanvas(canvas, e.clientX, e.clientY);
+      const t2 = tileAt(p2.x, p2.y);
+      if (t2) {
+        game.cursor.x = t2.x;
+        game.cursor.y = t2.y;
+        if (game.unitAtCursor()) {
+          game.openUnitStatus();
+          return;
+        }
+      }
+    }
     game.cancel();
     return;
   }

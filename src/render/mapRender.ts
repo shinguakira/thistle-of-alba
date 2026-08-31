@@ -9,7 +9,7 @@ import { GUIDE, guideText } from '../data/guide';
 import { rankFromWexp, WEAPON_ICON, WEAPON_LABEL } from '../data/weapons';
 import { ROSTER_PAGE_LABEL, ROSTER_PAGES, STATUS_LABEL, type Game } from '../game/game';
 import { OPTION_ROWS, WINDOW_COLORS } from '../game/options';
-import type { Unit, WeaponType } from '../types';
+import type { Unit, Weapon, WeaponType } from '../types';
 import { camera, CANVAS_H, CANVAS_W, focusOn, OX, OY, TILE, VIEW_H, VIEW_W } from './layout';
 import { groundCanvas } from './ground';
 import { drawFacePortrait, drawHpBar, drawUnitSprite } from './sprites';
@@ -393,6 +393,45 @@ function drawHandCursor(ctx: CanvasRenderingContext2D, x: number, y: number, wob
 /** メニューの行の高さ。指のときだけ広げる。当たり判定も同じ値を見る */
 export const menuRowH = () => (touchUI ? 44 : 34);
 
+/**
+ * 持ち物メニューの横に出す品の性能。**FE 聖魔と同じで、選んでいる行のものを出す。**
+ *
+ * 装備してから「思っていたのと違う」に気づくのでは遅い。威力・命中・必殺・
+ * 射程・重さ・耐久と、特効があればその一行。
+ */
+function drawItemInfo(ctx: CanvasRenderingContext2D, g: Game) {
+  const m = g.menu;
+  if (!m || m.title !== '持ち物' || !g.sel) return;
+  const id = m.items[m.index]?.id ?? '';
+  if (!id.startsWith('pick:')) return;
+  const w = g.sel.items[Number(id.split(':')[1])];
+  if (!w) return;
+
+  const pw = 260;
+  const ph = 132;
+  // メニューの反対側に置く。重ならないほうを選ぶ
+  const px = m.x + m.w + 12 + pw > OX + MAP_PX_W ? m.x - pw - 12 : m.x + m.w + 12;
+  const py = Math.min(m.y, OY + MAP_PX_H - ph - 8);
+  panel(ctx, px, py, pw, ph, '#8898c8');
+
+  feText(ctx, w.name, px + 16, py + 30, { size: 17, color: '#f0e6c8' });
+  const rows: [string, string][] = [
+    ['威力', `${w.mt}`],
+    ['命中', `${w.hit}`],
+    ['必殺', `${w.crit}`],
+    ['射程', w.minRange === w.maxRange ? `${w.minRange}` : `${w.minRange}-${w.maxRange}`],
+    ['重さ', `${w.weight}`],
+    ['耐久', `${w.uses}`],
+  ];
+  rows.forEach(([k, v], i) => {
+    const cx = px + 16 + (i % 3) * 82;
+    const cy = py + 60 + Math.floor(i / 3) * 34;
+    feText(ctx, k, cx, cy, { size: 11, color: '#9fb0d8' });
+    feText(ctx, v, cx + 44, cy, { size: 16, align: 'right', color: '#e8eefc' });
+  });
+  if (w.note) feText(ctx, w.note, px + 16, py + 124, { size: 12, color: '#c9a25a' });
+}
+
 function drawMenu(ctx: CanvasRenderingContext2D, g: Game, time: number) {
   const m = g.menu;
   if (!m) return;
@@ -641,6 +680,122 @@ export function hitUnitTab(x: number, y: number) {
     if (inRect(x, y, TAB_X + i * TAB_STEP - 12, 68, 62, 46)) return i;
   }
   return undefined;
+}
+/**
+ * トレード画面のどの枠を押したか。**マウスだけで遊べるように。**
+ *
+ * 返すのは列と行。描画の座標とここは同じ定数から出しているので、片方だけ
+ * 動かすとずれる —— 変えるときは `drawTrade` と一緒に変えること。
+ */
+export function hitTradeSlot(x: number, y: number): { side: 'left' | 'right'; row: number } | undefined {
+  const colW = 340;
+  const lx = 80;
+  const rx = CANVAS_W - 80 - colW;
+  const top = 150;
+  const step = 44;
+  for (const [side, cx] of [['left', lx] as const, ['right', rx] as const]) {
+    if (x < cx || x > cx + colW) continue;
+    for (let i = 0; i < 5; i++) {
+      const ty = top + i * step + 2;
+      if (y >= ty && y < ty + step) return { side, row: i };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * トレードと輸送隊。**FE 聖魔と同じ二列。**
+ *
+ * 左が自分、右が相手か輸送隊。枠は五つずつ描き、空きも枠として出す ——
+ * 「あと何個入るか」が見えないと、渡していいのかどうかが分からない。
+ * 選んでいる品の性能は下の一枚に出す。拾っているあいだはその枠を空にして、
+ * カーソルのところへ品名を連れて回る。
+ */
+function drawTrade(ctx: CanvasRenderingContext2D, g: Game) {
+  const t = g.trade;
+  if (g.mode !== 'trade' || !t) return;
+
+  ctx.fillStyle = 'rgba(6,9,18,0.93)';
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+  const rightList = g.tradeRightList();
+  const rightName = t.right ? t.right.name : '輸送隊';
+  const colW = 340;
+  const lx = 80;
+  const rx = CANVAS_W - 80 - colW;
+  const top = 150;
+  const step = 44;
+
+  feText(ctx, t.right ? 'トレード' : '輸送隊', CANVAS_W / 2, 74, { size: 26, align: 'center', color: '#f0e6c8' });
+
+  const column = (x: number, side: 'left' | 'right', owner: string, list: Weapon[], topIndex: number, slots: number) => {
+    panel(ctx, x, top - 46, colW, 46 + slots * step + 14, side === t.side ? '#c9a25a' : '#4a5570');
+    feText(ctx, owner, x + 16, top - 16, { size: 18, color: '#e8eefc' });
+    if (side === 'right' && !t.right) {
+      feText(ctx, `${list.length}`, x + colW - 16, top - 16, { size: 15, align: 'right', color: '#9fb0d8' });
+    }
+    for (let i = 0; i < slots; i++) {
+      const idx = topIndex + i;
+      const y = top + i * step + 24;
+      const on = side === t.side && idx === t.index;
+      if (on) {
+        ctx.fillStyle = 'rgba(120,160,240,0.20)';
+        ctx.fillRect(x + 8, y - 22, colW - 16, step - 6);
+      }
+      const held = t.held && t.held.side === side && t.held.index === idx;
+      const w = list[idx];
+      if (!w || held) {
+        feText(ctx, '——', x + 20, y, { size: 15, color: '#4d5877' });
+      } else {
+        feText(ctx, w.name, x + 20, y, { size: 16, color: '#e8eefc' });
+        feText(ctx, `${w.uses}`, x + colW - 20, y, { size: 15, align: 'right', color: '#9fb0d8' });
+      }
+    }
+  };
+
+  column(lx, 'left', t.left.name, t.left.items, 0, 5);
+  column(rx, 'right', rightName, rightList, t.right ? 0 : t.rightTop, t.right ? 5 : Math.min(5, Math.max(5, rightList.length + 1)));
+
+  // 拾っているものはカーソルに付いて回る
+  if (t.held) {
+    const w = t.held.side === 'left' ? t.left.items[t.held.index] : rightList[t.held.index];
+    if (w) {
+      const cx = (t.side === 'left' ? lx : rx) + 20;
+      const rowTop = t.side === 'right' && !t.right ? t.rightTop : 0;
+      const cy = top + (t.index - rowTop) * step + 24;
+      feText(ctx, w.name, cx, cy, { size: 16, color: '#ffd24a' });
+    }
+  }
+
+  // 選んでいる品の性能
+  const cur = t.held ? (t.held.side === 'left' ? t.left.items[t.held.index] : rightList[t.held.index]) : g.tradeItemAt(t.side, t.index);
+  const py = CANVAS_H - 150;
+  panel(ctx, lx, py, CANVAS_W - lx * 2, 96, '#8898c8');
+  if (cur) {
+    feText(ctx, cur.name, lx + 20, py + 32, { size: 20, color: '#f0e6c8' });
+    const stats: [string, string][] = [
+      ['威力', `${cur.mt}`],
+      ['命中', `${cur.hit}`],
+      ['必殺', `${cur.crit}`],
+      ['射程', cur.minRange === cur.maxRange ? `${cur.minRange}` : `${cur.minRange}-${cur.maxRange}`],
+      ['重さ', `${cur.weight}`],
+      ['耐久', `${cur.uses}`],
+    ];
+    stats.forEach(([k, v], i) => {
+      const sx = lx + 220 + i * 105;
+      feText(ctx, k, sx, py + 26, { size: 12, color: '#9fb0d8' });
+      feText(ctx, v, sx, py + 52, { size: 18, color: '#e8eefc' });
+    });
+    if (cur.note) feText(ctx, cur.note, lx + 20, py + 74, { size: 13, color: '#c9a25a' });
+  } else {
+    feText(ctx, '（空き）', lx + 20, py + 32, { size: 18, color: '#6f7fa4' });
+  }
+
+  feText(ctx, touchUI ? '品を押す。もう一度押した枠へ移る' : '↑↓ 選ぶ  ←→ 列を移る  Z 拾う / 置く  X 戻す', CANVAS_W / 2, CANVAS_H - 32, {
+    size: 14,
+    align: 'center',
+    color: '#8fa6d8',
+  });
 }
 
 function drawUnitStatus(ctx: CanvasRenderingContext2D, g: Game) {
@@ -1035,11 +1190,13 @@ export function drawScene(ctx: CanvasRenderingContext2D, g: Game, time: number, 
       drawTerrainPanel(ctx, g, showUnit ? (side === 'left' ? 'right' : 'left') : 'right');
     }
     drawMenu(ctx, g, time);
+    drawItemInfo(ctx, g);
     drawForecast(ctx, g);
     drawObjectiveNotice(ctx, g);
     drawMessages(ctx, g);
   }
   drawStatus(ctx, g);
+  drawTrade(ctx, g);
   drawUnitStatus(ctx, g);
   drawOptions(ctx, g);
   drawRoster(ctx, g);

@@ -38,6 +38,13 @@ export interface ChapterScripts {
   defeat?: Script;
   /** ボスに「会話」したとき */
   bossTalk?: Script;
+  /**
+   * **ボスが自分から斬りかかってきたとき。** 最初の一度だけ。
+   *
+   * FE のボスは玉座から動かないので、こちらが行くまで一言も無いことがある。
+   * 向こうから出てきた章では、そのときに喋らせないと敵将が無言で殴ってくる。
+   */
+  bossAttack?: Script;
   /** 説得。鍵は説得される側のユニット ID */
   recruit?: Record<string, Script>;
 }
