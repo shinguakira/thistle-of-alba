@@ -15,7 +15,7 @@ file Ettrick archer or a Carrick spearman, and the roster needs both.
 | `p_edward` | エドワード | `fighter` → `warrior` | ch0 | survives to ch20; dies in Ireland, 1318 (epilogue) |
 | `p_nigel` | ニール | `knight` → `general` | ch0 | **killed in ch5**, scripted |
 | `p_campbell` | キャンベル | `cavalier` → `paladin` | ch0 | survives; marries Robert's sister Mary |
-| `p_fraser` | フレイザー | `fighter`, mercenary-statted | ch0 | **taken in ch4**, executed September 1306 |
+| `p_fraser` | フレイザー | `fighter` → `warrior` | ch0 | **taken in ch4**, executed September 1306 |
 | `p_kirkpatrick` | カークパトリック | `fighter` → `warrior` | ch1 | survives |
 | `p_seton_c` | セトン | `cavalier` → `paladin` | ch1 | Christopher Seton, Robert's brother-in-law; **taken and executed, 1306** |
 | `p_wishart` | ウィシャート | `bishop`, pre-promoted | **ch2** | leaves after ch2; returns blind in the epilogue |
@@ -41,10 +41,13 @@ the road to Scone in March; Wishart absolves the murder at Glasgow and produces
 the vestments and the banner he had been keeping since 1296. Putting either of
 them in Dumfries was wrong and has been corrected.
 
-Two more are on the ch5 board and are never playable: `n_elizabeth` エリザベス
-(the queen) and `n_marjorie` マージョリー (the daughter, a child). They are
-`objective.guard` entries in ch5 and the chapter is written so that guarding
-them fails. See [chapters/ch5.md](chapters/ch5.md).
+**Never playable.** Three people appear on boards and are never units:
+
+- `n_elizabeth` エリザベス (the queen) and `n_marjorie` マージョリー (the
+  daughter, a child) are `objective.guard` entries in ch5, and the chapter is
+  written so that guarding them fails. See [chapters/ch5.md](chapters/ch5.md).
+- `n_francis` フランシス knows the way up Castle Rock. He walks the climb ahead
+  of the party in ch17, cannot be given an order, and leaves when it ends.
 
 ## Part II — the Isles and the return (ch6–ch8)
 

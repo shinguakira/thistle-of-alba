@@ -113,10 +113,15 @@ wish list.
 **`specs/story/`** is *Thistle of Alba* —— the Scottish Wars of Independence
 from the killing of John Comyn in February 1306 to Bannockburn in June 1314.
 Twenty-one chapters, real people, real places, no magic and no monsters.
-**None of it is built.** The engine still holds the old twenty-five-chapter
-Amagi campaign; the story specs are the target and the code is the present
-tense. `specs/story/reskin.md` lists the three engine changes the campaign
-needs and every class, terrain and weapon kind it retires.
+
+**序章と第1章だけが組み上がっている。** エンジンの土台（クラスの再スキン、
+魔法と魔物の退役、槍衾、カース／堀、第一部の名簿）は済んでいて、盤と台本が
+あるのはその二章だけ。第2章から先は仕様書にあるだけで、コードには無い。
+`specs/story/reskin.md` に engine へ残っている三つの要求と、退役させたクラス・
+地形・武器種が書いてある。
+
+**史実の点検も序章と第1章にしかかけていない。** 第2章以降の章ファイルは
+記憶で書いた初稿で、同じ種類の誤りが残っていると思って読むこと。
 
 Everything that documented the deleted React implementation was removed with it.
 Git history has it.

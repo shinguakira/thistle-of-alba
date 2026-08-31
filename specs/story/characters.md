@@ -14,10 +14,10 @@ Bruce opens his mouth there is no reason for a battle to happen there.
 
 He begins the campaign having sworn to Edward I twice and broken it twice, and
 he kills his rival in a church in the first chapter. The script must not
-apologise for this. What it can do is show the cost: he is absolved by Wishart
-in ch2 on a technicality both of them know is a technicality, and he never
-speaks about Comyn again — through nineteen chapters, not once. Ch11 is where
-the silence is loudest.
+apologise for this. What it can do is show the cost: he is absolved at Glasgow
+between ch1 and ch2, on a technicality both he and Wishart know is one, and he
+never speaks about Comyn again — through nineteen chapters, not once. Ch11 is
+where the silence is loudest.
 
 What changes across the campaign is not his morals but his **judgement**. Ch3 he
 fights because a king is supposed to. Ch7 he picks the ground three days early.

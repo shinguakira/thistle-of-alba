@@ -41,7 +41,7 @@ lesson the historical Bruce learned: do not meet this enemy in the open.
 | ch15 | 第15章「干し草の車」 | Linlithgow, 1313 | `breach` | jam the gate with a wagon |
 | ch16 | 第16章「牛の皮」 | Roxburgh, 1314-02 | `seize` | crawl in under hides, Shrove Tuesday |
 | ch17 | 第17章「城岩を登る」 | Edinburgh, 1314-03-14 | `seize` | thirty units, no cavalry, night |
-| ch18 | 第18章「夏至までの約束」 | Stirling, 1314 spring | `survive` 6 | Edward Bruce's pact; the trap closes |
+| ch18 | 第18章「夏至までの約束」 | Stirling; pact 1313, chapter spring 1314 | `survive` 6 | Edward Bruce's pact; the trap closes |
 | ch19 | 第19章「バノックバーンの一日目」 | 1314-06-23 | `survive` 12 | de Bohun duel; Randolph's ring holds |
 | ch20 | 終章「バノックバーンの二日目」 | 1314-06-24 | `seize` | the schiltrons advance |
 

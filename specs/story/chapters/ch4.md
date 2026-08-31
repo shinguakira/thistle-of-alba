@@ -37,10 +37,19 @@ with every unit still on the board counted as lost — which is worse, and truer
 
 Deploy 6. Forced: `p_robert`, `p_fraser`.
 
-`p_fraser` is **taken on turn 8** by script — Simon Fraser was captured in
-August 1306 and executed in September. He fights a rearguard and does not come
-back. His removal is a `withdraw`; the Part I epilogue text names what happened
-to him.
+**Two men leave here and neither comes back.**
+
+`p_fraser` is **taken on turn 8**. Simon Fraser was captured in August 1306 and
+executed in September; he fights a rearguard on the track and is taken on it.
+
+`p_seton_c` **withdraws on turn 10** with the party that turns south-west.
+Christopher Seton is taken at Loch Doon later that year and executed at
+Dumfries — the town where he killed Robert Comyn in ch1. **He is not at
+Kildrummy**, so ch5 cannot lose him; ch5's closing text names him anyway,
+because that is where Part I counts what it lost.
+
+Both removals are `withdraw`, not `kill` — neither man dies on this board and
+`Campaign.slain` must not say they did.
 
 ## Events
 
@@ -50,6 +59,7 @@ to him.
 | 3 | rockfall — `ChapterEvent.terrain` closes two track tiles to `w` |
 | 5 | three `berserker` from the north; the party cannot go back |
 | 8 | `p_fraser` holds the track and is taken |
+| 10 | `p_seton_c` goes south-west with the smaller party and is gone |
 | 10 | Lorn stops at the valley mouth |
 
 ## The brooch

@@ -31,6 +31,11 @@ The player starts west of the third ditch. The front is four tiles wide.
 
 ## Roster
 
+**Compressed.** Robert Keith comes over to Bruce around 1308–09, not at Loudoun
+Hill in May 1307; he is a year and a half early here, and that is a deliberate
+trade — the campaign needs its cavalry commander before Part III and there is no
+better door for him than the chapter that proves ditches beat horse.
+
 Deploy 8. Forced: `p_robert`. `p_keith` defects on turn 5 —
 `ChapterEvent.defect` on a `cavalier` who has been visible in the English line
 since turn 1, and who is the reason the player should not blanket the east side

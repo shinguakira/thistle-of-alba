@@ -46,9 +46,10 @@ chapters, and the campaign has nowhere to put her that is not a lie.
 
 ## Roster
 
-Deploy 6, from a restricted pool: `p_nigel`, `p_atholl`, `p_isabella`, `p_hay`,
-`p_boyd`, `p_campbell`. **Robert is not deployable and is not on the board.**
-Neither is James.
+Deploy 5, from a restricted pool: `p_nigel`, `p_atholl`, `p_isabella`, `p_hay`,
+`p_boyd`. **Robert is not deployable and is not on the board.** Neither is
+Campbell, who went west with him, nor James, nor Seton — Christopher Seton is
+taken at Loch Doon in the south-west, not here (see [ch4.md](ch4.md)).
 
 `p_nigel` is killed by script on turn 12. `p_atholl` and `p_isabella` leave by
 `withdraw` in the closing script. All three drop off the roster; the preparation

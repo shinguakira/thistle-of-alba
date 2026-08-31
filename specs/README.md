@@ -16,10 +16,12 @@ layer. It is the reference — if the code and a systems spec disagree, the code
 right and the spec is stale.
 
 `story/` is the opposite. It describes *Thistle of Alba*: Robert Bruce from the
-killing at Dumfries in February 1306 to Bannockburn in June 1314. The engine
-currently holds a different twenty-five-chapter campaign, and none of the
-campaign in `story/` is implemented. Read it as a target, not as an account of
-what the code does.
+killing at Dumfries in February 1306 to Bannockburn in June 1314.
+
+**The engine runs this campaign now, but only the first two chapters of it.**
+序章 (ch0) and 第1章 (ch1) are built and playable; ch2 onward exists here and
+nowhere else. Read the later chapters as intent, not as an account of what the
+code does.
 
 The three engine changes the campaign needs are listed in
 [story/reskin.md](story/reskin.md#engine-asks) rather than assumed.

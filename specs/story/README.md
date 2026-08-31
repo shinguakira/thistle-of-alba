@@ -43,16 +43,25 @@ Everything a tactical RPG wants is already in the record:
 | [chapter-scale.md](chapter-scale.md) | Board size, turn count and deploy count per chapter |
 | [chapters/](chapters/) | ch0 (序章) — ch20 (終章), one file each |
 
-## This is intent, not a description of the code
+## What is built and what is not
 
 `specs/systems/` is written from the code and is the reference for how the game
-behaves. **This directory is the opposite: it describes a campaign that is not
-built yet.** The engine currently holds a different twenty-five-chapter
-campaign. Where the two disagree, this directory is the target and the code is
-the present tense.
+behaves. **This directory is the target.** The two now overlap at the front:
 
-The three things the engine does not have yet are named in
+| | |
+| --- | --- |
+| **序章 (ch0) and 第1章 (ch1)** | built, playable, and checked against the record |
+| ch2 – 終章 (ch20) | designed here, not written, not built |
+| the endings scoring pass | designed here, not built |
+
+The engine base is done — classes re-skinned, magic and monsters retired, the
+schiltron in the combat maths, carse and moat terrain, the Part I roster.
+The three engine changes still outstanding are named in
 [reskin.md](reskin.md#engine-asks) rather than assumed.
+
+**Only ch0 and ch1 have had a historical pass.** The later chapter files are a
+first draft written from memory and have not been checked the way those two
+were; assume there are errors of the same kind in them.
 
 ## Names
 

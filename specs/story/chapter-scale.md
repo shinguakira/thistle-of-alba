@@ -6,12 +6,12 @@ should have a reason to be.
 
 | ch | size | deploy | turns | why that size |
 | --- | --- | --- | --- | --- |
-| ch0 | 20×14 | 5 | 6–8 | tutorial; one road, one town, no scrolling |
-| ch1 | 20×14 | 5 | 8–10 | a friary and four streets; tight on purpose |
-| ch2 | 22×16 | 6 | 8 | abbey precinct; the fight is the gate |
+| ch0 | 20×14 | 5 | 6–8 | tutorial; a ridge town with the gorge shutting off the west |
+| ch1 | 20×14 | 7 | 8–10 | friary at the north, castle at the south, four streets between |
+| ch2 | 22×16 | 7 | 8 | abbey precinct; the fight is the gate |
 | ch3 | 24×16 | 6 | 6–8 | open field — the only one in Part I, and it kills you |
 | ch4 | 20×20 | 6 | 10 | a pass; tall rather than wide |
-| ch5 | 22×16 | 6 | 12 | castle and bailey; the timer is the chapter |
+| ch5 | 22×16 | 5 | 12 | castle and bailey; the timer is the chapter |
 | ch6 | 26×18 | 8 | 8–10 | loch on one side, hill on the other, one road |
 | ch7 | 24×18 | 8 | 10 | the chosen ground; a narrow front with bog either side |
 | ch8 | 24×16 | 8 | 10 | a sand crossing; wide and empty, which is the joke |

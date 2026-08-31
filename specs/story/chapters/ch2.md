@@ -35,9 +35,17 @@ matters because the script says it does**, not because the terrain does.
 
 ## Roster
 
-Deploy 6. Forced: `p_robert`, `p_wishart`. Joins: `p_hay` and `p_boyd` are
-deployable from the start; `p_atholl` turn 2; `p_thomas` turn 3; `p_isabella`
-turn 4, walking in from the south road with two `knight` of her own.
+Deploy 7. Forced: `p_robert`, `p_wishart`.
+
+**Two men who were not at Dumfries arrive between the chapters and are on the
+list here:** `p_wishart`, who absolved the murder at Glasgow in February and has
+been carrying the vestments since, and **`p_james`**, who rode out to meet Bruce
+on the road to Scone in March with nothing but his father's name. Neither should
+ever appear earlier; see [ch1.md](ch1.md).
+
+Joins on the board: `p_hay` and `p_boyd` are deployable from the start;
+`p_atholl` turn 2; `p_thomas` turn 3; `p_isabella` turn 4, walking in from the
+south road with two `knight` of her own.
 
 `p_wishart` leaves the roster after this chapter. He is taken by the English in
 June and the game does not show it.
