@@ -14,15 +14,32 @@ file Ettrick archer or a Carrick spearman, and the roster needs both.
 | `p_robert` | ロバート | `lord` → `masterLord` | ch0 | the campaign |
 | `p_edward` | エドワード | `fighter` → `warrior` | ch0 | survives to ch20; dies in Ireland, 1318 (epilogue) |
 | `p_nigel` | ニール | `knight` → `general` | ch0 | **killed in ch5**, scripted |
-| `p_campbell` | キャンベル | `cavalier` → `paladin` | ch0 | survives |
-| `p_fraser` | フレイザー | `mercenary`-statted `fighter` | ch0 | **taken in ch4**, scripted |
-| `p_wishart` | ウィシャート | `bishop`, pre-promoted | ch1 | leaves after ch2; returns blind in the epilogue |
-| `p_james` | ジェイムズ | `thief` → `assassin` | ch1 | survives; the campaign's second lead |
+| `p_campbell` | キャンベル | `cavalier` → `paladin` | ch0 | survives; marries Robert's sister Mary |
+| `p_fraser` | フレイザー | `fighter`, mercenary-statted | ch0 | **taken in ch4**, executed September 1306 |
+| `p_kirkpatrick` | カークパトリック | `fighter` → `warrior` | ch1 | survives |
+| `p_seton_c` | セトン | `cavalier` → `paladin` | ch1 | Christopher Seton, Robert's brother-in-law; **taken and executed, 1306** |
+| `p_wishart` | ウィシャート | `bishop`, pre-promoted | **ch2** | leaves after ch2; returns blind in the epilogue |
+| `p_james` | ジェイムズ | `thief` → `assassin` | **ch2** | survives; the campaign's second lead |
 | `p_hay` | ヘイ | `knight` → `general` | ch2 | survives |
 | `p_boyd` | ボイド | `fighter` → `warrior` | ch2 | survives |
-| `p_atholl` | アソル | `cavalier` → `paladin` | ch2 | **taken in ch5**, scripted |
+| `p_atholl` | アソル | `cavalier` → `paladin` | ch2 | **taken in ch5**, hanged at London |
 | `p_isabella` | イザベラ | `troubadour` → `valkyrie` | ch2 | **taken in ch5**; does not return |
 | `p_thomas` | トマス | `cavalier` → `paladin` | ch2 | **taken in ch3**; see the branch below |
+
+**Two men who are in ch1 and are not in ch2's list**, because the record puts
+them at Dumfries and nowhere near Scone six weeks later:
+
+- **Roger de Kirkpatrick** is the man who went back into the church. The whole
+  of what he says in the record is that he would make sure.
+- **Christopher Seton** killed Sir Robert Comyn outside the door. He is married
+  to Robert's sister Christian, holds land in England, and loses all of it.
+  Not to be confused with **Alexander Seton** (`p_seton`), who comes over the
+  night before Bannockburn in ch19.
+
+**James Douglas and Robert Wishart join at ch2, not ch1.** Douglas rides in on
+the road to Scone in March; Wishart absolves the murder at Glasgow and produces
+the vestments and the banner he had been keeping since 1296. Putting either of
+them in Dumfries was wrong and has been corrected.
 
 Two more are on the ch5 board and are never playable: `n_elizabeth` エリザベス
 (the queen) and `n_marjorie` マージョリー (the daughter, a child). They are

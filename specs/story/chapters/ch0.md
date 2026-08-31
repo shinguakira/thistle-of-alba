@@ -53,9 +53,27 @@ Deploy 5 — the whole starting band: `p_robert`, `p_edward`, `p_nigel`,
 - **Comyn is named once**, as the man who reported Bruce's last conversation to
   the king. Whether that is true is left open and never resolved — it is the
   reason Robert agrees to the meeting in ch1, and it is not a justification.
+- **Peebles, 1299** is named at the very end, by Fraser: Comyn once had Bruce by
+  the throat at a council. It is there so that ch1's meeting is not two strangers.
 - Edward and Nigel are established as opposites: Edward wants to fight the
   sheriff, Nigel wants to pay the debt.
 
 ## Card
 
 「一三〇五年、秋。ラナーク。四つ目の町だった。」
+
+## Hazelrig, and the one invented person in the chapter
+
+**William Heselrig, sheriff of Lanark, was killed by Wallace here in May 1297.**
+He cannot be the boss of a chapter set in 1305, and an earlier draft had him
+alive, which was simply wrong.
+
+The man on this board is his son, holding his father's office in his father's
+town, nailing up pieces of the man who killed him. **That succession is not in
+the record** — it is the only invented person in the prologue, and it is invented
+because the alternative was an unnamed official and a weaker chapter.
+
+He is also the one who says the two things about Robert that the campaign will
+keep saying: that Bruce joined the rising in 1297 and **submitted at Irvine
+without drawing**, and that he has held a seat on Edward's council for Scotland
+since the ordinance of September 1305. Neither is an accusation. Both are true.
