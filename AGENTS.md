@@ -26,8 +26,8 @@ cannot be stitched from ordinary generations.
 `create-character-v3` is the way around it. Register the approved standing frame
 once and every later call names the character id instead of describing them
 again; the service is then animating one saved drawing rather than inventing a
-lookalike per clip. Shigeru's forty-six frames across seven clips are seven
-calls, and they agree because of this.
+lookalike per clip. A forty-six-frame sheet across seven clips is seven
+calls, and they agree only because of this.
 
 So: **one still is one call. A sheet is a registration and then one call per
 clip.** Stitching stills together is still forbidden.
@@ -51,15 +51,15 @@ Say it the way somebody standing there would:
 | | |
 |---|---|
 | 「三章前に渡った谷」 | → 「私たちが渡った谷」／ name the place |
-| 「第7章で私が申し上げた」 | → 「壁の砦で私が申し上げた」 |
-| 「第8章で一人で決めた」 | → 「ヤタンで一人で決めた」 |
+| 「第7章で私が申し上げた」 | → 「ラウドン・ヒルで私が申し上げた」 |
+| 「第8章で一人で決めた」 | → 「ダンフリーズで一人で決めた」 |
 | 「十二ターン、支えます」 | → 「日が落ちるまで、支えます」 |
 | 「九ターン持たせた」 | → 「九度、押し返した」 |
 | 「一ターン立つごとに体力の一割」 | → 「足を止めるたび、体力の一割」 |
 | 「十九章ぶん、足りました」 | → 「ここまでの道ぶん、足りました」 |
 
 **Naming the place is almost always the fix, and it is a better line anyway.**
-「第5章の砦から見えた山」 carries nothing; 「カンデルの砦から見えた山」 is a
+「第5章の城から見えた丘」 carries nothing; 「キルドラミーから見えた丘」 is a
 memory. When the reference is to elapsed time rather than to a place, use time
 somebody would actually count in —— 半刻, 三日, ひと月, 一年, 四百年.
 
@@ -81,49 +81,59 @@ keep it there.
 The same rule one level up from vocabulary. **Before writing a line, ask where
 that person learned it.** They were not reading the design document.
 
-Takeshi opened the finale with 「洞門を開けたな」 — he cannot know that, and the
-sentence contains two separate impossibilities. He cannot know the route the
-party took. And **there was no 洞門 for him to have a word for**: the headland at
-the end of the Arn road is a piece of mountain, uncut and unremarkable, and it
-only becomes a 洞門 in the last minutes of Ch24 because this company put a hole
-in it. What he knows is the cliff road, because he posted a rearguard on it. His
-whole plan is that the road runs out and they stand in front of a mountain.
+An early draft of ch1 had Robert Comyn walk out of the friary door and say
+「教会の中で刺したな」. He cannot know that. He arrives *after* it, sees blood on
+a man's hand, and asks what it is — which is what the chapter now has, and it is
+a better line because it makes the player watch him work it out.
 
-**A thing that does not exist yet cannot be referred to, by anybody, including
-the narration.** The name belongs to the people who made it, and it may not be
-used before they name it. Handing Takeshi the answer also threw away the chapter
-that earned it.
+The same draft had the ch1 ending name Bannockburn. **A thing that has not
+happened yet cannot be referred to, by anybody, including the narration.** In
+February 1306 there is no battle at Bannockburn, there is no plan for one, and
+the ground is a wet field nobody has any reason to mention. It becomes a name in
+ch18, because Edward Bruce gives it one by promising a date.
+
+Handing a character the answer also throws away the chapter that would have
+earned it.
 
 Three questions that catch most of it:
 
 - **Who told them?** If nobody did, the line is either a deduction — write it as
   one, out loud — or it does not belong to that character yet.
-- **Does the payoff have a setup?** Ch17 has Lisette bet the company on a rule
-  she「この川の水際で」first saw. That line is only worth anything because Ch2
-  now contains the observation, and her refusing to generalise from one sighting.
-- **Is the number the same everywhere?** Three sacred flames bought four
-  centuries; Arn's went out before Ch1, Suza's goes out in Ch15. So Ch14 has two
-  burning and Ch21 has one. Written separately, those three chapters each said
-  something different.
+- **Does the payoff have a setup?** Ch19 has Robert kill Henry de Bohun in front
+  of the whole army and give no reason but the axe. That only works because ch0
+  and ch1 have already shown a man who does not explain himself — twice, at the
+  gallows and outside the church door.
+- **Is the number the same everywhere?** Wallace's body went to four towns and
+  Lanark was not one of them, so ch0 cannot call itself the fourth. Comyn seized
+  Bruce by the throat at Peebles seven years before Dumfries, so ch1 cannot play
+  them as strangers. Get a fact wrong in one chapter and it is wrong in every
+  chapter that leans on it.
 
-**A chapter must not make the next one impossible.** Ch6's objective was
-「エイリンの撃破」 while Ch18 had her walk in alive. Sparing somebody has to be
-something the board allows, so Ch6 seizes the harbourmaster's office instead and
-the flag is real: `Campaign.slain` records named enemies killed,
-`ChapterEvent.unless` skips an arrival, `Seed.unlessSlain` keeps them off the
-preparation list. Both halves are needed —— one alone leaves a dead woman in the
-roster.
+**A chapter must not make the next one impossible.** If a named enemy can be
+spared, the board has to allow sparing them, and the flag has to be real:
+`Campaign.slain` records named enemies killed, `ChapterEvent.unless` skips a
+later arrival, `Seed.unlessSlain` keeps them off the preparation list, and
+`ChapterEvent.withdraw` takes a commander off the board **without** recording a
+kill. Both halves are needed —— one alone leaves a dead man on the roster.
+
+The live case is Randolph: taken at ch3, an enemy at ch7, recruited at ch12 if
+he was let go, and ch17 is his chapter or Douglas's depending. **The board of
+ch17 is identical either way.**
 
 ## Never delete
 
 - `src/assets/sprites/*.png` and `tools/sprites/reference/`. They were
   commissioned and approved, and several cannot be regenerated.
 
-**The Amagi art is the one exception, and it was taken on purpose.** Shigeru's
-and Akira's sheets, portraits and reference stills were removed when the
-campaign became Robert Bruce's, because they were being borrowed for Robert and
-Campbell and a borrowed likeness is worse than none. That was the owner's call,
-made once, for that cast. It is not a precedent: **do not delete art on your own
-judgement, ever** — say what you think should go and let it be decided.
+**The previous campaign's art is the one exception, and it was taken on
+purpose.** Every sheet, portrait and reference still drawn for the cast that
+used to live here was removed when the campaign became Robert Bruce's — first
+the two that were being borrowed for Robert and Campbell, then the rest, because
+art for people who are not in the story is not a resource, it is a reason not to
+commission the art that is needed.
+
+That was the owner's call, made twice, for that cast. **It is not a precedent:
+do not delete art on your own judgement, ever** — say what you think should go
+and let it be decided.
 
 Git has the removed files if they are wanted back.

@@ -8,8 +8,8 @@ twice, and so does this.
 ## The cast
 
 十枚ある。全部 1254px 前後の透過 PNG（コミン叔父だけ 1312x1199）で、
-油彩風・四分の三・向かって左向き。**アマギ編の四十枚とは無関係**で、あちらは
-使っていない（`PORTRAIT_UNITS` から外れたまま残置）。
+油彩風・四分の三・向かって左向き。**旧作の四十枚とは無関係**で、あちらは
+使っていない —— **消した。** 別人の顔が残っていると、当てたくなる。
 
 | ファイル | id | |
 | --- | --- | --- |
@@ -34,11 +34,11 @@ twice, and so does this.
 
 ## What goes wrong with the generator
 
-以下はアマギ編の四十枚で踏んだ穴。**いまの十枚は ChatGPT で作ったので直接は当たらない**が、
+以下は旧作の四十枚で踏んだ穴。**いまの十枚は ChatGPT で作ったので直接は当たらない**が、
 同じ失敗（画風の引きずり、二人写り、年齢が若く出る）はどの生成器でも起きる。
 
 **bitforge copies the style image hard, and that includes its palette.** Left
-alone it gave the whole cast Shigeru's cool lavender hair; a red-haired brawler
+alone it gave a whole cast the style image's cool lavender hair; a red-haired brawler
 came back lavender three times. What fixes it is shouting the colour in the
 description (`FLAME RED hair, crimson red spiky hair, scarlet hair`) *and*
 blacklisting the drift in `--negative` (`lavender hair, purple hair, silver
@@ -56,7 +56,7 @@ picture` and leave coverage at its default, and it stops.
 an admiral or a commander reaches for twentieth-century uniform, and putting
 `cap, peaked cap, military cap, hat` in the negative is not enough. The fix is
 positive: say **`bare headed, no headgear of any kind`** in the description.
-Vidar, Roderic and Varro all needed it.
+Three officers in the old set needed it, every time.
 
 And the older the character, the harder you have to push: `very old`, an age in
 years, and `young, middle aged` in the negative, or a seventy-year-old general
@@ -79,15 +79,6 @@ sampling lottery. Re-roll rather than argue.
 `--detail high-detail` both take the node process down with a libuv assertion
 before the request lands. Leave it off.
 
-Two more are kept and deliberately **not** registered:
-
-- `akira-alt.png` — the same old Akira with short hair, from the same
-  commission. Superseded by the long-haired one, kept because it may still be
-  wanted. `cx 107.5, bottom 220, height 220`.
-- `akira-secret-boss.png` — Akira young, black-haired, in a modern suit: the
-  post-game hidden final boss. There is no post-game yet, and putting this face
-  in chapter 1 would give the whole thing away. `cx 108.5, bottom 220, height 220`.
-
 ## Adding one
 
 Drop the file here and add a line to `PORTRAIT_UNITS` in `render/sprites.ts`.
@@ -100,8 +91,7 @@ The registry entry carries the measurements —
 — because the art does not fill its frame, and without them each portrait sits
 at a different height. Measure `cx` and `bottom` off the opaque bounding box.
 `height` is the frame, not the bounding box, when the portrait came out of the
-same 128px setup as the rest; a one-off at another size uses its own numbers,
-the way Akira does.
+same setup as the rest; a one-off at another size uses its own numbers.
 
 Everyone still without an entry — enemies, villagers — falls through to
 `drawFacePortrait`, which builds a face out of shapes from the class colour.

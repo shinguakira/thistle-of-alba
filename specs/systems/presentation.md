@@ -124,9 +124,9 @@ not as transparency — fading a sprite makes a ghost). Impact **freezes the wor
 for 0.11s**, flashes white, shakes 20px, and throws a ring and shards out of the
 point of contact.
 
-Shigeru and Akira play a dedicated **`crit` clip** — nine frames each from their
-sheets — so for them the swing itself is different art. Everyone else reuses the
-attack clip under the new staging, because our code does not draw characters.
+**A unit with a sheet would play a dedicated `crit` clip** — the registry is
+empty, so everyone reuses the
+attack clip under the new staging.
 
 **Level-up.** The layout is **measured off real FE8 screenshots at 240×160 and
 multiplied by four**, which is exactly what 960×640 is. Every number in
@@ -190,60 +190,66 @@ Text is 28px, which is what FE8's 16px on a 240px-wide screen works out to at
 later-Fire-Emblem look, not this one.
 
 **Turn events run the chapters that need staging.** `ChapterDef.events` is a
-list of `{ turn, script?, spawn?, defect?, toNpc?, kill?, terrain?, log? }` fired
-at the head of that turn's player phase, before the player can act. It is what
-lets a unit arrive mid-battle (Fenn on Ch4 turn 3, Nadine on Ch6 turn 4, Viviane
-on Ch9 turn 3, Jorn on Ch11 turn 2, Selma on Ch13 turn 3, Aeryn on Ch18 turn 6),
-what turns Rolf on Ch18 turn 4 with `defect`, and what makes **Halvar's nine
-turns** work — turn 4 hands him to the enemy AI as an NPC, turn 13 kills him
-outright. A scripted death is not a casualty: nothing the player does reaches
-him, which is the chapter.
+list of `{ turn, script?, spawn?, defect?, toNpc?, kill?, withdraw?, terrain?,
+unless?, log? }` fired at the head of that turn's player phase, before the player
+can act. It is what lets a unit arrive mid-battle, what turns a named enemy with
+`defect`, and what hands one to the enemy AI with `toNpc` and then kills it
+outright some turns later. A scripted death is not a casualty: nothing the player
+does reaches that unit, which is the point of writing it as an event.
 
-**`terrain` rewrites the board mid-chapter.** Ch15's blight edge climbs a row
-every other turn; Ch24's cliff road goes grey behind the party and then falls
-away entirely, and anything standing on a tile that becomes a rift is shoved
-aside if there is room and lost if there is not.
+**`withdraw` takes a unit off the board without killing it.** `kill` records the
+unit in `Campaign.slain` and `withdraw` does not, which matters because the flags
+in the next chapter read that list. A commander who leaves alive must not be
+counted among the dead.
+
+**`terrain` rewrites the board mid-chapter.** A tile can become anything in the
+terrain table part-way through a chapter, and anything standing on a tile that
+becomes impassable is shoved aside if there is room and lost if there is not.
 
 **`unless` is how one chapter remembers another.** `Campaign.slain` collects the
 ids of named enemies the player actually killed, and an event carrying
-`unless: 'c6_boss'` does not fire if that one is on the list. Aeryn is the case
-it exists for: Ch6's objective is the harbourmaster's office rather than her
-head, so she can be left alive, and only then does she arrive on Ch18 turn 6.
-`Seed.unlessSlain` is the other half — without it she would still appear in the
-preparation list from Ch19, having never joined. This is the first of the ending
-conditions that the code actually keeps; the
-rest are still unscored.
+`unless: 'e_someone'` does not fire if that one is on the list. `Seed.unlessSlain`
+is the other half: without it a unit who never joined would still appear in the
+preparation list. **Both halves are needed** — one alone leaves a dead man on the
+roster.
 
-Objectives are `seize | rout | boss | survive | escape | breach`| rout | boss | survive | escape | breach`, and **`guard`
+Only one pair is wired at present, and it is designed rather than built: the
+Randolph branch across ch7, ch12 and ch17 (`specs/story/roster.md`). The endings
+scoring pass that would read the rest is not implemented.
+
+Objectives are `seize | rout | boss | survive | escape | breach`, and **`guard`
 composes with any of them** — a list of ids that lose the chapter if they fall.
-FE's "protect X" is a defeat condition, not a win condition, and Ch10's Elder
-Ilse is one: an `allies` unit with mov 0 and no weapon, who costs no deployment
-slot. Ch14's Ald and Ch19's keeper are the same shape.
+FE's "protect X" is a defeat condition, not a win condition. The unit being
+guarded is usually an `allies` entry with mov 0 and no weapon, so it costs no
+deployment slot.
 
 **`escape`** puts a 脱出 command on one tile. Anyone may take it and leaves the
 board alive; **the lord taking it ends the chapter**, so the only question the
-objective asks is what order you send people out in. Ch11 and Ch23.
+objective asks is what order you send people out in. 序章 uses it.
 
-**`breach` is Ch24 and only Ch24.** Two stages on the gate tile, both resolved at
-the end of the player phase:
+**`breach` is not used by any chapter.** It was built for a board that had to
+cut through rock: two stages on one tile, both resolved at the end of the player
+phase —
 
 | | |
 |---|---|
-| 解呪 | a unit carrying light magic or a staff must hold the gate tile for `wardTurns` consecutive phases. Knocked off, or dead, and the count is zero again |
-| 破石 | after that, every player unit on the gate tile or the two beside it adds its 力 to a running total each phase. The gate opens at `breakTotal` |
+| 見立て | a unit who can read the seam must hold the tile for `seamTurns` consecutive phases. Knocked off, or dead, and the count is zero again |
+| 破石 | after that, every player unit on the tile or the two beside it adds its 力 to a running total each phase. It opens at `breakTotal` |
 
-The split exists so the chapter cannot be solved with the units the player has
-been winning with: it wants a healer standing still in the open for three turns
-and the bruisers off the line swinging at a wall.
+The split exists so the board cannot be solved with the units the player has been
+winning with. If this campaign uses it, the nearest fit is the gate at
+Linlithgow; see `specs/story/chapters/ch15.md`, which reaches for it and says why
+`survive` may be the simpler build.
 
 **Fog of war** is `ChapterDef.fog`, a vision radius. Tiles no player unit can see
 are covered by a translucent sheet — the terrain stays readable, but enemies
 standing under it are not drawn at all. Forts, gates and thrones see two tiles
-further, because standing watch ought to mean something. Ch12 is the only chapter
-that uses it.
+further, because standing watch ought to mean something. No chapter sets it yet;
+the two night infiltrations are where it belongs.
 
 **Support conversations are not chapter scripts.** They live in
-`story/supports.ts`, nineteen pairs of C/B/A, because FE's supports run on their
+`story/supports.ts`, six pairs of C/B/A, because FE's supports run on their
+own clock —— they rise when two units stand next to each other, not when a
 own clock —— they rise when two units stand next to each other, not when a
 chapter says so. `SUPPORT_PAIRS` is also what `roster.ts` reads to give units
 their support slots, so **a pair with no conversation written accumulates
@@ -264,8 +270,8 @@ title band, and the tower and the skirmish have no scripts at all.
 
 Before this, `game.ts` imported five constants straight out of `story/script.ts`
 and there was only ever one chapter's worth of them, so **clearing chapter 2
-played chapter 1's epilogue** — Mirelle arriving at the gate, again — and Vidar
-and Olrik both spoke Hagen's lines about his brother's village. What stays in
+played chapter 1's epilogue** again, and every boss in the campaign spoke the
+first one's lines. What stays in
 `story/script.ts` is the death quotes; the supports moved to `story/supports.ts`
 and the faces of people who only ever speak are in `story/cameo.ts`.
 
@@ -338,65 +344,51 @@ pressing R while choosing an attack target does not lose the target.
 `sprites.ts` builds every character out of shapes, coloured from the class table.
 No PNG involved, which is the PoC's approach and was adopted deliberately.
 
-**Shigeru and Akira are the exceptions.** Shigeru renders from
-`assets/sprites/shigeru-sheet.png`, Akira from `akira-sheet.png` (38 frames,
-six clips —— he has no walk, so walk falls back to idle).
+**`SHEET_UNITS` is empty.** Nobody has an animated sprite sheet. There were two
+—— registered PixelLab characters from the campaign that used to live here ——
+and they were deleted rather than re-pointed at people they were not drawn for.
+The clip machinery is still standing: a character needs one entry and one 84px
+sheet, and the `Clip` names below are what the battle scene asks for.
 
-**The dialogue portrait is not the map sprite, and it is art for the whole
-speaking cast.** `PORTRAIT_UNITS` in `sprites.ts` maps a unit id to a PNG in
-`assets/portraits/`, and **everyone who says a line has one** —— forty of them:
-the sixteen of the roster, the named bosses of twenty-three chapters, and the
-handful of people who speak without ever holding a weapon. All but Shigeru and
-Akira were generated one call each with **Shigeru's portrait as bitforge's
-`style_image`**, so the conversation reads as one artist rather than as a
-gallery. The code-drawn face is what a unit with no entry falls back to ——
-nameless enemies, villagers —— not what the cast uses.
+| clip | what it is for |
+|---|---|
+| `idle` `walk` | the map |
+| `attack` `crit` `dodge` `hit` `die` | the battle scene |
 
-**Two ids share one drawing where they are one person.** `c25_boss` uses
-Takeshi's Ch10 portrait and `p_aeryn` uses her Ch6 one. A second commission for
-a face that already exists comes back as somebody else with the same name.
-
-**Two speakers are deliberately faceless.** The Ch9 raider captain has no
-portrait and no death line because Ch9's enemies are not characters, and the
-Colossus is not a person. Everything else with a name has both, including the
-Ch24 rearguard commander, who has a rank instead of a name but is a character.
-
-Ch12, Ch20 and Ch23 have **no boss at all**, which is a different kind of
-absence: nothing on those boards can be talked to, threatened or spared.
-
-**A speaker does not have to be a unit.** `Game.speaker` looks on the board, then
-in the campaign roster, then in `story/cameo.ts` —— which exists for Takeshi, who
-walks down the hill road in Ch10 and is not a unit until Ch25. Without the third
-step the most important scene in the game plays with an empty right-hand side.
-
-The registry carries `cx`, `bottom` and `height` because the drawings do not
-fill their frames the same way. They share `height: 128`: they came out of
-the same 128px setup with the head in the same place, so the face size has to
-come from the frame. Scaling each to its own bounding box instead makes a
-short bust —— one that stops at the collarbone —— render half again too large.
-
-Both sheets are 84px squares generated from characters registered with PixelLab,
-so every frame is the same drawing rather than a fresh one. Shigeru's 46 frames
-run:
-
-| clip | frames | fps | loops |
-|---|---|---|---|
-| idle | 0–3 | 6 | yes |
-| walk | 4–12 | 10 | yes |
-| attack | 13–19 | 12 | |
-| crit | 20–28 | 14 | |
-| dodge | 29–33 | 12 | |
-| hit | 34–38 | 12 | |
-| die | 39–45 | 8 | |
+A sheet is **one PixelLab registration and then one call per clip** (`AGENTS.md`);
+two calls to a still endpoint give two similar strangers. `SHEET_FRAME` is 84,
+and the registry carries `bottom` — the row the drawing's feet stop on, one past
+the lowest opaque row across every frame — because the art does not fill the
+frame and units float without it.
 
 Callers pass a clip name, and optionally `clipT` — a 0..1 position within it.
 The battle scene passes `clipT` so the swing is scrubbed across the windup and
-the defender's reaction begins on the frame damage lands. On a clock the sword
-finishes its arc before the hit registers. Non-looping clips hold their last
-frame.
+the defender's reaction begins on the frame damage lands. Non-looping clips hold
+their last frame. With the registry empty every unit takes the code-drawn path
+instead, and `crit` reuses the attack staging.
 
-`SHEET_UNITS` is the whole registry; a second character needs an entry and a
-sheet, nothing else.
+**The dialogue portrait is not the map sprite, and it is the one thing that is
+art.** `PORTRAIT_UNITS` maps a unit id to a PNG in `assets/portraits/`. There
+are ten: the seven of Part I, and the three who speak against them. They are
+1254px transparent PNGs, painted, three-quarter, **all facing the viewer's
+left** — the left-hand slot mirrors and the right-hand slot does not, so two
+speakers look at each other rather than away.
+
+The code-drawn face is what a unit with no entry falls back to —— nameless
+enemies, villagers —— not what the cast uses.
+
+**A speaker does not have to be a unit.** `Game.speaker` looks on the board, then
+in the campaign roster, then in `story/cameo.ts` —— which exists for John Comyn,
+who is stabbed in the ch1 opening and is never a unit at all. Without the third
+step the most important scene in the campaign plays with an empty side.
+
+The registry carries `cx`, `bottom` and `height` per drawing, measured off the
+alpha rather than guessed. `cx` is the column the head is centred on, taken from
+the top third of the figure — measure it across the whole bust and a broad pair
+of shoulders drags the face off-centre.
+
+`/story.html` counts the speaking lines whose id has no portrait, so the size of
+the gap is a number rather than a feeling.
 
 ## Art rules
 

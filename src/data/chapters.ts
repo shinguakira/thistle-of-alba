@@ -51,7 +51,7 @@ export interface ChapterEvent {
   script?: Script;
   /** 敵から自軍へ寝返らせる */
   defect?: string;
-  /** 自軍から外して敵の AI に預ける（ハルヴァルが命令を破る） */
+  /** 自軍から外して敵の AI に預ける（味方が命令を破って突出する章のため） */
   toNpc?: string;
   /** 盤に置く */
   spawn?: { seed: Seed; team: 'player' | 'enemy' }[];

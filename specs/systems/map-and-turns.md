@@ -31,37 +31,30 @@ The map is an array of strings and each character is a terrain. `src/data/terrai
 | `x` | 深淵の裂け目 rift | 0 | 0 | ∞ | ∞ | ∞ | |
 | `H` | 聖域 hallow | 1 | 10 | 1 | 1 | 1 | |
 | `R` | 岩の面 face | 0 | 0 | 1 | 1 | 1 | |
+| `m` | カース carse | 0 | 0 | 2 | 6 | 1 | |
+| `k` | 堀 moat | 0 | 5 | 4 | ∞ | 1 | |
 
-### The Arc 3 ground
+### The ground the campaign added, and the ground it retired
 
-The last five rows arrive with Ch11 and are what the back half of the campaign
-is built on.
+**`m` カース and `k` 堀 are this campaign's.** The carse is flat wet ground: foot
+crosses at 2, **mounted at 6**, which is more than any mounted move in the game,
+so a horse that enters one ends its turn in it. That is the whole design of the
+finale — an army that cannot deploy. The moat is the same idea for a town wall:
+foot wades at 4, mounted cannot enter at all.
 
-**`#` 灰 is walkable and unlivable.** At the start of its own team's phase every
-unit standing on it loses a tenth of its maximum HP — the mirror of a fort's
-heal, written as `TerrainDef.blight` — and takes −1 def, −10 avo while it stands
-there. It never kills: the tick stops at 1 HP, because it exists to punish
-standing still, not to remove units. **Monsters are immune** (`tags: ['monster']`),
-which is the whole point of them: it is their ground.
+**`#` 灰 is burnt ground.** −1 def, −10 avo. `TerrainDef.blight` still exists and
+still takes a tenth of maximum HP at the start of the team's phase, stopping at
+1 HP — but no terrain row sets it any more, so nothing ticks. Ch11 writes village
+tiles to 灰 for what it means, not for what it does.
 
-**`x` 深淵の裂け目 is what 灰 becomes.** Impassable. Only Ch24 makes tiles turn
-into it, two turns after they turned grey, and anything still standing there
-when they do is shoved to a neighbouring tile if one is free and lost if not.
+**`x` 深淵の裂け目, `H` 聖域 and `R` 岩の面 are retired.** They were built for a
+campaign with a supernatural blight in it and no board here places them. The rows
+are still in the table; see `specs/story/reskin.md` for the list of everything
+this campaign does not use.
 
-**`H` 聖域 is the one floor 灰 will not cross.** No blight tick, +1 def, +10 avo,
-+3 res. Ch14's shrine precinct establishes it, Ch15 uses it as the only way out
-of a burning town, Ch21 makes it the only safe footing on the board, and Ch25 is
-fought on it.
-
-**`R` 岩の面 is a place to stand against rock, and nothing else.** No bonus, no
-penalty, no history —— it marks the working face in Ch24 so the player can see
-where to put people. It is deliberately not a gate: there is nothing there until
-the party cuts one.
-
-**`o` 外海 is a hard boundary; `~` 水辺 is not.** Water is wadeable at cost 3 and
-fliers cross it freely, so a cliff road with `~` on the seaward side is not a
-cliff road. Ch24 and Ch25 use `o`, and both chapters' whole argument is that
-there is nowhere to step back to.
+**`o` 外海 is a hard boundary; `~` 水辺 is not.** Water is wadeable at cost 3, so
+a coast drawn with `~` is not a coast. Use `o` where the argument is that there
+is nowhere to step back to.
 
 Peaks and mountains stop cavalry outright. The **throne also adds +5 res**, which
 is why a boss sitting on one is worse for mages than the def figure suggests.
@@ -71,7 +64,7 @@ there for the bake, not for the rules: without it a fortress interior is plain
 or grass and the whole board renders as a field with walls standing in it, and
 paving it with road instead makes `ground.ts` draw each tile as its own patch of
 earth — a checkerboard, which is the one thing that renderer exists to avoid.
-Ch7 and Ch8 are floored with it.
+城の中と町の石畳がこれ。
 
 **Fliers get nothing from terrain** except on forts, gates and thrones. Standing
 a pegasus in a forest buys no avoid.

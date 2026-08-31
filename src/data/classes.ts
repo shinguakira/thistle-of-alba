@@ -339,9 +339,9 @@ const CLASSES: Record<string, UnitClass> = {
     tags: ['monster', 'flier'],
   },
   /**
-   * 黒炎の巨兵。**屍兵とは別物で、元は一人ではない。** 複数から組み上げられて
-   * いる、というのが第10章でリゼットが言う区別。
-   * 硬く、遅く、狙いを変えない。
+   * 巨兵。**退役。** 魔物はこの編成に出ない（`specs/story/reskin.md`）。
+   * クラス表から消していないのは、消すと `tags` の扱いを一緒に触ることになるため。
+   
    */
   colossus: {
     id: 'colossus',

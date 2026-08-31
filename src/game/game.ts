@@ -246,8 +246,8 @@ export class Game {
   /**
    * この章の会話。**章の定義から借りる。**
    *
-   * 以前は script.ts の定数を直に読んでいたので、第2章をクリアしても第1章の
-   * 幕切れが流れ、ヴィダルもオルリクもハーゲンの台詞を喋っていた。
+   * 以前は script.ts の定数を直に読んでいたので、どの章をクリアしても第1章の
+   * 幕切れが流れ、どの敵将も同じ台詞を喋っていた。
    */
   private scripts: ChapterScripts;
 
@@ -316,12 +316,13 @@ export class Game {
   /**
    * 会話に出す顔を引く。**盤の上に居なくても喋れる。**
    *
-   * 出撃枠は五人だが、幕間で口をきくのはそれより多い —— 第2章の終わりで灰を
-   * 「灰降り」と呼ぶのはミレイユで、彼女が出撃していたとは限らない。盤の上に
-   * 居なければロスターから借り、それでも居なければ `CAMEO` を見る。
+   * 出撃枠は五人や七人だが、幕間で口をきくのはそれより多い —— 出撃させなかった
+   * 者も前口上と幕切れには出てくる。盤の上に居なければロスターから借り、
+   * それでも居なければ `CAMEO` を見る。
    *
-   * 三段目が要るのは**タケシ**のためで、彼は第10章に降りてくるがユニットでは
-   * ない。ここが無いと、この game で一番大事な場面で顔が出ない。
+   * 三段目が要るのは**ジョン・コミン**のためで、彼は第1章の前口上で刺されて
+   * 終わり、ユニットとしては一度も存在しない。ここが無いと、この編成で
+   * いちばん大事な場面が顔なしになる。
    */
   private speaker(id: string): Unit | undefined {
     return this.byId(id) ?? this.campaign.roster.find((u) => u.id === id) ?? cameo(id);
@@ -921,7 +922,7 @@ export class Game {
         if (u.hp <= 0 && !u.dead) {
           u.dead = true;
           // 名前のある敵は、討ち取ったことを章をまたいで覚えておく。
-          // 第6章でエイリンを殺したかどうかを、第18章が読む
+          // 第7章でランドルフを討ったかどうかを、第12章が読む
           if (u.team === 'enemy' && u.isBoss && !this.campaign.slain.includes(u.id)) this.campaign.slain.push(u.id);
           this.log(`${u.name} は倒れた`);
           const d = deathScript(u.id, u.name);
@@ -1271,7 +1272,7 @@ export class Game {
         target.recruitableBy = undefined;
         target.acted = true;
         // **章が終わっても残す。** 説得した相手は campaign の名簿にいないので、
-        // ここで入れないと次の章で消える（第1章のコルウィンがそれだった）
+        // ここで入れないと次の章で消える（第1章で降した城代がそれ）
         if (!this.campaign.roster.some((r) => r.id === target.id)) {
           this.campaign.roster.push(target);
           linkSupports(this.campaign.roster);
@@ -1354,9 +1355,9 @@ export class Game {
   /**
    * 岩に取りついているマスを見る。自軍フェイズの終わりに一度だけ。
    *
-   * **見立てはリゼットかミレイユの仕事で、掘るのはガレスの仕事。** 二十四章かけて
-   * 殴る役だった者にはできない仕事と、腕力にしかできない仕事を一つの章に並べる ——
-   * それがこの目標の全部。
+   * **どの章も使っていない。** `breach` は旧作の岩山用に作られた目標で、この
+   * 編成には該当する盤が無い。第15章リンリスゴーの門が近いので、そこで使うなら
+   * ここを読み直すこと（`specs/story/chapters/ch15.md`）。
    */
   private tickGate() {
     const obj = this.objective;
@@ -1467,7 +1468,7 @@ export class Game {
     this.pendingEvents = this.pendingEvents.filter((e) => e.turn > this.turn);
     const scripts: Script[] = [];
     for (const e of due) {
-      // 見逃さなかった相手は来ない。第6章でエイリンを討てば第18章の加入は起きない
+      // 見逃さなかった相手は来ない。第7章でランドルフを討てば第12章の加入は起きない
       if (e.unless && this.campaign.slain.includes(e.unless)) continue;
       if (e.defect) {
         const u = this.byId(e.defect);

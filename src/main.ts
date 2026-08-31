@@ -733,17 +733,23 @@ let frozen = false;
     devChapter = ch > 0 ? Math.min(SKIRMISH_INDEX, ch - 1) : 0;
     screen = 'devMaps';
   } else if (dev) {
+    // **章を跨ぐ見本がある。** 説得は第1章にしか無いので、そこだけ章を入れ替える
+    if (dev === 'talk') {
+      campaign.chapter = 1;
+      game = new Game(campaign, true);
+      window.__game = game;
+    }
     const pick = (name: string) => game.units.find((u) => u.name === name)!;
     if (dev === 'move') {
-      const u = pick('ジェイガン');
+      const u = pick('キャンベル');
       game.cursor = { x: u.x, y: u.y };
       game.confirm();
       game.cursor = { x: u.x + 3, y: u.y - 4 };
     }
     if (dev === 'target') {
-      // 戦闘予測: レイピア（重装特効）でボスに挑む場面
-      const a = pick('シゲル');
-      const d = pick('ハーゲン');
+      // 戦闘予測: ロバートのレイピア（重装特効）で兵士に挑む場面
+      const a = pick('ロバート');
+      const d = pick('兵士');
       a.x = d.x;
       a.y = d.y + 1;
       a.px = a.x;
@@ -759,7 +765,7 @@ let frozen = false;
       game.confirm();
     }
     if (dev === 'battle' || dev === 'levelup' || dev === 'menu') {
-      const a = pick('ガレス');
+      const a = pick('エドワード');
       const d = pick('山賊');
       if (dev === 'levelup') a.exp = 95;
       d.x = a.x + 1;
@@ -786,9 +792,9 @@ let frozen = false;
       for (let i = 0; i < 17; i++) game.dialogue?.advance();
     }
     if (dev === 'talk') {
-      // シゲルが傭兵コルウィンを説得する場面
-      const a = pick('シゲル');
-      const d = pick('コルウィン');
+      // ロバートがダンフリーズ城の城代を説得する場面（第1章）
+      const a = pick('ロバート');
+      const d = pick('城代');
       d.x = a.x + 1;
       d.y = a.y;
       d.px = d.x;
@@ -804,9 +810,9 @@ let frozen = false;
       for (let k = 0; k < 2; k++) game.dialogue?.advance();
     }
     if (dev === 'support') {
-      // シゲルとアキラの支援会話（C）
-      const a = pick('シゲル');
-      const b = pick('ジェイガン');
+      // ロバートとエドワードの支援会話（C）
+      const a = pick('ロバート');
+      const b = pick('エドワード');
       for (const u of [a, b]) {
         const link = u.supports.find((s) => s.with === (u === a ? b.id : a.id));
         if (link) link.points = 100;

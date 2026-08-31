@@ -75,6 +75,7 @@ const WEAPONS: Record<string, Weapon> = {
     effective: ['armor'],
     note: '重装特効',
   }),
+  // 祖父から受け継いだキャリックの剣。FE のレイピアと同じ扱いで、槍兵と騎馬に強い
   rapier: w({
     id: 'rapier',
     name: 'レイピア',
@@ -88,7 +89,7 @@ const WEAPONS: Record<string, Weapon> = {
     maxRange: 1,
     uses: 40,
     effective: ['armor', 'cavalry'],
-    note: '重装・騎馬特効／シゲル専用',
+    note: '重装・騎馬特効／ロバート専用',
   }),
 
   // ---- 槍

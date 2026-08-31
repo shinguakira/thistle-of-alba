@@ -61,7 +61,7 @@ src/
     mapRender.ts     Map, units, cursor, ranges, windows, full-screen panels
     screens.ts       Title, world map, preparations and its sub-screens, shop, guide
     devBrowse.ts     ?dev=story and ?dev=maps — play any script, see every board
-    sprites.ts       Characters — Shigeru and Akira from sheets, the rest in code
+    sprites.ts       Characters — all drawn in code; the sheet registry is empty
     layout.ts        Tile size, the viewport, and the camera
     touch.ts         On-screen buttons for phones, and their hit tests
     viewport.ts      Fitting the canvas to the window; portrait rotation
@@ -92,7 +92,7 @@ src/
 絵ごとにずれる。
 
 盤の上と戦闘の絵は、いまも全部 `sprites.ts` がコードで描いている。
-`SHEET_UNITS` は空で、アマギ編のシゲルとアキラのシートは消した ——
+`SHEET_UNITS` は空で、旧作の登録二枚は消した ——
 借り物の似顔は「絵がもうある」ように見えて、いつまでも発注されない。
 
 **発注書は `assets/portraits/PROMPTS.md`。** 寸法・構図・画風・禁止語と、
