@@ -22,17 +22,26 @@ something by nightfall or nobody follows him tomorrow.
 
 ## The board — 20×14, no scroll
 
-The friary and its churchyard at the south. Four streets north through the town.
-**The castle at the north-west**, one gate, a hall with the constable on the
-throne. Buildings are `w`, streets `_`, churchyard `,`.
+**Dumfries sits on the east bank of the Nith**, and the town runs north–south
+along it. The west two columns are the river and are not crossed — this is not
+a chapter about getting to the far bank.
+
+The **Greyfriars precinct is at the north**, its churchyard opening onto the
+first cross street; the party starts inside it, where the killing happened. Four
+streets run south through the town. **The castle is at the south** — Castledykes,
+outside the burgh proper — one gate, a hall, the constable on the throne.
 
 Two `V` villages: a smith who arms the party, and a house that will not open.
+
+An earlier draft put the castle north-west of the friary. It was the wrong way
+round and it is now the right way round; the walk from the altar to the gate is
+the length of the town, which is what it was.
 
 ## Objective
 
 | | |
 | --- | --- |
-| kind | `seize` — the castle hall (4, 1) |
+| kind | `seize` — the castle hall (8, 12) |
 | label | 「城を制圧せよ」 |
 | defeat | Robert falls |
 

@@ -16,16 +16,27 @@ did not owe. He intervenes. The sheriff's men do not care who he is.
 
 ## The board — 20×14, no scroll
 
-A single road (`b`) running north through a market town. Houses, a gallows in
-the square, a bridge at the north edge. Forest (`f`) either side of the road
-outside the town.
+**Lanark stands on a ridge, not on a river.** The Clyde is a mile off and a long
+way down; the ground falls away west and south of the burgh into the gorge. So
+the west three columns are cliff — `^` peak and `h` mountain with the water
+visible beyond — and nobody, on foot or mounted, gets out that way. An earlier
+draft had a river across the north with a single bridge, which was invented and
+is gone.
+
+One road (`b`) runs the length of the board north to south: the High Street. The
+wide stone in the middle is the market place, and **the gallows stands on it** —
+there is no terrain for it, the opening says it once. An old fort (`F`) at the
+south-west corner, the church east of it, houses either side of the street.
+
+**The only way out is the road north**, toward Carstairs. Being closed in by a
+town is the shape of the chapter and it is now also the shape of the ground.
 
 ## Objective
 
 | | |
 | --- | --- |
-| kind | `escape` — the bridge tile at the north edge |
-| label | 「橋まで退け」 |
+| kind | `escape` — the road tile at the north edge (7, 0) |
+| label | 「北の街道まで退け」 |
 | defeat | Robert falls |
 
 Escape rather than rout, on the first board, on purpose. The campaign's opening
