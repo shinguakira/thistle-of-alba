@@ -1,18 +1,39 @@
-# ch0 — 序章「絞首台の四つの町」
+# ch0 — 序章「何も届かなかった町」
 
 **Lanark, autumn 1305.** Six weeks after Wallace was killed at Smithfield.
 
 ## The situation
 
-Robert Bruce, Earl of Carrick, is riding north through a country that has been
-administered rather than ruled for nine years. In four market towns the English
-have nailed up quarters of William Wallace as an argument. Lanark is the fourth.
+**Wallace's body was not sent here.** He was hanged, drawn and quartered at
+Smithfield on 23 August 1305; his head went onto London Bridge and his four
+quarters to **Newcastle, Berwick, Stirling and Perth** — the sources differ, and
+Aberdeen appears in some of them in place of one of the four. Lanark is in none
+of the lists.
 
-He is not in rebellion. He has sworn to Edward I, sits on Edward's council for
-Scotland, and is here because a Bruce tenant is about to be hanged for a debt he
-did not owe. He intervenes. The sheriff's men do not care who he is.
+Which is the point. **Lanark is where the war started**: in May 1297 Wallace
+killed the sheriff, William Heselrig, in this town, and the rising went out from
+here. Eight years later the pieces went to four other places and this one got
+nothing. The sheriff's son holds his father's office now, and has hanged three
+men of the town in the market place to have something of his own to show.
+
+Robert Bruce, Earl of Carrick, rides in through it. **He is not in rebellion.**
+He has sworn to Edward I, holds a seat on the council named in the ordinance for
+the government of Scotland that September, and is here because a Bruce tenant is
+about to be hanged for a debt he does not owe. He intervenes. The sheriff's men
+do not care who he is.
 
 **The tutorial is a man discovering that his oath is worth nothing.**
+
+## What in this chapter is invented
+
+The confrontation is. There is no record of Bruce being cornered at Lanark in
+1305, and there does not need to be — the chapter exists to teach the game and
+to place him. **What must not be invented is the furniture**, and an earlier
+draft got two things wrong and has been corrected: it said Lanark was one of the
+four towns, and it put a river with a single bridge across the north of a burgh
+that stands on a ridge a mile from the Clyde.
+
+The sheriff's son is the one invented person; see the note at the end.
 
 ## The board — 20×14, no scroll
 
@@ -58,7 +79,8 @@ Deploy 5 — the whole starting band: `p_robert`, `p_edward`, `p_nigel`,
 
 ## What the script carries
 
-- **Wallace is over.** Nobody is going to avenge him and everyone knows it. The
+- **Wallace is over, and this town did not even get a piece of him.** Nobody is
+  going to avenge him and everyone knows it. The
   three brothers each say a different wrong thing about it and Robert says
   nothing at all.
 - **Comyn is named once**, as the man who reported Bruce's last conversation to
@@ -71,7 +93,7 @@ Deploy 5 — the whole starting band: `p_robert`, `p_edward`, `p_nigel`,
 
 ## Card
 
-「一三〇五年、秋。ラナーク。四つ目の町だった。」
+「一三〇五年、秋。ラナーク。ここには何も届かなかった。」
 
 ## Hazelrig, and the one invented person in the chapter
 

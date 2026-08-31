@@ -23,7 +23,7 @@ lesson the historical Bruce learned: do not meet this enemy in the open.
 
 | | title | where / when | objective | notes |
 | --- | --- | --- | --- | --- |
-| ch0 | 序章「絞首台の四つの町」 | Lanark, 1305 autumn | `escape` | tutorial; Wallace is already dead |
+| ch0 | 序章「何も届かなかった町」 | Lanark, 1305 autumn | `escape` | tutorial; Wallace is already dead |
 | ch1 | 第1章「灰色僧の教会」 | Dumfries, 1306-02-10 | `seize` | the murder; then take the castle |
 | ch2 | 第2章「石のない戴冠」 | Scone, 1306-03-25 | `survive` 8 | hold the abbey until the crowning |
 | ch3 | 第3章「メスヴェンの朝」 | Methven, 1306-06-19 | `escape` | **scripted defeat**; Randolph is taken |

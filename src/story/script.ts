@@ -21,7 +21,7 @@ const DEATH_QUOTES: Record<string, string> = {
   p_james: '城は焼いた。……人は、焼かなかった……',
   p_kirkpatrick: '……確かめて、まいります……',
   p_seton_c: 'クリスティーナに……先に行くと、伝えて……',
-  e_hazelrig: '四つ目の町だ。……次は、お前の番だぞ……',
+  e_hazelrig: '……この町には、何も来なかった。父のときも……',
   e_comyn_r: '甥の……仇は。……教会の、中で……',
   e_constable: '書類を……読みに来ただけだ。それだけ、だった……',
 };
